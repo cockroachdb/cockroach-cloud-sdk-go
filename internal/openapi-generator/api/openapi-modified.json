@@ -18749,7 +18749,7 @@
         "title": "CreateVirtualClusterRequest"
       },
       "Currency.Type": {
-        "description": " - COCKROACH_CREDITS: COCKROACH_CREDITS is the same credits currency as CRDB_CLOUD_CREDITS,\nreported under its current name. Organizations on Continuum receive this\nvalue; all others continue to receive CRDB_CLOUD_CREDITS.",
+        "description": " - USD: USD is the currency representing the United States dollar.\n - CRDB_CLOUD_CREDITS: CRDB_CLOUD_CREDITS is the credit currency for non-Continuum Cloud\norganizations.\n - COCKROACH_CREDITS: COCKROACH_CREDITS is the credit currency for Continuum Cloud\norganizations.",
         "type": "string",
         "enum": [
           "USD",
