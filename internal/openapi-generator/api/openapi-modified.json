@@ -16019,12 +16019,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "red",
-            "label": "LIMITED ACCESS"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -16122,12 +16116,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "red",
-            "label": "LIMITED ACCESS"
-          }
         ],
         "x-codeSamples": [
           {
@@ -16228,12 +16216,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "red",
-            "label": "LIMITED ACCESS"
-          }
         ],
         "x-codeSamples": [
           {

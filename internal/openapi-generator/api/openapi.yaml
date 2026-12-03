@@ -12117,9 +12117,6 @@ paths:
       summary: List a service account's OAuth credentials
       tags:
       - Service Accounts
-      x-badges:
-      - color: red
-        label: LIMITED ACCESS
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -12189,9 +12186,6 @@ paths:
       summary: Create an OAuth credential for a service account
       tags:
       - Service Accounts
-      x-badges:
-      - color: red
-        label: LIMITED ACCESS
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -12266,9 +12260,6 @@ paths:
       summary: Delete a service account's OAuth credential
       tags:
       - Service Accounts
-      x-badges:
-      - color: red
-        label: LIMITED ACCESS
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
