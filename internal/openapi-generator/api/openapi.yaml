@@ -13002,6 +13002,20 @@ paths:
             application/json:
               schema: {}
           description: Returned when the resource does not exist.
+        "429":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the workspace's host cluster has no capacity
+            for a new virtual cluster right now. Nothing is created. Retry after the
+            delay in the Retry-After header.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request.
+              explode: false
+              schema:
+                type: integer
+              style: simple
         "500":
           content:
             application/json:
