@@ -24,6 +24,8 @@ Method | HTTP request | Description
 
 Create and initialize a new cluster
 
+In Cockroach Continuum organizations, a Mission Critical edition cluster is created with PRIVATE network_visibility by default, and requesting PUBLIC network_visibility is an error.
+
 Can be used by the following roles assigned at the organization or folder scope:
 - CLUSTER_ADMIN
 - CLUSTER_CREATOR

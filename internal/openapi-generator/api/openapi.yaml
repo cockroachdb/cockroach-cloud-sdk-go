@@ -2470,6 +2470,8 @@ paths:
             --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'
     post:
       description: |
+        In Cockroach Continuum organizations, a Mission Critical edition cluster is created with PRIVATE network_visibility by default, and requesting PUBLIC network_visibility is an error.
+
         Can be used by the following roles assigned at the organization or folder scope:
         - CLUSTER_ADMIN
         - CLUSTER_CREATOR
@@ -18551,6 +18553,13 @@ components:
       - FAILED
       type: string
     NetworkVisibility.Type:
+      description: |-
+        Whether networking is public or private.
+
+         - PUBLIC: PUBLIC means public IP addresses are assigned and reachable from the
+        internet.
+         - PRIVATE: PRIVATE means no public IP addresses are assigned, and access is only
+        over private connectivity.
       enum:
       - PUBLIC
       - PRIVATE

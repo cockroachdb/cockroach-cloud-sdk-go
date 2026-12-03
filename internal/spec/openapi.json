@@ -3161,7 +3161,7 @@
       "post": {
         "operationId": "CockroachCloud_CreateCluster",
         "summary": "Create and initialize a new cluster",
-        "description": "Can be used by the following roles assigned at the organization or folder scope:\n- CLUSTER_ADMIN\n- CLUSTER_CREATOR\n",
+        "description": "In Cockroach Continuum organizations, a Mission Critical edition cluster is created with PRIVATE network_visibility by default, and requesting PUBLIC network_visibility is an error.\n\nCan be used by the following roles assigned at the organization or folder scope:\n- CLUSTER_ADMIN\n- CLUSTER_CREATOR\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -20426,6 +20426,7 @@
         "enum": ["PENDING", "RUNNING", "DELETING", "FAILED"]
       },
       "NetworkVisibility.Type": {
+        "description": "Whether networking is public or private.\n\n - PUBLIC: PUBLIC means public IP addresses are assigned and reachable from the\ninternet.\n - PRIVATE: PRIVATE means no public IP addresses are assigned, and access is only\nover private connectivity.",
         "type": "string",
         "enum": ["PUBLIC", "PRIVATE"]
       },
