@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.0.0] - 2026-12-03
+
+### Added
+
+- Add Limited Access service account IP allowlist operations (`ListServiceAccountIPAllowlistEntries`, `AddServiceAccountIPAllowlistEntry`, `UpdateServiceAccountIPAllowlistEntry`, and `DeleteServiceAccountIPAllowlistEntry`).
+- Add the `CONVERT_ORG_TO_CONTINUUM` audit log action.
+- Add decoding of the HTTP 429 response `CreateVirtualCluster` returns, with a `Retry-After` header, when the host cluster has no capacity for a new virtual cluster.
+
+### Changed
+
+- Breaking Change: Make `Rule` on `AddEgressRuleResponse`, `EditEgressRuleResponse`, and `DeleteEgressRuleResponse`, `User` on `GetPersonUsersByEmailResponse`, and `RegionName` on `PrivateEndpointConnection` required values rather than pointers, and take them as constructor arguments. Consumers must update imports from `/v10` to `/v11`.
+- Promote service account, API key, and service account credential management operations to GA.
+- Document the status values `UpdatePhysicalReplicationStream` accepts, and tie failover and replication timestamps to the stream reporting a `replicated_time`.
+- Document `CurrencyType` and `NetworkVisibilityType` values, including the default PRIVATE network visibility for Mission Critical clusters in Continuum organizations.
+- Point documentation links at docs.cockroachlabs.com.
+
 ## [10.2.0] - 2026-11-12
 
 ### Added
