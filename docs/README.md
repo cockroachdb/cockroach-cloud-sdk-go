@@ -249,14 +249,18 @@ API | Method | HTTP request | Description
 [SQLUsersApi](docs/SQLUsersApi.md) | **DeleteSQLUser** | **Delete** /api/v1/clusters/{cluster_id}/sql-users/{name} | Delete a SQL user
 [SQLUsersApi](docs/SQLUsersApi.md) | **ListSQLUsers** | **Get** /api/v1/clusters/{cluster_id}/sql-users | List SQL users for a cluster
 [SQLUsersApi](docs/SQLUsersApi.md) | **UpdateSQLUserPassword** | **Put** /api/v1/clusters/{cluster_id}/sql-users/{name}/password | Update a SQL user&#39;s password
+[ServiceAccountsApi](docs/ServiceAccountsApi.md) | **AddServiceAccountIPAllowlistEntry** | **Post** /api/v1/service-accounts/{service_account_id}/ip-allowlist | Add a new CIDR address to the service account IP allowlist.
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **CreateServiceAccount** | **Post** /api/v1/service-accounts | Create a service account
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **CreateServiceAccountCredential** | **Post** /api/v1/service-accounts/{service_account_id}/credentials | Create an OAuth credential for a service account
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **DeleteServiceAccount** | **Delete** /api/v1/service-accounts/{id} | Delete a service account
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **DeleteServiceAccountCredential** | **Delete** /api/v1/service-accounts/{service_account_id}/credentials/{credential_id} | Delete a service account&#39;s OAuth credential
+[ServiceAccountsApi](docs/ServiceAccountsApi.md) | **DeleteServiceAccountIPAllowlistEntry** | **Delete** /api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} | Delete a service account IP allowlist entry.
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **GetServiceAccount** | **Get** /api/v1/service-accounts/{id} | Get a service account by ID
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **ListServiceAccountCredentials** | **Get** /api/v1/service-accounts/{service_account_id}/credentials | List a service account&#39;s OAuth credentials
+[ServiceAccountsApi](docs/ServiceAccountsApi.md) | **ListServiceAccountIPAllowlistEntries** | **Get** /api/v1/service-accounts/{service_account_id}/ip-allowlist | List the IP allowlist entries for a service account.
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **ListServiceAccounts** | **Get** /api/v1/service-accounts | List service accounts for an organization
 [ServiceAccountsApi](docs/ServiceAccountsApi.md) | **UpdateServiceAccount** | **Patch** /api/v1/service-accounts/{id} | Update a service account
+[ServiceAccountsApi](docs/ServiceAccountsApi.md) | **UpdateServiceAccountIPAllowlistEntry** | **Patch** /api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} | Update a service account IP allowlist entry.
 [VersionDeferralApi](docs/VersionDeferralApi.md) | **GetClusterVersionDeferral** | **Get** /api/v1/clusters/{cluster_id}/version-deferral | Get the version upgrade deferral policy for a cluster.
 [VersionDeferralApi](docs/VersionDeferralApi.md) | **SetClusterVersionDeferral** | **Put** /api/v1/clusters/{cluster_id}/version-deferral | Set the version upgrade deferral policy for a cluster
 [VirtualClusterWorkspacesApi](docs/VirtualClusterWorkspacesApi.md) | **GetVirtualClusterWorkspace** | **Get** /api/v1/virtual-cluster-workspaces/{workspace_id} | Show details for a specific workspace

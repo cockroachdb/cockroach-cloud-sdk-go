@@ -4,15 +4,89 @@ All URIs are relative to *https://cockroachlabs.cloud*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AddServiceAccountIPAllowlistEntry**](ServiceAccountsApi.md#AddServiceAccountIPAllowlistEntry) | **Post** /api/v1/service-accounts/{service_account_id}/ip-allowlist | Add a new CIDR address to the service account IP allowlist.
 [**CreateServiceAccount**](ServiceAccountsApi.md#CreateServiceAccount) | **Post** /api/v1/service-accounts | Create a service account
 [**CreateServiceAccountCredential**](ServiceAccountsApi.md#CreateServiceAccountCredential) | **Post** /api/v1/service-accounts/{service_account_id}/credentials | Create an OAuth credential for a service account
 [**DeleteServiceAccount**](ServiceAccountsApi.md#DeleteServiceAccount) | **Delete** /api/v1/service-accounts/{id} | Delete a service account
 [**DeleteServiceAccountCredential**](ServiceAccountsApi.md#DeleteServiceAccountCredential) | **Delete** /api/v1/service-accounts/{service_account_id}/credentials/{credential_id} | Delete a service account&#39;s OAuth credential
+[**DeleteServiceAccountIPAllowlistEntry**](ServiceAccountsApi.md#DeleteServiceAccountIPAllowlistEntry) | **Delete** /api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} | Delete a service account IP allowlist entry.
 [**GetServiceAccount**](ServiceAccountsApi.md#GetServiceAccount) | **Get** /api/v1/service-accounts/{id} | Get a service account by ID
 [**ListServiceAccountCredentials**](ServiceAccountsApi.md#ListServiceAccountCredentials) | **Get** /api/v1/service-accounts/{service_account_id}/credentials | List a service account&#39;s OAuth credentials
+[**ListServiceAccountIPAllowlistEntries**](ServiceAccountsApi.md#ListServiceAccountIPAllowlistEntries) | **Get** /api/v1/service-accounts/{service_account_id}/ip-allowlist | List the IP allowlist entries for a service account.
 [**ListServiceAccounts**](ServiceAccountsApi.md#ListServiceAccounts) | **Get** /api/v1/service-accounts | List service accounts for an organization
 [**UpdateServiceAccount**](ServiceAccountsApi.md#UpdateServiceAccount) | **Patch** /api/v1/service-accounts/{id} | Update a service account
+[**UpdateServiceAccountIPAllowlistEntry**](ServiceAccountsApi.md#UpdateServiceAccountIPAllowlistEntry) | **Patch** /api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} | Update a service account IP allowlist entry.
 
+
+
+## AddServiceAccountIPAllowlistEntry
+
+> ServiceAccountIPAllowlistEntry AddServiceAccountIPAllowlistEntry(ctx, serviceAccountId).AddServiceAccountIPAllowlistEntryBody(addServiceAccountIPAllowlistEntryBody).Execute()
+
+Add a new CIDR address to the service account IP allowlist.
+
+Can be used by the following roles assigned at the organization scope:
+- ORG_ADMIN
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    serviceAccountId := "serviceAccountId_example" // string | service_account_id identifies the service account to add the entry to.
+    addServiceAccountIPAllowlistEntryBody := *openapiclient.NewAddServiceAccountIPAllowlistEntryBody("CidrIp_example", int32(123)) // AddServiceAccountIPAllowlistEntryBody | 
+
+    configuration := openapiclient.NewConfiguration()
+    api_client := openapiclient.NewClient(configuration)
+    resp, r, err := api_client.ServiceAccountsApi.AddServiceAccountIPAllowlistEntry(context.Background(), serviceAccountId).AddServiceAccountIPAllowlistEntryBody(addServiceAccountIPAllowlistEntryBody).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ServiceAccountsApi.AddServiceAccountIPAllowlistEntry``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `AddServiceAccountIPAllowlistEntry`: ServiceAccountIPAllowlistEntry
+    fmt.Fprintf(os.Stdout, "Response from `ServiceAccountsApi.AddServiceAccountIPAllowlistEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serviceAccountId** | **string** | service_account_id identifies the service account to add the entry to. | 
+
+### Other Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **addServiceAccountIPAllowlistEntryBody** | [**AddServiceAccountIPAllowlistEntryBody**](AddServiceAccountIPAllowlistEntryBody.md) |  | 
+
+### Return type
+
+[**ServiceAccountIPAllowlistEntry**](ServiceAccountIPAllowlistEntry.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
 
 
 ## CreateServiceAccount
@@ -296,6 +370,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteServiceAccountIPAllowlistEntry
+
+> ServiceAccountIPAllowlistEntry DeleteServiceAccountIPAllowlistEntry(ctx, serviceAccountId, cidrIp, cidrMask).Execute()
+
+Delete a service account IP allowlist entry.
+
+Can be used by the following roles assigned at the organization scope:
+- ORG_ADMIN
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    serviceAccountId := "serviceAccountId_example" // string | service_account_id identifies the service account that owns the entry.
+    cidrIp := "cidrIp_example" // string | cidr_ip is the IP address component of the CIDR block to delete (IPv4 or IPv6).
+    cidrMask := int32(56) // int32 | cidr_mask is the prefix length of the CIDR block to delete.
+
+    configuration := openapiclient.NewConfiguration()
+    api_client := openapiclient.NewClient(configuration)
+    resp, r, err := api_client.ServiceAccountsApi.DeleteServiceAccountIPAllowlistEntry(context.Background(), serviceAccountId, cidrIp, cidrMask).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ServiceAccountsApi.DeleteServiceAccountIPAllowlistEntry``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteServiceAccountIPAllowlistEntry`: ServiceAccountIPAllowlistEntry
+    fmt.Fprintf(os.Stdout, "Response from `ServiceAccountsApi.DeleteServiceAccountIPAllowlistEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serviceAccountId** | **string** | service_account_id identifies the service account that owns the entry. | 
+**cidrIp** | **string** | cidr_ip is the IP address component of the CIDR block to delete (IPv4 or IPv6). | 
+**cidrMask** | **int32** | cidr_mask is the prefix length of the CIDR block to delete. | 
+
+### Other Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**ServiceAccountIPAllowlistEntry**](ServiceAccountIPAllowlistEntry.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetServiceAccount
 
 > ServiceAccount GetServiceAccount(ctx, id).Execute()
@@ -436,6 +584,88 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ListServiceAccountCredentialsResponse**](ListServiceAccountCredentialsResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListServiceAccountIPAllowlistEntries
+
+> ListServiceAccountIPAllowlistEntriesResponse ListServiceAccountIPAllowlistEntries(ctx, serviceAccountId).PaginationPage(paginationPage).PaginationLimit(paginationLimit).PaginationAsOfTime(paginationAsOfTime).PaginationSortOrder(paginationSortOrder).Execute()
+
+List the IP allowlist entries for a service account.
+
+Sort order: CIDR address
+
+Can be used by the following roles assigned at the organization scope:
+- ORG_ADMIN
+- CLUSTER_ADMIN
+- AUDITOR
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    "time"
+    openapiclient "./openapi"
+)
+
+func main() {
+    serviceAccountId := "serviceAccountId_example" // string | service_account_id identifies the service account whose IP allowlist is being listed.
+    paginationPage := "paginationPage_example" // string |  (optional)
+    paginationLimit := int32(56) // int32 |  (optional)
+    paginationAsOfTime := time.Now() // time.Time |  (optional)
+    paginationSortOrder := "paginationSortOrder_example" // string |  - ASC: Sort in ascending order. This is the default unless otherwise specified.  - DESC: Sort in descending order. (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    api_client := openapiclient.NewClient(configuration)
+    resp, r, err := api_client.ServiceAccountsApi.ListServiceAccountIPAllowlistEntries(context.Background(), serviceAccountId).PaginationPage(paginationPage).PaginationLimit(paginationLimit).PaginationAsOfTime(paginationAsOfTime).PaginationSortOrder(paginationSortOrder).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ServiceAccountsApi.ListServiceAccountIPAllowlistEntries``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListServiceAccountIPAllowlistEntries`: ListServiceAccountIPAllowlistEntriesResponse
+    fmt.Fprintf(os.Stdout, "Response from `ServiceAccountsApi.ListServiceAccountIPAllowlistEntries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serviceAccountId** | **string** | service_account_id identifies the service account whose IP allowlist is being listed. | 
+
+### Other Parameters
+
+Optional parameters can be passed through a pointer to the ListServiceAccountIPAllowlistEntriesOptions struct.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **paginationPage** | **string** |  | 
+ **paginationLimit** | **int32** |  | 
+ **paginationAsOfTime** | **time.Time** |  | 
+ **paginationSortOrder** | **string** |  - ASC: Sort in ascending order. This is the default unless otherwise specified.  - DESC: Sort in descending order. | 
+
+### Return type
+
+[**ListServiceAccountIPAllowlistEntriesResponse**](ListServiceAccountIPAllowlistEntriesResponse.md)
 
 ### Authorization
 
@@ -591,6 +821,82 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ServiceAccount**](ServiceAccount.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateServiceAccountIPAllowlistEntry
+
+> ServiceAccountIPAllowlistEntry UpdateServiceAccountIPAllowlistEntry(ctx, serviceAccountId, cidrIp, cidrMask).UpdateServiceAccountIPAllowlistEntryBody(updateServiceAccountIPAllowlistEntryBody).Execute()
+
+Update a service account IP allowlist entry.
+
+Can be used by the following roles assigned at the organization scope:
+- ORG_ADMIN
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    serviceAccountId := "serviceAccountId_example" // string | service_account_id identifies the service account that owns the entry.
+    cidrIp := "cidrIp_example" // string | cidr_ip is the IP address component of the CIDR block to update (IPv4 or IPv6).
+    cidrMask := int32(56) // int32 | cidr_mask is the prefix length of the CIDR block to update.
+    updateServiceAccountIPAllowlistEntryBody := *openapiclient.NewUpdateServiceAccountIPAllowlistEntryBody() // UpdateServiceAccountIPAllowlistEntryBody | 
+
+    configuration := openapiclient.NewConfiguration()
+    api_client := openapiclient.NewClient(configuration)
+    resp, r, err := api_client.ServiceAccountsApi.UpdateServiceAccountIPAllowlistEntry(context.Background(), serviceAccountId, cidrIp, cidrMask).UpdateServiceAccountIPAllowlistEntryBody(updateServiceAccountIPAllowlistEntryBody).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ServiceAccountsApi.UpdateServiceAccountIPAllowlistEntry``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateServiceAccountIPAllowlistEntry`: ServiceAccountIPAllowlistEntry
+    fmt.Fprintf(os.Stdout, "Response from `ServiceAccountsApi.UpdateServiceAccountIPAllowlistEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serviceAccountId** | **string** | service_account_id identifies the service account that owns the entry. | 
+**cidrIp** | **string** | cidr_ip is the IP address component of the CIDR block to update (IPv4 or IPv6). | 
+**cidrMask** | **int32** | cidr_mask is the prefix length of the CIDR block to update. | 
+
+### Other Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **updateServiceAccountIPAllowlistEntryBody** | [**UpdateServiceAccountIPAllowlistEntryBody**](UpdateServiceAccountIPAllowlistEntryBody.md) |  | 
+
+### Return type
+
+[**ServiceAccountIPAllowlistEntry**](ServiceAccountIPAllowlistEntry.md)
 
 ### Authorization
 
