@@ -4,18 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rule** | Pointer to [**EgressRule**](EgressRule.md) |  | [optional] 
+**Rule** | [**EgressRule**](EgressRule.md) |  | 
 
 ## Methods
 
 ### NewAddEgressRuleResponse
 
-`func NewAddEgressRuleResponse() *AddEgressRuleResponse`
+`func NewAddEgressRuleResponse(rule EgressRule, ) *AddEgressRuleResponse`
 
 NewAddEgressRuleResponse instantiates a new AddEgressRuleResponse object.
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed.
+
+### NewAddEgressRuleResponseWithDefaults
+
+`func NewAddEgressRuleResponseWithDefaults() *AddEgressRuleResponse`
+
+NewAddEgressRuleResponseWithDefaults instantiates a new AddEgressRuleResponse object.
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set.
 
 ### GetRule
 

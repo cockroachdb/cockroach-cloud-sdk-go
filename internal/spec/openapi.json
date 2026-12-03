@@ -755,7 +755,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PUT \\\n  --url https://cockroachlabs.cloud/api/scim/v2/Groups/{id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"displayName\":\"Test SCIM\",\"id\":\"23a35c27-23d3-4c03-b4c5-6443c09e7173\",\"members\":[{\"display\":\"croach@example.com\",\"value\":\"45a35c27-23d3-4d03-c4c5-9043c09e7175\"}],\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]}'"
+            "source": "curl --request PUT \\\n  --url https://cockroachlabs.cloud/api/scim/v2/Groups/{id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"displayName\":\"Test SCIM\",\"members\":[{\"display\":\"croach@example.com\",\"value\":\"45a35c27-23d3-4d03-c4c5-9043c09e7175\"}],\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]}'"
           }
         ]
       }
@@ -3267,7 +3267,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"name\":\"test-cluster\",\"plan\":\"STANDARD\",\"provider\":\"GCP\",\"spec\":{\"serverless\":{\"regions\":[\"us-central1\"],\"usage_limits\":{\"provisioned_virtual_cpus\":\"2\"}}}}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"name\":\"test-cluster\",\"provider\":\"GCP\",\"spec\":{\"plan\":\"STANDARD\",\"serverless\":{\"regions\":[\"us-central1\"],\"usage_limits\":{\"provisioned_virtual_cpus\":\"2\"}}}}'"
           }
         ]
       }
@@ -4203,7 +4203,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
           }
         ]
       }
@@ -4509,7 +4509,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows/{blackout_window_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"blackout_window_id\":\"12345678-1234-1234-1234-123456789012\",\"cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows/{blackout_window_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
           }
         ]
       }
@@ -6324,7 +6324,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/logexport \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"auth_principal\":\"my-gcp-project-id\",\"groups\":[{\"channels\":[\"OPS\",\"HEALTH\"],\"log_name\":\"devops\",\"min_level\":\"WARNING\"}],\"log_name\":\"default\",\"omitted_channels\":[\"SESSIONS\",\"SQL_PERF\"],\"redact\":true,\"shared_key\":\"shared-key\",\"type\":\"GCP_CLOUD_LOGGING\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/logexport \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"auth_principal\":\"my-gcp-project-id\",\"groups\":[{\"channels\":[\"OPS\",\"HEALTH\"],\"log_name\":\"devops\",\"min_level\":\"WARNING\"}],\"log_name\":\"default\",\"omitted_channels\":[\"SESSIONS\",\"SQL_PERF\"],\"redact\":true,\"type\":\"GCP_CLOUD_LOGGING\"}'"
           }
         ]
       }
@@ -7992,7 +7992,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"9f8e7d6c-5b4a-3210-fedc-ba9876543210\",\"region\":\"us-east1\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"region\":\"us-east1\"}'"
           }
         ]
       }
@@ -8277,7 +8277,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant/source-ca-cert \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"9f8e7d6c-5b4a-3210-fedc-ba9876543210\",\"x509_pem_cert\":\"-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant/source-ca-cert \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"x509_pem_cert\":\"-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----\"}'"
           }
         ]
       }
@@ -9896,7 +9896,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed100\",\"description\":\"egress for GCP storage buckets\",\"destination\":\"storage.googleapis.com\",\"name\":\"roach-buckets\",\"ports\":[443,80],\"type\":\"FQDN\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"description\":\"egress for GCP storage buckets\",\"destination\":\"storage.googleapis.com\",\"name\":\"roach-buckets\",\"ports\":[443,80],\"type\":\"FQDN\"}'"
           }
         ]
       }
@@ -10319,7 +10319,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules/{rule_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed100\",\"ports\":[443,80],\"rule_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed2aa\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules/{rule_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"ports\":[443,80]}'"
           }
         ]
       }
@@ -10513,7 +10513,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/private-endpoint-connections \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed2aa\",\"endpoint_id\":\"e-65de2gf3\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/private-endpoint-connections \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"endpoint_id\":\"e-65de2gf3\"}'"
           }
         ]
       }
@@ -12526,7 +12526,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{destination_cluster_id}/restores \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"backup_id\":\"1234abcd-1234-1234-abcd-12345678abcd\",\"destination_cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"objects\":[{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table1\"},{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table2\"}],\"restore_opts\":{\"into_db\":\"database2\",\"schema_only\":true},\"type\":\"TABLE\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{destination_cluster_id}/restores \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"backup_id\":\"1234abcd-1234-1234-abcd-12345678abcd\",\"objects\":[{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table1\"},{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table2\"}],\"restore_opts\":{\"into_db\":\"database2\",\"schema_only\":true},\"type\":\"TABLE\"}'"
           }
         ]
       }
@@ -15775,7 +15775,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"algorithm\":\"RS256\",\"expires_at\":\"2023-03-22T20:23:11.285067Z\",\"name\":\"ci signer\",\"public_key\":\"-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkq...\\n-----END PUBLIC KEY-----\\n\",\"service_account_id\":\"abcd1234-abcd-abcd-1234-abcdef123456\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"algorithm\":\"RS256\",\"expires_at\":\"2023-03-22T20:23:11.285067Z\",\"name\":\"ci signer\",\"public_key\":\"-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkq...\\n-----END PUBLIC KEY-----\\n\"}'"
           }
         ]
       }
@@ -16595,7 +16595,6 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed100",
           "description": "egress for GCP storage buckets",
           "destination": "storage.googleapis.com",
           "name": "roach-buckets",
@@ -16612,7 +16611,7 @@
             "$ref": "#/components/schemas/EgressRule"
           }
         },
-        "required": ["rule"],
+        "required": ["Rule"],
         "title": "AddEgressRuleResponse"
       },
       "AddJWTIssuerRequest": {
@@ -16658,7 +16657,6 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa",
           "endpoint_id": "e-65de2gf3"
         },
         "required": ["endpoint_id"],
@@ -17474,7 +17472,6 @@
           "created_at": "2022-03-22T20:23:11.285067Z",
           "creator_id": "7cde0cd9-0d8a-4008-8f90-45092ce8afc1",
           "id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa",
-          "is_customer_cloud_account": false,
           "labels": {
             "cost_center": "12345",
             "env": "prod"
@@ -17508,8 +17505,7 @@
           "config",
           "regions",
           "cidr_range",
-          "labels",
-          "is_customer_cloud_account"
+          "labels"
         ]
       },
       "ClusterConfig": {
@@ -17761,7 +17757,6 @@
           }
         },
         "example": {
-          "cluster_id": "12345678-1234-1234-1234-123456789012",
           "end_time": "2025-10-15T06:00:00Z",
           "start_time": "2025-10-15T00:00:00Z"
         },
@@ -17784,9 +17779,9 @@
         },
         "example": {
           "name": "test-cluster",
-          "plan": "STANDARD",
           "provider": "GCP",
           "spec": {
+            "plan": "STANDARD",
             "serverless": {
               "regions": ["us-central1"],
               "usage_limits": {
@@ -17940,7 +17935,6 @@
           }
         },
         "example": {
-          "cluster_id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
           "region": "us-east1"
         },
         "title": "CreateMigrationAssistantRequest"
@@ -17986,7 +17980,6 @@
         },
         "example": {
           "backup_id": "1234abcd-1234-1234-abcd-12345678abcd",
-          "destination_cluster_id": "12345678-1234-1234-1234-123456789012",
           "objects": [
             {
               "database": "database1",
@@ -18055,8 +18048,7 @@
           "algorithm": "RS256",
           "expires_at": "2023-03-22T20:23:11.285067Z",
           "name": "ci signer",
-          "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...\n-----END PUBLIC KEY-----\n",
-          "service_account_id": "abcd1234-abcd-abcd-1234-abcdef123456"
+          "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...\n-----END PUBLIC KEY-----\n"
         },
         "required": ["name", "public_key", "algorithm", "expires_at"]
       },
@@ -18556,7 +18548,7 @@
             "$ref": "#/components/schemas/EgressRule"
           }
         },
-        "required": ["rule"],
+        "required": ["Rule"],
         "title": "DeleteEgressRuleResponse"
       },
       "DeleteMetricExportResponse": {
@@ -18629,9 +18621,7 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed100",
-          "ports": [443, 80],
-          "rule_id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa"
+          "ports": [443, 80]
         },
         "title": "EditEgressRuleRequest"
       },
@@ -18642,7 +18632,7 @@
             "$ref": "#/components/schemas/EgressRule"
           }
         },
-        "required": ["rule"],
+        "required": ["Rule"],
         "title": "EditEgressRuleResponse"
       },
       "Edition.Type": {
@@ -18992,7 +18982,6 @@
           "log_name": "default",
           "omitted_channels": ["SESSIONS", "SQL_PERF"],
           "redact": true,
-          "shared_key": "shared-key",
           "type": "GCP_CLOUD_LOGGING"
         },
         "required": ["type", "log_name"],
@@ -19216,7 +19205,7 @@
             "$ref": "#/components/schemas/PersonUserInfo"
           }
         },
-        "required": ["users"]
+        "required": ["user"]
       },
       "GetPrivateEndpointTrustedOwnerResponse": {
         "type": "object",
@@ -20839,7 +20828,7 @@
           }
         },
         "example": {
-          "activation_at": "2006-01-03T15:04:15Z",
+          "activated_at": "2006-01-03T15:04:15Z",
           "created_at": "2006-01-02T15:04:05Z",
           "failover_at": "2006-01-03T15:04:05Z",
           "id": "00000000-0000-0000-0000-000000000001",
@@ -20909,16 +20898,15 @@
           }
         },
         "example": {
-          "cloud": "AWS",
           "cloud_provider": "AWS",
           "endpoint_id": "2w543-45643-323fd",
           "endpoint_service_id": "34t-4t446-876bm",
-          "region": "us-east-1",
+          "region_name": "us-east-1",
           "service_name": "com.vpc-serv1",
           "status": "STATUS_AVAILABLE"
         },
         "required": [
-          "region",
+          "region_name",
           "cloud_provider",
           "status",
           "endpoint_id",
@@ -22150,8 +22138,6 @@
           }
         },
         "example": {
-          "blackout_window_id": "12345678-1234-1234-1234-123456789012",
-          "cluster_id": "12345678-1234-1234-1234-123456789012",
           "end_time": "2025-10-15T06:00:00Z",
           "start_time": "2025-10-15T00:00:00Z"
         },
@@ -22356,7 +22342,6 @@
         },
         "example": {
           "displayName": "Test SCIM",
-          "id": "23a35c27-23d3-4c03-b4c5-6443c09e7173",
           "members": [
             {
               "display": "croach@example.com",
@@ -22411,7 +22396,6 @@
           }
         },
         "example": {
-          "cluster_id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
           "x509_pem_cert": "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
         },
         "required": ["x509_pem_cert"],
