@@ -1,7 +1,7 @@
 # ReplicationStreamStatusType
 
 ## Enum
-> status describes the desired status of the replication stream.   - STARTING: signifies that a stream is starting  - REPLICATING: during an update request, status 'REPLICATING' is allowed to transition to 'FAILING_OVER' or 'CANCELED'. Other status transitions are not supported.  - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.  - COMPLETED: signifies that a failover is complete.  - CANCELED: signifies that a stream is canceled.
+> status describes the desired status of the replication stream.   - STARTING: signifies that a stream is starting  - REPLICATING: signifies that the standby is keeping up with the primary and failover is available.  - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.  - COMPLETED: signifies that a failover is complete.  - CANCELED: signifies that a stream is canceled.
 
 * `STARTING` (value: `"STARTING"`)
 

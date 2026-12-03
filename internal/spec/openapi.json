@@ -14365,7 +14365,7 @@
       "patch": {
         "operationId": "CockroachCloud_UpdatePhysicalReplicationStream",
         "summary": "Update a physical replication stream",
-        "description": "Can be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
+        "description": "Only two `status` values are accepted. `FAILING_OVER` starts a failover; send it while the stream is `REPLICATING` and its initial scan has completed. `CANCELED` cancels the stream while it is `REPLICATING` (including during its initial data-copy phase, before failover becomes available) or `STARTING`. During a failover, it is refused unless replication has paused or errored. Other values return `InvalidArgument`. During a failover, send `failover_at` alone to reschedule it.\n\nCan be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
         "parameters": [
           {
             "name": "id",
@@ -21186,7 +21186,7 @@
         "required": ["trusted_owner"]
       },
       "ReplicationStreamStatus.Type": {
-        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: during an update request, status 'REPLICATING' is allowed to transition to 'FAILING_OVER' or 'CANCELED'.\nOther status transitions are not supported.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
+        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: signifies that the standby is keeping up with the primary and failover\nis available.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
         "type": "string",
         "enum": [
           "STARTING",
