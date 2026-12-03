@@ -14704,7 +14704,7 @@
       "patch": {
         "operationId": "CockroachCloud_UpdatePhysicalReplicationStream",
         "summary": "Update a physical replication stream",
-        "description": "Only two `status` values are accepted. `FAILING_OVER` starts a failover; send it while the stream is `REPLICATING` and its initial scan has completed. `CANCELED` cancels the stream while it is `REPLICATING` (including during its initial data-copy phase, before failover becomes available) or `STARTING`. During a failover, it is refused unless replication has paused or errored. Other values return `InvalidArgument`. During a failover, send `failover_at` alone to reschedule it.\n\nCan be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
+        "description": "Only two `status` values are accepted. `FAILING_OVER` starts a failover; send it once the stream reports a `replicated_time`. `CANCELED` cancels a stream that has not completed or been canceled. During a failover, it is refused unless the stream has no `replicated_time` or replication has paused or errored. Other values return `InvalidArgument`. During a failover, send `failover_at` alone to reschedule it.\n\nCan be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
         "parameters": [
           {
             "name": "id",
@@ -21568,17 +21568,17 @@
             "type": "string"
           },
           "replicated_time": {
-            "description": "replicated_time is the timestamp indicating the point up to which\ndata has been replicated. The window between replicated_time and\nthe actual time is known as replication lag. This field will be\npresent when a replication stream is in the REPLICATING state.",
+            "description": "replicated_time is the timestamp indicating the point up to which\ndata has been replicated. The window between replicated_time and\nthe actual time is known as replication lag. This field is absent\nuntil the standby has copied the primary's existing data. Failover\nis available only once it is present.",
             "type": "string",
             "format": "date-time"
           },
           "replication_lag_seconds": {
-            "description": "replication_lag_seconds is the replication lag (current time minus\nreplicated time) in seconds. This field will be present when a\nreplication stream is in the REPLICATING state.",
+            "description": "replication_lag_seconds is the replication lag (current time minus\nreplicated time) in seconds. This field is present whenever\nreplicated_time is.",
             "type": "integer",
             "format": "int32"
           },
           "retained_time": {
-            "description": "retained_time is the timestamp indicating the lower bound that the\nreplication stream can failover to. This field will be present\nwhen a replication stream is in the REPLICATING state.",
+            "description": "retained_time is the timestamp indicating the lower bound that the\nreplication stream can failover to. This field is absent until the\nstandby reports it.",
             "type": "string",
             "format": "date-time"
           },
@@ -21965,7 +21965,7 @@
         ]
       },
       "ReplicationStreamStatus.Type": {
-        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: signifies that the standby is keeping up with the primary and failover\nis available.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
+        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: signifies that the standby is receiving the primary's changes. Failover\nis available once the stream reports a 'replicated_time'.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
         "type": "string",
         "enum": [
           "STARTING",
