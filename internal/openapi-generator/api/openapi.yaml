@@ -9,7 +9,7 @@ info:
   version: 2026-09-15
 externalDocs:
   description: Use the CockroachDB Cloud API
-  url: https://www.cockroachlabs.com/docs/cockroachcloud/cloud-api.html
+  url: https://docs.cockroachlabs.com/docs/cockroachcloud/cloud-api
 servers:
 - url: https://cockroachlabs.cloud
 security:
@@ -11332,7 +11332,7 @@ paths:
         Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.
 
         Roles that will be removed or added as a result of this call must follow the CC rules for role assignment:
-        https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+        https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
       operationId: CockroachCloud_SetRolesForUser
       parameters:
       - description: "user_id is the ID of the user, service account, or group."
@@ -11405,7 +11405,7 @@ paths:
         Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.
 
         Roles that will be removed as a result of this call must follow the CC rules for role assignment:
-        https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+        https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
       operationId: CockroachCloud_RemoveUserFromRole
       parameters:
       - description: |-
@@ -11516,7 +11516,7 @@ paths:
         Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.
 
         Roles that will be added as a result of this call must follow the CC rules for role assignment:
-        https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+        https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
       operationId: CockroachCloud_AddUserToRole
       parameters:
       - description: "user_id is the ID of the user, service account, or group to\
@@ -13466,7 +13466,7 @@ components:
         frequency_minutes:
           description: |-
             How frequently in minutes that backups are taken, which will determine the
-            [RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)
+            [RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)
             of the cluster.
           format: int32
           type: integer
@@ -14072,7 +14072,7 @@ components:
       type: object
     ClusterMajorVersion:
       description: "For more information about CockroachDB cluster version support,\
-        \ see https://www.cockroachlabs.com/docs/releases/release-support-policy.html"
+        \ see https://docs.cockroachlabs.com/docs/releases/release-support-policy"
       example:
         support_status: null
         support_end: 2000-01-23T04:56:07.000+00:00
@@ -14184,7 +14184,7 @@ components:
          - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.
          - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.
          - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.
-         - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://www.cockroachlabs.com/docs/stable/upgrade-cockroach-version.html
+         - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://docs.cockroachlabs.com/docs/stable/upgrade-cockroach-version
          - ROLLBACK_RUNNING: A rollback operation is currently in progress.
       enum:
       - FINALIZED
@@ -14970,7 +14970,7 @@ components:
           description: |-
             The CockroachDB major version for the cluster. i.e. v24.1. The latest
             version is used if omitted. The version passed must be one of the
-            [currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).
+            [currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).
           type: string
         hardware:
           $ref: '#/components/schemas/DedicatedHardwareCreateSpecification'
@@ -15009,7 +15009,7 @@ components:
             cluster is started with a virtual cluster architecture. This field
             is restricted to Limited Access usage; see our documentation for
             details:
-            https://www.cockroachlabs.com/docs/stable/cluster-virtualization-overview
+            https://docs.cockroachlabs.com/docs/stable/cluster-virtualization-overview
           type: boolean
       required:
       - hardware
@@ -15280,11 +15280,11 @@ components:
         cluster reports one or the other, never both.
 
          - STANDARD: The Standard edition grants the Standard capability set. See
-        [Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)
+        [Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)
         for the capabilities each edition includes.
          - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the
         Mission Critical capabilities. See
-        [Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)
+        [Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)
         for the capabilities each edition includes.
       enum:
       - STANDARD
@@ -16510,7 +16510,7 @@ components:
           description: |-
             The CockroachDB major version for the cluster. i.e. v24.1. The latest
             version is used if omitted. The version passed must be one of the
-            [currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).
+            [currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).
           type: string
         hardware:
           $ref: '#/components/schemas/DedicatedHardwareCreateSpecification'
@@ -19368,7 +19368,7 @@ components:
           description: |-
             pods represents each individual CRDB pod name that should be disrupted.
             Pod names can be found using the
-            [ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).
+            [ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).
           items:
             type: string
           type: array
@@ -19377,7 +19377,7 @@ components:
             region_code is the cloud provider specific region code of the region. (i.e
             us-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for
             each node the cluster can be found using the
-            [ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).
+            [ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).
           type: string
       required:
       - is_whole_region
@@ -19569,7 +19569,7 @@ components:
           title: |-
             Allows a table to be restored even if it contains a column whose
             `DEFAULT` value depends on a sequence.
-            (See https://www.cockroachlabs.com/docs/stable/show-sequences)
+            (See https://docs.cockroachlabs.com/docs/stable/show-sequences)
           type: boolean
         skip_missing_views:
           description: |-
@@ -20408,7 +20408,7 @@ components:
         frequency_minutes:
           description: |-
             How frequently in minutes that backups are taken, which will determine the
-            [RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)
+            [RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)
             of the cluster.  Valid values are [5, 10, 15, 30, 60, 240, 1440].
           format: int32
           type: integer

@@ -14664,7 +14664,7 @@
       "put": {
         "operationId": "CockroachCloud_SetRolesForUser",
         "summary": "Replace the roles for a user, service account, or group with exactly those provided",
-        "description": "Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be removed or added as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be removed or added as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -14761,7 +14761,7 @@
       "delete": {
         "operationId": "CockroachCloud_RemoveUserFromRole",
         "summary": "Remove a role from a user, service account, or group",
-        "description": "Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.\n\nRoles that will be removed as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.\n\nRoles that will be removed as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -14890,7 +14890,7 @@
       "post": {
         "operationId": "CockroachCloud_AddUserToRole",
         "summary": "Add a role to a user, service account, or group",
-        "description": "Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be added as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be added as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -17071,7 +17071,7 @@
             "type": "boolean"
           },
           "frequency_minutes": {
-            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.",
+            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.",
             "type": "integer",
             "format": "int32"
           },
@@ -17543,7 +17543,7 @@
         "required": ["regional_disruptor_specifications"]
       },
       "ClusterMajorVersion": {
-        "description": "For more information about CockroachDB cluster version support, see https://www.cockroachlabs.com/docs/releases/release-support-policy.html",
+        "description": "For more information about CockroachDB cluster version support, see https://docs.cockroachlabs.com/docs/releases/release-support-policy",
         "type": "object",
         "properties": {
           "allowed_upgrades": {
@@ -17618,7 +17618,7 @@
         ]
       },
       "ClusterUpgradeStatus.Type": {
-        "description": " - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.\n - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.\n - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.\n - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://www.cockroachlabs.com/docs/stable/upgrade-cockroach-version.html\n - ROLLBACK_RUNNING: A rollback operation is currently in progress.",
+        "description": " - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.\n - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.\n - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.\n - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://docs.cockroachlabs.com/docs/stable/upgrade-cockroach-version\n - ROLLBACK_RUNNING: A rollback operation is currently in progress.",
         "type": "string",
         "enum": [
           "FINALIZED",
@@ -18395,7 +18395,7 @@
             "type": "string"
           },
           "cockroach_version": {
-            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
+            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
             "type": "string"
           },
           "hardware": {
@@ -18426,7 +18426,7 @@
           "supports_cluster_virtualization": {
             "description": "Limited Access",
             "type": "boolean",
-            "title": "supports_cluster_virtualization specifies whether an Advanced\ncluster is started with a virtual cluster architecture. This field\nis restricted to Limited Access usage; see our documentation for\ndetails:\nhttps://www.cockroachlabs.com/docs/stable/cluster-virtualization-overview"
+            "title": "supports_cluster_virtualization specifies whether an Advanced\ncluster is started with a virtual cluster architecture. This field\nis restricted to Limited Access usage; see our documentation for\ndetails:\nhttps://docs.cockroachlabs.com/docs/stable/cluster-virtualization-overview"
           }
         },
         "required": ["region_nodes", "hardware"]
@@ -18646,7 +18646,7 @@
         "title": "EditEgressRuleResponse"
       },
       "Edition.Type": {
-        "description": "A Continuum edition, which determines the capabilities a cluster's license\ngrants. Editions are available only to clusters in Cockroach Continuum\norganizations, and a request that sets an edition from a non-Continuum\norganization is rejected. Editions and plans are mutually exclusive, so a\ncluster reports one or the other, never both.\n\n - STANDARD: The Standard edition grants the Standard capability set. See\n[Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.\n - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the\nMission Critical capabilities. See\n[Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.",
+        "description": "A Continuum edition, which determines the capabilities a cluster's license\ngrants. Editions are available only to clusters in Cockroach Continuum\norganizations, and a request that sets an edition from a non-Continuum\norganization is rejected. Editions and plans are mutually exclusive, so a\ncluster reports one or the other, never both.\n\n - STANDARD: The Standard edition grants the Standard capability set. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.\n - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the\nMission Critical capabilities. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.",
         "type": "string",
         "enum": ["STANDARD", "MISSION_CRITICAL"]
       },
@@ -19455,7 +19455,7 @@
             "type": "string"
           },
           "cockroach_version": {
-            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
+            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
             "type": "string"
           },
           "hardware": {
@@ -21159,14 +21159,14 @@
             "type": "boolean"
           },
           "pods": {
-            "description": "pods represents each individual CRDB pod name that should be disrupted.\nPod names can be found using the\n[ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
+            "description": "pods represents each individual CRDB pod name that should be disrupted.\nPod names can be found using the\n[ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
             "type": "array",
             "items": {
               "type": "string"
             }
           },
           "region_code": {
-            "description": "region_code is the cloud provider specific region code of the region. (i.e\nus-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for\neach node the cluster can be found using the\n[ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
+            "description": "region_code is the cloud provider specific region code of the region. (i.e\nus-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for\neach node the cluster can be found using the\n[ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
             "type": "string"
           }
         },
@@ -21352,7 +21352,7 @@
           },
           "skip_missing_sequences": {
             "type": "boolean",
-            "title": "Allows a table to be restored even if it contains a column whose\n`DEFAULT` value depends on a sequence.\n(See https://www.cockroachlabs.com/docs/stable/show-sequences)"
+            "title": "Allows a table to be restored even if it contains a column whose\n`DEFAULT` value depends on a sequence.\n(See https://docs.cockroachlabs.com/docs/stable/show-sequences)"
           },
           "skip_missing_views": {
             "description": "Allows the job to skip restoring views that cannot be\nrestored because their dependencies are not included in the\ncurrent restore job.",
@@ -22119,7 +22119,7 @@
             "type": "boolean"
           },
           "frequency_minutes": {
-            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.  Valid values are [5, 10, 15, 30, 60, 240, 1440].",
+            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.  Valid values are [5, 10, 15, 30, 60, 240, 1440].",
             "type": "integer",
             "format": "int32"
           },
@@ -22828,7 +22828,7 @@
   ],
   "externalDocs": {
     "description": "Use the CockroachDB Cloud API",
-    "url": "https://www.cockroachlabs.com/docs/cockroachcloud/cloud-api.html"
+    "url": "https://docs.cockroachlabs.com/docs/cockroachcloud/cloud-api"
   },
   "security": [
     {

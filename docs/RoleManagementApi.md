@@ -22,7 +22,7 @@ Add a role to a user, service account, or group
 Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.
 
 Roles that will be added as a result of this call must follow the CC rules for role assignment:
-https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
 
 ### Example
 
@@ -321,7 +321,7 @@ Remove a role from a user, service account, or group
 Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.
 
 Roles that will be removed as a result of this call must follow the CC rules for role assignment:
-https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
 
 ### Example
 
@@ -399,7 +399,7 @@ Replace the roles for a user, service account, or group with exactly those provi
 Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.
 
 Roles that will be removed or added as a result of this call must follow the CC rules for role assignment:
-https://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
+https://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles
 
 ### Example
 
