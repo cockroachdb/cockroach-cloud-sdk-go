@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | name of the api key. | [optional] 
+**Name** | Pointer to **string** | The new name of the api key. Required; must not be empty. | [optional] 
 
 ## Methods
 

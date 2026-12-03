@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Pagination** | Pointer to [**KeysetPaginationResponse**](KeysetPaginationResponse.md) |  | [optional] 
-**ServiceAccounts** | [**[]ServiceAccount**](ServiceAccount.md) |  | 
+**ServiceAccounts** | [**[]ServiceAccount**](ServiceAccount.md) | The service accounts matching the request filters. | 
 
 ## Methods
 

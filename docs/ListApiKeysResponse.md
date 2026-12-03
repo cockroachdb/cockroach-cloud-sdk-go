@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApiKeys** | [**[]ApiKey**](ApiKey.md) |  | 
+**ApiKeys** | [**[]ApiKey**](ApiKey.md) | The api keys matching the request filters. | 
 **Pagination** | Pointer to [**KeysetPaginationResponse**](KeysetPaginationResponse.md) |  | [optional] 
 
 ## Methods

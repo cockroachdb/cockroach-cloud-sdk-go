@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Azs** | Pointer to **[]string** |  | [optional] 
 **IsWholeRegion** | **bool** | is_whole_region denotes whether the whole region should be disrupted.  If a specific pod or az is passed, this value should be false. | 
-**Pods** | Pointer to **[]string** | pods represents each individual CRDB pod name that should be disrupted. Pod names can be found using the [ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes). | [optional] 
-**RegionCode** | **string** | region_code is the cloud provider specific region code of the region. (i.e us-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for each node the cluster can be found using the [ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes). | 
+**Pods** | Pointer to **[]string** | pods represents each individual CRDB pod name that should be disrupted. Pod names can be found using the [ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes). | [optional] 
+**RegionCode** | **string** | region_code is the cloud provider specific region code of the region. (i.e us-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for each node the cluster can be found using the [ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes). | 
 
 ## Methods
 

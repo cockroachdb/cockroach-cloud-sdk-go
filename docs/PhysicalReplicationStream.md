@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **FailoverAt** | Pointer to **time.Time** | failover_at is the time for which failover is requested. If the user sets the status to &#39;FAILING_OVER&#39; but omits failover_at, the failover time will default to the latest consistent replicated time. Otherwise, the user can pick a time up to one hour in the future to schedule a failover, or a time in the past to restore the cluster to a recent state. This field will be present if the user has requested failover at a future time. | [optional] 
 **Id** | **string** | id is the UUID of the replication stream. | 
 **PrimaryClusterId** | **string** | primary_cluster_id is the ID of the cluster that is being replicated. | 
-**ReplicatedTime** | Pointer to **time.Time** | replicated_time is the timestamp indicating the point up to which data has been replicated. The window between replicated_time and the actual time is known as replication lag. This field will be present when a replication stream is in the REPLICATING state. | [optional] 
-**ReplicationLagSeconds** | Pointer to **int32** | replication_lag_seconds is the replication lag (current time minus replicated time) in seconds. This field will be present when a replication stream is in the REPLICATING state. | [optional] 
-**RetainedTime** | Pointer to **time.Time** | retained_time is the timestamp indicating the lower bound that the replication stream can failover to. This field will be present when a replication stream is in the REPLICATING state. | [optional] 
+**ReplicatedTime** | Pointer to **time.Time** | replicated_time is the timestamp indicating the point up to which data has been replicated. The window between replicated_time and the actual time is known as replication lag. This field is absent until the standby has copied the primary&#39;s existing data. Failover is available only once it is present. | [optional] 
+**ReplicationLagSeconds** | Pointer to **int32** | replication_lag_seconds is the replication lag (current time minus replicated time) in seconds. This field is present whenever replicated_time is. | [optional] 
+**RetainedTime** | Pointer to **time.Time** | retained_time is the timestamp indicating the lower bound that the replication stream can failover to. This field is absent until the standby reports it. | [optional] 
 **StandbyClusterId** | **string** | standby_cluster_id is the ID of the standby cluster that data is being replicated to. | 
 **Status** | [**ReplicationStreamStatusType**](ReplicationStreamStatusType.md) |  | 
 

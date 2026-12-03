@@ -239,6 +239,8 @@ Name | Type | Description  | Notes
 
 Update a physical replication stream
 
+Only two `status` values are accepted. `FAILING_OVER` starts a failover; send it once the stream reports a `replicated_time`. `CANCELED` cancels a stream that has not completed or been canceled. During a failover, it is refused unless the stream has no `replicated_time` or replication has paused or errored. Other values return `InvalidArgument`. During a failover, send `failover_at` alone to reschedule it.
+
 Can be used by the following roles assigned at the organization, folder or cluster scope:
 - CLUSTER_ADMIN
 

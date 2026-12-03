@@ -1,7 +1,7 @@
 # CurrencyType
 
 ## Enum
->  - COCKROACH_CREDITS: COCKROACH_CREDITS is the same credits currency as CRDB_CLOUD_CREDITS, reported under its current name. Organizations on Continuum receive this value; all others continue to receive CRDB_CLOUD_CREDITS.
+>  - USD: USD is the currency representing the United States dollar.  - CRDB_CLOUD_CREDITS: CRDB_CLOUD_CREDITS is the credit currency for non-Continuum Cloud organizations.  - COCKROACH_CREDITS: COCKROACH_CREDITS is the credit currency for Continuum Cloud organizations.
 
 * `USD` (value: `"USD"`)
 

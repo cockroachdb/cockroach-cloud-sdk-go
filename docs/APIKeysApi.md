@@ -322,7 +322,7 @@ import (
 
 func main() {
     id := "id_example" // string | The ID of the api key.
-    updateApiKeySpecification := *openapiclient.NewUpdateApiKeySpecification() // UpdateApiKeySpecification | 
+    updateApiKeySpecification := *openapiclient.NewUpdateApiKeySpecification() // UpdateApiKeySpecification | The new name for the api key. Required.
 
     configuration := openapiclient.NewConfiguration()
     api_client := openapiclient.NewClient(configuration)
@@ -349,7 +349,7 @@ Name | Type | Description  | Notes
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updateApiKeySpecification** | [**UpdateApiKeySpecification**](UpdateApiKeySpecification.md) |  | 
+ **updateApiKeySpecification** | [**UpdateApiKeySpecification**](UpdateApiKeySpecification.md) | The new name for the api key. Required. | 
 
 ### Return type
 

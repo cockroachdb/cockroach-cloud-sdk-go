@@ -20,28 +20,38 @@ package client
 
 // GetPersonUsersByEmailResponse struct for GetPersonUsersByEmailResponse.
 type GetPersonUsersByEmailResponse struct {
-	User *PersonUserInfo `json:"user,omitempty"`
+	User PersonUserInfo `json:"user"`
 }
 
 // NewGetPersonUsersByEmailResponse instantiates a new GetPersonUsersByEmailResponse object.
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPersonUsersByEmailResponse() *GetPersonUsersByEmailResponse {
+func NewGetPersonUsersByEmailResponse(user PersonUserInfo) *GetPersonUsersByEmailResponse {
+	p := GetPersonUsersByEmailResponse{}
+	p.User = user
+	return &p
+}
+
+// NewGetPersonUsersByEmailResponseWithDefaults instantiates a new GetPersonUsersByEmailResponse object.
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPersonUsersByEmailResponseWithDefaults() *GetPersonUsersByEmailResponse {
 	p := GetPersonUsersByEmailResponse{}
 	return &p
 }
 
-// GetUser returns the User field value if set, zero value otherwise.
+// GetUser returns the User field value.
 func (o *GetPersonUsersByEmailResponse) GetUser() PersonUserInfo {
-	if o == nil || o.User == nil {
+	if o == nil {
 		var ret PersonUserInfo
 		return ret
 	}
-	return *o.User
+
+	return o.User
 }
 
-// SetUser gets a reference to the given PersonUserInfo and assigns it to the User field.
+// SetUser sets field value.
 func (o *GetPersonUsersByEmailResponse) SetUser(v PersonUserInfo) {
-	o.User = &v
+	o.User = v
 }

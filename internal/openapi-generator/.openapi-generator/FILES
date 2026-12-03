@@ -11,6 +11,7 @@ docs/AddJWTIssuerRequest.md
 docs/AddPrivateEndpointConnectionBody.md
 docs/AddPrivateEndpointTrustedOwnerBody.md
 docs/AddPrivateEndpointTrustedOwnerResponse.md
+docs/AddServiceAccountIPAllowlistEntryBody.md
 docs/AllowlistEntry.md
 docs/AllowlistEntry1.md
 docs/Any.md
@@ -175,6 +176,7 @@ docs/ListRestoresResponse.md
 docs/ListRoleGrantsResponse.md
 docs/ListSQLUsersResponse.md
 docs/ListServiceAccountCredentialsResponse.md
+docs/ListServiceAccountIPAllowlistEntriesResponse.md
 docs/ListServiceAccountsResponse.md
 docs/ListVirtualClusterWorkspacesResponse.md
 docs/LogExportApi.md
@@ -267,6 +269,7 @@ docs/ServiceAccount.md
 docs/ServiceAccountCredential.md
 docs/ServiceAccountCredentialAlgorithmType.md
 docs/ServiceAccountCredentialTypeType.md
+docs/ServiceAccountIPAllowlistEntry.md
 docs/ServiceAccountsApi.md
 docs/SetAWSEndpointConnectionStatusType.md
 docs/SetAwsEndpointConnectionStateBody.md
@@ -292,6 +295,7 @@ docs/UpdateJWTIssuerBody.md
 docs/UpdateMigrationAssistantSourceCACertBody.md
 docs/UpdatePhysicalReplicationStreamSpec.md
 docs/UpdateSQLUserPasswordBody.md
+docs/UpdateServiceAccountIPAllowlistEntryBody.md
 docs/UpdateServiceAccountSpecification.md
 docs/UpdateUserBody.md
 docs/UpdateVirtualClusterSpecification.md
@@ -310,6 +314,7 @@ model_add_jwt_issuer_request.go
 model_add_private_endpoint_connection_body.go
 model_add_private_endpoint_trusted_owner_body.go
 model_add_private_endpoint_trusted_owner_response.go
+model_add_service_account_ip_allowlist_entry_body.go
 model_allowlist_entry.go
 model_allowlist_entry_1.go
 model_any.go
@@ -461,6 +466,7 @@ model_list_private_endpoint_trusted_owners_response.go
 model_list_restores_response.go
 model_list_role_grants_response.go
 model_list_service_account_credentials_response.go
+model_list_service_account_ip_allowlist_entries_response.go
 model_list_service_accounts_response.go
 model_list_sql_users_response.go
 model_list_virtual_cluster_workspaces_response.go
@@ -542,6 +548,7 @@ model_service_account.go
 model_service_account_credential.go
 model_service_account_credential_algorithm_type.go
 model_service_account_credential_type_type.go
+model_service_account_ip_allowlist_entry.go
 model_set_aws_endpoint_connection_state_body.go
 model_set_aws_endpoint_connection_status_type.go
 model_set_client_ca_cert_body.go
@@ -566,6 +573,7 @@ model_update_group_body.go
 model_update_jwt_issuer_body.go
 model_update_migration_assistant_source_ca_cert_body.go
 model_update_physical_replication_stream_spec.go
+model_update_service_account_ip_allowlist_entry_body.go
 model_update_service_account_specification.go
 model_update_sql_user_password_body.go
 model_update_user_body.go

@@ -20,7 +20,7 @@ package client
 
 // UpdateApiKeySpecification struct for UpdateApiKeySpecification.
 type UpdateApiKeySpecification struct {
-	// name of the api key.
+	// The new name of the api key. Required; must not be empty.
 	Name *string `json:"name,omitempty"`
 }
 

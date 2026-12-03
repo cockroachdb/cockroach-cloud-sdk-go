@@ -20,7 +20,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/cockroachdb/cockroach-cloud-sdk-go/v10/pkg/client"
+	"github.com/cockroachdb/cockroach-cloud-sdk-go/v11/pkg/client"
 )
 
 func TestContextWithHeader(t *testing.T) {

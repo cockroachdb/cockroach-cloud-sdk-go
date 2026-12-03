@@ -20,8 +20,9 @@ package client
 
 // ListServiceAccountsResponse struct for ListServiceAccountsResponse.
 type ListServiceAccountsResponse struct {
-	Pagination      *KeysetPaginationResponse `json:"pagination,omitempty"`
-	ServiceAccounts []ServiceAccount          `json:"service_accounts"`
+	Pagination *KeysetPaginationResponse `json:"pagination,omitempty"`
+	// The service accounts matching the request filters.
+	ServiceAccounts []ServiceAccount `json:"service_accounts"`
 }
 
 // NewListServiceAccountsResponse instantiates a new ListServiceAccountsResponse object.

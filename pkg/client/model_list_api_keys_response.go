@@ -20,6 +20,7 @@ package client
 
 // ListApiKeysResponse struct for ListApiKeysResponse.
 type ListApiKeysResponse struct {
+	// The api keys matching the request filters.
 	ApiKeys    []ApiKey                  `json:"api_keys"`
 	Pagination *KeysetPaginationResponse `json:"pagination,omitempty"`
 }

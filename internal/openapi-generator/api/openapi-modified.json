@@ -771,7 +771,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PUT \\\n  --url https://cockroachlabs.cloud/api/scim/v2/Groups/{id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"displayName\":\"Test SCIM\",\"id\":\"23a35c27-23d3-4c03-b4c5-6443c09e7173\",\"members\":[{\"display\":\"croach@example.com\",\"value\":\"45a35c27-23d3-4d03-c4c5-9043c09e7175\"}],\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]}'"
+            "source": "curl --request PUT \\\n  --url https://cockroachlabs.cloud/api/scim/v2/Groups/{id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"displayName\":\"Test SCIM\",\"members\":[{\"display\":\"croach@example.com\",\"value\":\"45a35c27-23d3-4d03-c4c5-9043c09e7175\"}],\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]}'"
           }
         ]
       }
@@ -2511,12 +2511,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2602,12 +2596,6 @@
         },
         "tags": [
           "API Keys"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -2698,12 +2686,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2791,12 +2773,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2820,6 +2796,7 @@
           }
         ],
         "requestBody": {
+          "description": "The new name for the api key. Required.",
           "required": true,
           "content": {
             "application/json": {
@@ -2893,12 +2870,6 @@
         },
         "tags": [
           "API Keys"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -3272,7 +3243,7 @@
       "post": {
         "operationId": "CockroachCloud_CreateCluster",
         "summary": "Create and initialize a new cluster",
-        "description": "Can be used by the following roles assigned at the organization or folder scope:\n- CLUSTER_ADMIN\n- CLUSTER_CREATOR\n",
+        "description": "In Cockroach Continuum organizations, a Mission Critical edition cluster is created with PRIVATE network_visibility by default, and requesting PUBLIC network_visibility is an error.\n\nCan be used by the following roles assigned at the organization or folder scope:\n- CLUSTER_ADMIN\n- CLUSTER_CREATOR\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -3351,7 +3322,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"name\":\"test-cluster\",\"plan\":\"STANDARD\",\"provider\":\"GCP\",\"spec\":{\"serverless\":{\"regions\":[\"us-central1\"],\"usage_limits\":{\"provisioned_virtual_cpus\":\"2\"}}}}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"name\":\"test-cluster\",\"provider\":\"GCP\",\"spec\":{\"plan\":\"STANDARD\",\"serverless\":{\"regions\":[\"us-central1\"],\"usage_limits\":{\"provisioned_virtual_cpus\":\"2\"}}}}'"
           }
         ]
       }
@@ -4318,7 +4289,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
           }
         ]
       }
@@ -4630,7 +4601,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows/{blackout_window_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"blackout_window_id\":\"12345678-1234-1234-1234-123456789012\",\"cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/blackout-windows/{blackout_window_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"end_time\":\"2025-10-15T06:00:00Z\",\"start_time\":\"2025-10-15T00:00:00Z\"}'"
           }
         ]
       }
@@ -6490,7 +6461,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/logexport \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"auth_principal\":\"my-gcp-project-id\",\"groups\":[{\"channels\":[\"OPS\",\"HEALTH\"],\"log_name\":\"devops\",\"min_level\":\"WARNING\"}],\"log_name\":\"default\",\"omitted_channels\":[\"SESSIONS\",\"SQL_PERF\"],\"redact\":true,\"shared_key\":\"shared-key\",\"type\":\"GCP_CLOUD_LOGGING\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/logexport \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"auth_principal\":\"my-gcp-project-id\",\"groups\":[{\"channels\":[\"OPS\",\"HEALTH\"],\"log_name\":\"devops\",\"min_level\":\"WARNING\"}],\"log_name\":\"default\",\"omitted_channels\":[\"SESSIONS\",\"SQL_PERF\"],\"redact\":true,\"type\":\"GCP_CLOUD_LOGGING\"}'"
           }
         ]
       }
@@ -8194,7 +8165,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"9f8e7d6c-5b4a-3210-fedc-ba9876543210\",\"region\":\"us-east1\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"region\":\"us-east1\"}'"
           }
         ]
       }
@@ -8485,7 +8456,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant/source-ca-cert \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"9f8e7d6c-5b4a-3210-fedc-ba9876543210\",\"x509_pem_cert\":\"-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/migration-assistant/source-ca-cert \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"x509_pem_cert\":\"-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----\"}'"
           }
         ]
       }
@@ -10149,7 +10120,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed100\",\"description\":\"egress for GCP storage buckets\",\"destination\":\"storage.googleapis.com\",\"name\":\"roach-buckets\",\"ports\":[443,80],\"type\":\"FQDN\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"description\":\"egress for GCP storage buckets\",\"destination\":\"storage.googleapis.com\",\"name\":\"roach-buckets\",\"ports\":[443,80],\"type\":\"FQDN\"}'"
           }
         ]
       }
@@ -10580,7 +10551,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules/{rule_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed100\",\"ports\":[443,80],\"rule_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed2aa\"}'"
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/egress-rules/{rule_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"ports\":[443,80]}'"
           }
         ]
       }
@@ -10778,7 +10749,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/private-endpoint-connections \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cluster_id\":\"35c4abb2-bb66-46d7-afed-25ebef5ed2aa\",\"endpoint_id\":\"e-65de2gf3\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/networking/private-endpoint-connections \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"endpoint_id\":\"e-65de2gf3\"}'"
           }
         ]
       }
@@ -12840,7 +12811,7 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{destination_cluster_id}/restores \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"backup_id\":\"1234abcd-1234-1234-abcd-12345678abcd\",\"destination_cluster_id\":\"12345678-1234-1234-1234-123456789012\",\"objects\":[{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table1\"},{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table2\"}],\"restore_opts\":{\"into_db\":\"database2\",\"schema_only\":true},\"type\":\"TABLE\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{destination_cluster_id}/restores \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"backup_id\":\"1234abcd-1234-1234-abcd-12345678abcd\",\"objects\":[{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table1\"},{\"database\":\"database1\",\"schema\":\"schema1\",\"table\":\"table2\"}],\"restore_opts\":{\"into_db\":\"database2\",\"schema_only\":true},\"type\":\"TABLE\"}'"
           }
         ]
       }
@@ -14733,7 +14704,7 @@
       "patch": {
         "operationId": "CockroachCloud_UpdatePhysicalReplicationStream",
         "summary": "Update a physical replication stream",
-        "description": "Can be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
+        "description": "Only two `status` values are accepted. `FAILING_OVER` starts a failover; send it once the stream reports a `replicated_time`. `CANCELED` cancels a stream that has not completed or been canceled. During a failover, it is refused unless the stream has no `replicated_time` or replication has paused or errored. Other values return `InvalidArgument`. During a failover, send `failover_at` alone to reschedule it.\n\nCan be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n",
         "parameters": [
           {
             "name": "id",
@@ -15041,7 +15012,7 @@
       "put": {
         "operationId": "CockroachCloud_SetRolesForUser",
         "summary": "Replace the roles for a user, service account, or group with exactly those provided",
-        "description": "Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be removed or added as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Replace the entire role set for a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be removed or added as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -15140,7 +15111,7 @@
       "delete": {
         "operationId": "CockroachCloud_RemoveUserFromRole",
         "summary": "Remove a role from a user, service account, or group",
-        "description": "Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.\n\nRoles that will be removed as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Remove a single role from a user, service account, or group by providing its ID in the user_id path parameter. A principal's last remaining role cannot be removed; because groups do not hold the implicit Org Member role that users and service accounts have, a group must always retain at least one other role.\n\nRoles that will be removed as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -15275,7 +15246,7 @@
       "post": {
         "operationId": "CockroachCloud_AddUserToRole",
         "summary": "Add a role to a user, service account, or group",
-        "description": "Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be added as a result of this call must follow the CC rules for role assignment:\nhttps://www.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
+        "description": "Add a single role to a user, service account, or group by providing its ID in the user_id path parameter.\n\nRoles that will be added as a result of this call must follow the CC rules for role assignment:\nhttps://docs.cockroachlabs.com/docs/cockroachcloud/authorization#organization-user-roles",
         "parameters": [
           {
             "name": "user_id",
@@ -15551,12 +15522,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15642,12 +15607,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -15738,12 +15697,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15831,12 +15784,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15852,6 +15799,7 @@
           {
             "name": "id",
             "in": "path",
+            "description": "The ID of the service account.",
             "required": true,
             "schema": {
               "type": "string"
@@ -15859,6 +15807,7 @@
           }
         ],
         "requestBody": {
+          "description": "The service account fields to update. Omitted fields are left unchanged.",
           "required": true,
           "content": {
             "application/json": {
@@ -15932,12 +15881,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -16076,12 +16019,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "red",
-            "label": "LIMITED ACCESS"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -16180,16 +16117,10 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "red",
-            "label": "LIMITED ACCESS"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"algorithm\":\"RS256\",\"expires_at\":\"2023-03-22T20:23:11.285067Z\",\"name\":\"ci signer\",\"public_key\":\"-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkq...\\n-----END PUBLIC KEY-----\\n\",\"service_account_id\":\"abcd1234-abcd-abcd-1234-abcdef123456\"}'"
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"algorithm\":\"RS256\",\"expires_at\":\"2023-03-22T20:23:11.285067Z\",\"name\":\"ci signer\",\"public_key\":\"-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkq...\\n-----END PUBLIC KEY-----\\n\"}'"
           }
         ]
       }
@@ -16286,6 +16217,130 @@
         "tags": [
           "Service Accounts"
         ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request DELETE \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials/{credential_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          }
+        ]
+      }
+    },
+    "/api/v1/service-accounts/{service_account_id}/ip-allowlist": {
+      "get": {
+        "operationId": "CockroachCloud_ListServiceAccountIPAllowlistEntries",
+        "summary": "List the IP allowlist entries for a service account.",
+        "description": "Sort order: CIDR address\n\nCan be used by the following roles assigned at the organization scope:\n- ORG_ADMIN\n- CLUSTER_ADMIN\n- AUDITOR\n",
+        "parameters": [
+          {
+            "name": "service_account_id",
+            "in": "path",
+            "description": "service_account_id identifies the service account whose IP allowlist is\nbeing listed.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pagination.page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pagination.limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pagination.as_of_time",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagination.sort_order",
+            "in": "query",
+            "description": " - ASC: Sort in ascending order. This is the default unless otherwise specified.\n - DESC: Sort in descending order.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListServiceAccountIPAllowlistEntriesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Service Accounts"
+        ],
         "x-badges": [
           {
             "color": "red",
@@ -16295,7 +16350,346 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request DELETE \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/credentials/{credential_id} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+            "source": "curl --request GET \\\n  --url 'https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/ip-allowlist?pagination.page=SOME_STRING_VALUE&pagination.limit=SOME_INTEGER_VALUE&pagination.as_of_time=SOME_STRING_VALUE&pagination.sort_order=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "CockroachCloud_AddServiceAccountIPAllowlistEntry",
+        "summary": "Add a new CIDR address to the service account IP allowlist.",
+        "description": "Can be used by the following roles assigned at the organization scope:\n- ORG_ADMIN\n",
+        "parameters": [
+          {
+            "name": "service_account_id",
+            "in": "path",
+            "description": "service_account_id identifies the service account to add the entry to.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddServiceAccountIPAllowlistEntryBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountIPAllowlistEntry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Service Accounts"
+        ],
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "LIMITED ACCESS"
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request POST \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/ip-allowlist \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"cidr_ip\":\"192.168.1.1\",\"cidr_mask\":32,\"name\":\"Example\"}'"
+          }
+        ]
+      }
+    },
+    "/api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask}": {
+      "delete": {
+        "operationId": "CockroachCloud_DeleteServiceAccountIPAllowlistEntry",
+        "summary": "Delete a service account IP allowlist entry.",
+        "description": "Can be used by the following roles assigned at the organization scope:\n- ORG_ADMIN\n",
+        "parameters": [
+          {
+            "name": "service_account_id",
+            "in": "path",
+            "description": "service_account_id identifies the service account that owns the entry.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cidr_ip",
+            "in": "path",
+            "description": "cidr_ip is the IP address component of the CIDR block to delete (IPv4 or\nIPv6).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cidr_mask",
+            "in": "path",
+            "description": "cidr_mask is the prefix length of the CIDR block to delete.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountIPAllowlistEntry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Service Accounts"
+        ],
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "LIMITED ACCESS"
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request DELETE \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "CockroachCloud_UpdateServiceAccountIPAllowlistEntry",
+        "summary": "Update a service account IP allowlist entry.",
+        "description": "Can be used by the following roles assigned at the organization scope:\n- ORG_ADMIN\n",
+        "parameters": [
+          {
+            "name": "service_account_id",
+            "in": "path",
+            "description": "service_account_id identifies the service account that owns the entry.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cidr_ip",
+            "in": "path",
+            "description": "cidr_ip is the IP address component of the CIDR block to update (IPv4 or\nIPv6).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cidr_mask",
+            "in": "path",
+            "description": "cidr_mask is the prefix length of the CIDR block to update.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceAccountIPAllowlistEntryBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountIPAllowlistEntry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Service Accounts"
+        ],
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "LIMITED ACCESS"
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/service-accounts/{service_account_id}/ip-allowlist/{cidr_ip}/{cidr_mask} \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"name\":\"Example\"}'"
           }
         ]
       }
@@ -16790,6 +17184,22 @@
               }
             }
           },
+          "429": {
+            "description": "Returned when the workspace's host cluster has no capacity for a new virtual cluster right now. Nothing is created. Retry after the delay in the Retry-After header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying the request.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
           "500": {
             "description": "Server error",
             "content": {
@@ -17030,7 +17440,6 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed100",
           "description": "egress for GCP storage buckets",
           "destination": "storage.googleapis.com",
           "name": "roach-buckets",
@@ -17056,7 +17465,7 @@
           }
         },
         "required": [
-          "rule"
+          "Rule"
         ],
         "title": "AddEgressRuleResponse"
       },
@@ -17106,7 +17515,6 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa",
           "endpoint_id": "e-65de2gf3"
         },
         "required": [
@@ -17145,6 +17553,34 @@
         "required": [
           "trusted_owner"
         ]
+      },
+      "AddServiceAccountIPAllowlistEntryBody": {
+        "type": "object",
+        "properties": {
+          "cidr_ip": {
+            "description": "cidr_ip is the IP address component of the CIDR block (IPv4 or IPv6).",
+            "type": "string"
+          },
+          "cidr_mask": {
+            "description": "cidr_mask is the prefix length of the CIDR block (0-32 for IPv4, 0-128 for\nIPv6).",
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "description": "name is an optional human-readable label for this entry.",
+            "type": "string"
+          }
+        },
+        "example": {
+          "cidr_ip": "192.168.1.1",
+          "cidr_mask": 32,
+          "name": "Example"
+        },
+        "required": [
+          "cidr_ip",
+          "cidr_mask"
+        ],
+        "title": "AddServiceAccountIPAllowlistEntryRequest"
       },
       "AllowlistEntry": {
         "type": "object",
@@ -17354,7 +17790,8 @@
           "AUDIT_LOG_ACTION_ADD_SERVICE_ACCOUNT_IP_ALLOWLIST",
           "AUDIT_LOG_ACTION_EDIT_SERVICE_ACCOUNT_IP_ALLOWLIST",
           "AUDIT_LOG_ACTION_DELETE_SERVICE_ACCOUNT_IP_ALLOWLIST",
-          "AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED"
+          "AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED",
+          "AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM"
         ]
       },
       "AuditLogEntry": {
@@ -17543,7 +17980,7 @@
             "type": "boolean"
           },
           "frequency_minutes": {
-            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.",
+            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.",
             "type": "integer",
             "format": "int32"
           },
@@ -17992,7 +18429,6 @@
           "created_at": "2022-03-22T20:23:11.285067Z",
           "creator_id": "7cde0cd9-0d8a-4008-8f90-45092ce8afc1",
           "id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa",
-          "is_customer_cloud_account": false,
           "labels": {
             "cost_center": "12345",
             "env": "prod"
@@ -18026,8 +18462,7 @@
           "config",
           "regions",
           "cidr_range",
-          "labels",
-          "is_customer_cloud_account"
+          "labels"
         ]
       },
       "ClusterConfig": {
@@ -18063,7 +18498,7 @@
         ]
       },
       "ClusterMajorVersion": {
-        "description": "For more information about CockroachDB cluster version support, see https://www.cockroachlabs.com/docs/releases/release-support-policy.html",
+        "description": "For more information about CockroachDB cluster version support, see https://docs.cockroachlabs.com/docs/releases/release-support-policy",
         "type": "object",
         "properties": {
           "allowed_upgrades": {
@@ -18148,7 +18583,7 @@
         ]
       },
       "ClusterUpgradeStatus.Type": {
-        "description": " - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.\n - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.\n - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.\n - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://www.cockroachlabs.com/docs/stable/upgrade-cockroach-version.html\n - ROLLBACK_RUNNING: A rollback operation is currently in progress.",
+        "description": " - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.\n - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.\n - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.\n - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://docs.cockroachlabs.com/docs/stable/upgrade-cockroach-version\n - ROLLBACK_RUNNING: A rollback operation is currently in progress.",
         "type": "string",
         "enum": [
           "FINALIZED",
@@ -18305,7 +18740,6 @@
           }
         },
         "example": {
-          "cluster_id": "12345678-1234-1234-1234-123456789012",
           "end_time": "2025-10-15T06:00:00Z",
           "start_time": "2025-10-15T00:00:00Z"
         },
@@ -18331,9 +18765,9 @@
         },
         "example": {
           "name": "test-cluster",
-          "plan": "STANDARD",
           "provider": "GCP",
           "spec": {
+            "plan": "STANDARD",
             "serverless": {
               "regions": [
                 "us-central1"
@@ -18502,7 +18936,6 @@
           }
         },
         "example": {
-          "cluster_id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
           "region": "us-east1"
         },
         "title": "CreateMigrationAssistantRequest"
@@ -18551,7 +18984,6 @@
         },
         "example": {
           "backup_id": "1234abcd-1234-1234-abcd-12345678abcd",
-          "destination_cluster_id": "12345678-1234-1234-1234-123456789012",
           "objects": [
             {
               "database": "database1",
@@ -18625,8 +19057,7 @@
           "algorithm": "RS256",
           "expires_at": "2023-03-22T20:23:11.285067Z",
           "name": "ci signer",
-          "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...\n-----END PUBLIC KEY-----\n",
-          "service_account_id": "abcd1234-abcd-abcd-1234-abcdef123456"
+          "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...\n-----END PUBLIC KEY-----\n"
         },
         "required": [
           "name",
@@ -18831,7 +19262,7 @@
         "title": "CreateVirtualClusterRequest"
       },
       "Currency.Type": {
-        "description": " - COCKROACH_CREDITS: COCKROACH_CREDITS is the same credits currency as CRDB_CLOUD_CREDITS,\nreported under its current name. Organizations on Continuum receive this\nvalue; all others continue to receive CRDB_CLOUD_CREDITS.",
+        "description": " - USD: USD is the currency representing the United States dollar.\n - CRDB_CLOUD_CREDITS: CRDB_CLOUD_CREDITS is the credit currency for non-Continuum Cloud\norganizations.\n - COCKROACH_CREDITS: COCKROACH_CREDITS is the credit currency for Continuum Cloud\norganizations.",
         "type": "string",
         "enum": [
           "USD",
@@ -19011,7 +19442,7 @@
             "type": "string"
           },
           "cockroach_version": {
-            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
+            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
             "type": "string"
           },
           "hardware": {
@@ -19042,7 +19473,7 @@
           "supports_cluster_virtualization": {
             "description": "Limited Access",
             "type": "boolean",
-            "title": "supports_cluster_virtualization specifies whether an Advanced\ncluster is started with a virtual cluster architecture. This field\nis restricted to Limited Access usage; see our documentation for\ndetails:\nhttps://www.cockroachlabs.com/docs/stable/cluster-virtualization-overview"
+            "title": "supports_cluster_virtualization specifies whether an Advanced\ncluster is started with a virtual cluster architecture. This field\nis restricted to Limited Access usage; see our documentation for\ndetails:\nhttps://docs.cockroachlabs.com/docs/stable/cluster-virtualization-overview"
           }
         },
         "required": [
@@ -19178,7 +19609,7 @@
           }
         },
         "required": [
-          "rule"
+          "Rule"
         ],
         "title": "DeleteEgressRuleResponse"
       },
@@ -19260,12 +19691,10 @@
           }
         },
         "example": {
-          "cluster_id": "35c4abb2-bb66-46d7-afed-25ebef5ed100",
           "ports": [
             443,
             80
-          ],
-          "rule_id": "35c4abb2-bb66-46d7-afed-25ebef5ed2aa"
+          ]
         },
         "title": "EditEgressRuleRequest"
       },
@@ -19277,12 +19706,12 @@
           }
         },
         "required": [
-          "rule"
+          "Rule"
         ],
         "title": "EditEgressRuleResponse"
       },
       "Edition.Type": {
-        "description": "A Continuum edition, which determines the capabilities a cluster's license\ngrants. Editions are available only to clusters in Cockroach Continuum\norganizations, and a request that sets an edition from a non-Continuum\norganization is rejected. Editions and plans are mutually exclusive, so a\ncluster reports one or the other, never both.\n\n - STANDARD: The Standard edition grants the Standard capability set. See\n[Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.\n - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the\nMission Critical capabilities. See\n[Editions and add-ons](https://www.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.",
+        "description": "A Continuum edition, which determines the capabilities a cluster's license\ngrants. Editions are available only to clusters in Cockroach Continuum\norganizations, and a request that sets an edition from a non-Continuum\norganization is rejected. Editions and plans are mutually exclusive, so a\ncluster reports one or the other, never both.\n\n - STANDARD: The Standard edition grants the Standard capability set. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.\n - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the\nMission Critical capabilities. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.",
         "type": "string",
         "enum": [
           "STANDARD",
@@ -19651,7 +20080,6 @@
             "SQL_PERF"
           ],
           "redact": true,
-          "shared_key": "shared-key",
           "type": "GCP_CLOUD_LOGGING"
         },
         "required": [
@@ -19892,7 +20320,7 @@
           }
         },
         "required": [
-          "users"
+          "user"
         ]
       },
       "GetPrivateEndpointTrustedOwnerResponse": {
@@ -20143,7 +20571,7 @@
             "type": "string"
           },
           "cockroach_version": {
-            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://www.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
+            "description": "The CockroachDB major version for the cluster. i.e. v24.1. The latest\nversion is used if omitted. The version passed must be one of the\n[currently supported versions](https://docs.cockroachlabs.com/docs/releases/release-support-policy#supported-versions).",
             "type": "string"
           },
           "hardware": {
@@ -20519,6 +20947,7 @@
         "type": "object",
         "properties": {
           "api_keys": {
+            "description": "The api keys matching the request filters.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ApiKey"
@@ -20897,6 +21326,35 @@
           "credentials"
         ]
       },
+      "ListServiceAccountIPAllowlistEntriesResponse": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "description": "entries is the page of IP allowlist entries for the service account.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceAccountIPAllowlistEntry"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/KeysetPaginationResponse"
+          }
+        },
+        "example": {
+          "entries": [
+            {
+              "cidr_ip": "192.168.1.1",
+              "cidr_mask": 32,
+              "name": "Example"
+            }
+          ],
+          "pagination": {}
+        },
+        "required": [
+          "entries"
+        ],
+        "title": "ListServiceAccountIPAllowlistEntriesResponse"
+      },
       "ListServiceAccountsResponse": {
         "type": "object",
         "properties": {
@@ -20904,6 +21362,7 @@
             "$ref": "#/components/schemas/KeysetPaginationResponse"
           },
           "service_accounts": {
+            "description": "The service accounts matching the request filters.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceAccount"
@@ -21288,6 +21747,7 @@
         ]
       },
       "NetworkVisibility.Type": {
+        "description": "Whether networking is public or private.\n\n - PUBLIC: PUBLIC means public IP addresses are assigned and reachable from the\ninternet.\n - PRIVATE: PRIVATE means no public IP addresses are assigned, and access is only\nover private connectivity.",
         "type": "string",
         "enum": [
           "PUBLIC",
@@ -21634,17 +22094,17 @@
             "type": "string"
           },
           "replicated_time": {
-            "description": "replicated_time is the timestamp indicating the point up to which\ndata has been replicated. The window between replicated_time and\nthe actual time is known as replication lag. This field will be\npresent when a replication stream is in the REPLICATING state.",
+            "description": "replicated_time is the timestamp indicating the point up to which\ndata has been replicated. The window between replicated_time and\nthe actual time is known as replication lag. This field is absent\nuntil the standby has copied the primary's existing data. Failover\nis available only once it is present.",
             "type": "string",
             "format": "date-time"
           },
           "replication_lag_seconds": {
-            "description": "replication_lag_seconds is the replication lag (current time minus\nreplicated time) in seconds. This field will be present when a\nreplication stream is in the REPLICATING state.",
+            "description": "replication_lag_seconds is the replication lag (current time minus\nreplicated time) in seconds. This field is present whenever\nreplicated_time is.",
             "type": "integer",
             "format": "int32"
           },
           "retained_time": {
-            "description": "retained_time is the timestamp indicating the lower bound that the\nreplication stream can failover to. This field will be present\nwhen a replication stream is in the REPLICATING state.",
+            "description": "retained_time is the timestamp indicating the lower bound that the\nreplication stream can failover to. This field is absent until the\nstandby reports it.",
             "type": "string",
             "format": "date-time"
           },
@@ -21657,7 +22117,7 @@
           }
         },
         "example": {
-          "activation_at": "2006-01-03T15:04:15Z",
+          "activated_at": "2006-01-03T15:04:15Z",
           "created_at": "2006-01-02T15:04:05Z",
           "failover_at": "2006-01-03T15:04:05Z",
           "id": "00000000-0000-0000-0000-000000000001",
@@ -21733,16 +22193,15 @@
           }
         },
         "example": {
-          "cloud": "AWS",
           "cloud_provider": "AWS",
           "endpoint_id": "2w543-45643-323fd",
           "endpoint_service_id": "34t-4t446-876bm",
-          "region": "us-east-1",
+          "region_name": "us-east-1",
           "service_name": "com.vpc-serv1",
           "status": "STATUS_AVAILABLE"
         },
         "required": [
-          "region",
+          "region_name",
           "cloud_provider",
           "status",
           "endpoint_id",
@@ -21997,14 +22456,14 @@
             "type": "boolean"
           },
           "pods": {
-            "description": "pods represents each individual CRDB pod name that should be disrupted.\nPod names can be found using the\n[ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
+            "description": "pods represents each individual CRDB pod name that should be disrupted.\nPod names can be found using the\n[ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
             "type": "array",
             "items": {
               "type": "string"
             }
           },
           "region_code": {
-            "description": "region_code is the cloud provider specific region code of the region. (i.e\nus-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for\neach node the cluster can be found using the\n[ListClusterNodes api](https://www.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
+            "description": "region_code is the cloud provider specific region code of the region. (i.e\nus-east1 for gcp, us-east-1 for aws, eastus for azure). Region names for\neach node the cluster can be found using the\n[ListClusterNodes api](https://docs.cockroachlabs.com/docs/api/cloud/v1#get-/api/v1/clusters/-cluster_id-/nodes).",
             "type": "string"
           }
         },
@@ -22032,7 +22491,7 @@
         ]
       },
       "ReplicationStreamStatus.Type": {
-        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: during an update request, status 'REPLICATING' is allowed to transition to 'FAILING_OVER' or 'CANCELED'.\nOther status transitions are not supported.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
+        "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: signifies that the standby is receiving the primary's changes. Failover\nis available once the stream reports a 'replicated_time'.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
         "type": "string",
         "enum": [
           "STARTING",
@@ -22206,7 +22665,7 @@
           },
           "skip_missing_sequences": {
             "type": "boolean",
-            "title": "Allows a table to be restored even if it contains a column whose\n`DEFAULT` value depends on a sequence.\n(See https://www.cockroachlabs.com/docs/stable/show-sequences)"
+            "title": "Allows a table to be restored even if it contains a column whose\n`DEFAULT` value depends on a sequence.\n(See https://docs.cockroachlabs.com/docs/stable/show-sequences)"
           },
           "skip_missing_views": {
             "description": "Allows the job to skip restoring views that cannot be\nrestored because their dependencies are not included in the\ncurrent restore job.",
@@ -22908,6 +23367,49 @@
           "JWT_BEARER"
         ]
       },
+      "ServiceAccountIPAllowlistEntry": {
+        "description": "ServiceAccountIPAllowlistEntry is a single IP allowlist entry for a service\naccount.",
+        "type": "object",
+        "properties": {
+          "cidr_ip": {
+            "description": "cidr_ip is the IP address component of the CIDR block (IPv4 or IPv6).",
+            "type": "string"
+          },
+          "cidr_mask": {
+            "description": "cidr_mask is the prefix length of the CIDR block (0-32 for IPv4, 0-128 for\nIPv6).",
+            "type": "integer",
+            "format": "int32"
+          },
+          "created_at": {
+            "description": "created_at is the time at which this entry was added to the allowlist.\nOutput only; set by the server.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-03-22T20:23:11.285067Z"
+          },
+          "name": {
+            "description": "name is an optional human-readable label for this entry.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "updated_at is the time at which this entry was last modified.\nOutput only; set by the server.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-03-22T20:23:11.285067Z"
+          }
+        },
+        "example": {
+          "cidr_ip": "192.168.1.1",
+          "cidr_mask": 32,
+          "created_at": "2022-03-22T20:23:11.285067Z",
+          "name": "Example",
+          "updated_at": "2022-03-22T20:23:11.285067Z"
+        },
+        "required": [
+          "cidr_ip",
+          "cidr_mask"
+        ],
+        "title": "ServiceAccountIPAllowlistEntry"
+      },
       "SetAWSEndpointConnectionStatus.Type": {
         "description": " - AVAILABLE: accept/verify the connection on the service side.\n - REJECTED: reject the connection on the service side.",
         "type": "string",
@@ -23030,7 +23532,7 @@
         "type": "object",
         "properties": {
           "name": {
-            "description": "name of the api key.",
+            "description": "The new name of the api key. Required; must not be empty.",
             "type": "string",
             "example": "new name"
           }
@@ -23047,7 +23549,7 @@
             "type": "boolean"
           },
           "frequency_minutes": {
-            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://www.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.  Valid values are [5, 10, 15, 30, 60, 240, 1440].",
+            "description": "How frequently in minutes that backups are taken, which will determine the\n[RPO](https://docs.cockroachlabs.com/docs/stable/disaster-recovery-overview)\nof the cluster.  Valid values are [5, 10, 15, 30, 60, 240, 1440].",
             "type": "integer",
             "format": "int32"
           },
@@ -23078,8 +23580,6 @@
           }
         },
         "example": {
-          "blackout_window_id": "12345678-1234-1234-1234-123456789012",
-          "cluster_id": "12345678-1234-1234-1234-123456789012",
           "end_time": "2025-10-15T06:00:00Z",
           "start_time": "2025-10-15T00:00:00Z"
         },
@@ -23298,7 +23798,6 @@
         },
         "example": {
           "displayName": "Test SCIM",
-          "id": "23a35c27-23d3-4c03-b4c5-6443c09e7173",
           "members": [
             {
               "display": "croach@example.com",
@@ -23358,7 +23857,6 @@
           }
         },
         "example": {
-          "cluster_id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
           "x509_pem_cert": "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
         },
         "required": [
@@ -23397,6 +23895,19 @@
           "password"
         ],
         "title": "UpdateSQLUserPasswordRequest"
+      },
+      "UpdateServiceAccountIPAllowlistEntryBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "name is an optional human-readable label for this entry. Omit it to\nleave the stored label unchanged; send an empty string to clear it.",
+            "type": "string"
+          }
+        },
+        "example": {
+          "name": "Example"
+        },
+        "title": "UpdateServiceAccountIPAllowlistEntryRequest"
       },
       "UpdateServiceAccountSpecification": {
         "type": "object",
@@ -23797,7 +24308,7 @@
   ],
   "externalDocs": {
     "description": "Use the CockroachDB Cloud API",
-    "url": "https://www.cockroachlabs.com/docs/cockroachcloud/cloud-api.html"
+    "url": "https://docs.cockroachlabs.com/docs/cockroachcloud/cloud-api"
   },
   "security": [
     {
