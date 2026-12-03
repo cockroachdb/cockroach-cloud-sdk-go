@@ -1886,9 +1886,6 @@ paths:
       summary: List API Keys
       tags:
       - API Keys
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -1948,9 +1945,6 @@ paths:
       summary: Create a new API Key
       tags:
       - API Keys
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -2015,9 +2009,6 @@ paths:
       summary: Delete an API Key
       tags:
       - API Keys
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -2082,9 +2073,6 @@ paths:
       summary: Get an API Key by ID
       tags:
       - API Keys
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -2110,6 +2098,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateApiKeySpecification'
+        description: The new name for the api key. Required.
         required: true
       responses:
         "200":
@@ -2153,9 +2142,6 @@ paths:
       summary: Update an API Key
       tags:
       - API Keys
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -11750,9 +11736,6 @@ paths:
       summary: List service accounts for an organization
       tags:
       - Service Accounts
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -11813,9 +11796,6 @@ paths:
       summary: Create a service account
       tags:
       - Service Accounts
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -11880,9 +11860,6 @@ paths:
       summary: Delete a service account
       tags:
       - Service Accounts
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -11947,9 +11924,6 @@ paths:
       summary: Get a service account by ID
       tags:
       - Service Accounts
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -11964,7 +11938,8 @@ paths:
         - ORG_ADMIN
       operationId: CockroachCloud_UpdateServiceAccount
       parameters:
-      - explode: false
+      - description: The ID of the service account.
+        explode: false
         in: path
         name: id
         required: true
@@ -11976,6 +11951,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateServiceAccountSpecification'
+        description: The service account fields to update. Omitted fields are left
+          unchanged.
         required: true
       responses:
         "200":
@@ -12019,9 +11996,6 @@ paths:
       summary: Update a service account
       tags:
       - Service Accounts
-      x-badges:
-      - color: blue
-        label: PREVIEW
       x-codeSamples:
       - lang: Shell + Curl
         source: |-
@@ -17077,6 +17051,7 @@ components:
           service_account_id: 1234abcd-1234-1234-abcd-12345678abcd
       properties:
         api_keys:
+          description: The api keys matching the request filters.
           items:
             $ref: '#/components/schemas/ApiKey'
           type: array
@@ -18073,6 +18048,7 @@ components:
         pagination:
           $ref: '#/components/schemas/KeysetPaginationResponse'
         service_accounts:
+          description: The service accounts matching the request filters.
           items:
             $ref: '#/components/schemas/ServiceAccount'
           type: array
@@ -20369,7 +20345,7 @@ components:
         name: new name
       properties:
         name:
-          description: name of the api key.
+          description: The new name of the api key. Required; must not be empty.
           example: new name
           type: string
       type: object

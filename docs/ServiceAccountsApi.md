@@ -558,8 +558,8 @@ import (
 )
 
 func main() {
-    id := "id_example" // string | 
-    updateServiceAccountSpecification := *openapiclient.NewUpdateServiceAccountSpecification() // UpdateServiceAccountSpecification | 
+    id := "id_example" // string | The ID of the service account.
+    updateServiceAccountSpecification := *openapiclient.NewUpdateServiceAccountSpecification() // UpdateServiceAccountSpecification | The service account fields to update. Omitted fields are left unchanged.
 
     configuration := openapiclient.NewConfiguration()
     api_client := openapiclient.NewClient(configuration)
@@ -578,7 +578,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** |  | 
+**id** | **string** | The ID of the service account. | 
 
 ### Other Parameters
 
@@ -586,7 +586,7 @@ Name | Type | Description  | Notes
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updateServiceAccountSpecification** | [**UpdateServiceAccountSpecification**](UpdateServiceAccountSpecification.md) |  | 
+ **updateServiceAccountSpecification** | [**UpdateServiceAccountSpecification**](UpdateServiceAccountSpecification.md) | The service account fields to update. Omitted fields are left unchanged. | 
 
 ### Return type
 

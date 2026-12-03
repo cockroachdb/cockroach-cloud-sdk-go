@@ -2511,12 +2511,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2602,12 +2596,6 @@
         },
         "tags": [
           "API Keys"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -2698,12 +2686,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2791,12 +2773,6 @@
         "tags": [
           "API Keys"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -2820,6 +2796,7 @@
           }
         ],
         "requestBody": {
+          "description": "The new name for the api key. Required.",
           "required": true,
           "content": {
             "application/json": {
@@ -2893,12 +2870,6 @@
         },
         "tags": [
           "API Keys"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -15551,12 +15522,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15642,12 +15607,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -15738,12 +15697,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15831,12 +15784,6 @@
         "tags": [
           "Service Accounts"
         ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
-        ],
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
@@ -15852,6 +15799,7 @@
           {
             "name": "id",
             "in": "path",
+            "description": "The ID of the service account.",
             "required": true,
             "schema": {
               "type": "string"
@@ -15859,6 +15807,7 @@
           }
         ],
         "requestBody": {
+          "description": "The service account fields to update. Omitted fields are left unchanged.",
           "required": true,
           "content": {
             "application/json": {
@@ -15932,12 +15881,6 @@
         },
         "tags": [
           "Service Accounts"
-        ],
-        "x-badges": [
-          {
-            "color": "blue",
-            "label": "PREVIEW"
-          }
         ],
         "x-codeSamples": [
           {
@@ -20508,6 +20451,7 @@
         "type": "object",
         "properties": {
           "api_keys": {
+            "description": "The api keys matching the request filters.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ApiKey"
@@ -20893,6 +20837,7 @@
             "$ref": "#/components/schemas/KeysetPaginationResponse"
           },
           "service_accounts": {
+            "description": "The service accounts matching the request filters.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceAccount"
@@ -23018,7 +22963,7 @@
         "type": "object",
         "properties": {
           "name": {
-            "description": "name of the api key.",
+            "description": "The new name of the api key. Required; must not be empty.",
             "type": "string",
             "example": "new name"
           }
