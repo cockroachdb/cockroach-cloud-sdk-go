@@ -28,9 +28,10 @@ type CreateClusterSpecification struct {
 	// labels are key-value pairs used to organize and categorize resources.
 	Labels *map[string]string `json:"labels,omitempty"`
 	// Preview: The parent ID is a folder ID. An empty string or \"root\" will create a cluster at the root level.
-	ParentId   *string                               `json:"parent_id,omitempty"`
-	Plan       *PlanType                             `json:"plan,omitempty"`
-	Serverless *ServerlessClusterCreateSpecification `json:"serverless,omitempty"`
+	ParentId         *string                               `json:"parent_id,omitempty"`
+	Plan             *PlanType                             `json:"plan,omitempty"`
+	SecuritySettings *ClusterSecuritySettingsUpdate        `json:"security_settings,omitempty"`
+	Serverless       *ServerlessClusterCreateSpecification `json:"serverless,omitempty"`
 }
 
 // NewCreateClusterSpecification instantiates a new CreateClusterSpecification object.
@@ -152,6 +153,20 @@ func (o *CreateClusterSpecification) GetPlan() PlanType {
 // SetPlan gets a reference to the given PlanType and assigns it to the Plan field.
 func (o *CreateClusterSpecification) SetPlan(v PlanType) {
 	o.Plan = &v
+}
+
+// GetSecuritySettings returns the SecuritySettings field value if set, zero value otherwise.
+func (o *CreateClusterSpecification) GetSecuritySettings() ClusterSecuritySettingsUpdate {
+	if o == nil || o.SecuritySettings == nil {
+		var ret ClusterSecuritySettingsUpdate
+		return ret
+	}
+	return *o.SecuritySettings
+}
+
+// SetSecuritySettings gets a reference to the given ClusterSecuritySettingsUpdate and assigns it to the SecuritySettings field.
+func (o *CreateClusterSpecification) SetSecuritySettings(v ClusterSecuritySettingsUpdate) {
+	o.SecuritySettings = &v
 }
 
 // GetServerless returns the Serverless field value if set, zero value otherwise.

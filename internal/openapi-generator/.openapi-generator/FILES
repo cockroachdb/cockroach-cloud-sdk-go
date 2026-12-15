@@ -57,6 +57,9 @@ docs/ClusterDisruptionApi.md
 docs/ClusterDisruptionInfo.md
 docs/ClusterMajorVersion.md
 docs/ClusterMajorVersionSupportStatusType.md
+docs/ClusterSecuritySettings.md
+docs/ClusterSecuritySettingsApi.md
+docs/ClusterSecuritySettingsUpdate.md
 docs/ClusterStateType.md
 docs/ClusterStatusType.md
 docs/ClusterUpgradeStatusType.md
@@ -144,6 +147,7 @@ docs/GetUsersResponse.md
 docs/HostClusterConfig.md
 docs/HostClusterCreateSpecification.md
 docs/HostClusterUpdateSpecification.md
+docs/HostWarmPool.md
 docs/IPAllowlistsApi.md
 docs/Invoice.md
 docs/InvoiceAdjustment.md
@@ -278,6 +282,7 @@ docs/SetEgressTrafficPolicyBody.md
 docs/SetRolesForUserBody.md
 docs/Status.md
 docs/SystemActorName.md
+docs/TLSPolicyType.md
 docs/UnitCategoryType.md
 docs/UpdateApiKeySpecification.md
 docs/UpdateBackupConfigurationSpec.md
@@ -348,6 +353,8 @@ model_cluster_config.go
 model_cluster_disruption_info.go
 model_cluster_major_version.go
 model_cluster_major_version_support_status_type.go
+model_cluster_security_settings.go
+model_cluster_security_settings_update.go
 model_cluster_state_type.go
 model_cluster_status_type.go
 model_cluster_upgrade_status_type.go
@@ -437,6 +444,7 @@ model_get_users_response.go
 model_host_cluster_config.go
 model_host_cluster_create_specification.go
 model_host_cluster_update_specification.go
+model_host_warm_pool.go
 model_invoice.go
 model_invoice_adjustment.go
 model_invoice_daily_usage_item.go
@@ -557,6 +565,7 @@ model_set_roles_for_user_body.go
 model_sql_user.go
 model_status.go
 model_system_actor_name.go
+model_tls_policy_type.go
 model_unit_category_type.go
 model_update_api_key_specification.go
 model_update_backup_configuration_spec.go

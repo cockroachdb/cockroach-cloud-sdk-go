@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **RegionMachineSpecs** | Pointer to [**map[string]DedicatedMachineTypeSpecification**](DedicatedMachineTypeSpecification.md) | Limited Access: region_machine_specs configures a machine type per region, producing a cluster whose regions may use different machine types. Keys are region codes (matching region_nodes) and values select a machine type by machine_type or num_virtual_cpus. When set, every region in region_nodes must have a corresponding entry, and hardware.machine_spec must be omitted (the two fields are mutually exclusive). hardware.storage_gib and hardware.disk_iops continue to apply cluster-wide. | [optional] 
 **RegionNodes** | **map[string]int32** | Region keys should match the cloud provider&#39;s zone code. For example, for Oregon, set region_name to \&quot;us-west2\&quot; for GCP and \&quot;us-west-2\&quot; for AWS. Values represent the node count. | 
 **RestrictEgressTraffic** | Pointer to **bool** | Preview: restrict_egress_traffic if set, results in an egress traffic policy of default-deny at creation time. | [optional] 
+**WarmSqlPods** | Pointer to **int32** | Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps. A warm SQL pod is started ahead of need, so a virtual cluster that wakes up can use it instead of waiting for a new pod to start. Each warm SQL pod reserves about 1 GB of memory on the host&#39;s nodes in its region. The value is not checked against the host&#39;s capacity: pods that do not fit stay pending until nodes are added or the value is lowered.  Values from 3 to 500 are allowed. Omitting this field or passing 0 uses the default, which is based on each region&#39;s node count. | [optional] 
 
 ## Methods
 
@@ -114,6 +115,18 @@ GetRestrictEgressTraffic returns the RestrictEgressTraffic field if non-nil, zer
 `func (o *HostClusterCreateSpecification) SetRestrictEgressTraffic(v bool)`
 
 SetRestrictEgressTraffic sets RestrictEgressTraffic field to given value.
+
+### GetWarmSqlPods
+
+`func (o *HostClusterCreateSpecification) GetWarmSqlPods() int32`
+
+GetWarmSqlPods returns the WarmSqlPods field if non-nil, zero value otherwise.
+
+### SetWarmSqlPods
+
+`func (o *HostClusterCreateSpecification) SetWarmSqlPods(v int32)`
+
+SetWarmSqlPods sets WarmSqlPods field to given value.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

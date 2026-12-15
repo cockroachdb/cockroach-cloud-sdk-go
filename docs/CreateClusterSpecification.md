@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Labels** | Pointer to **map[string]string** | labels are key-value pairs used to organize and categorize resources. | [optional] 
 **ParentId** | Pointer to **string** | Preview: The parent ID is a folder ID. An empty string or \&quot;root\&quot; will create a cluster at the root level. | [optional] 
 **Plan** | Pointer to [**PlanType**](PlanType.md) |  | [optional] 
+**SecuritySettings** | Pointer to [**ClusterSecuritySettingsUpdate**](ClusterSecuritySettingsUpdate.md) |  | [optional] 
 **Serverless** | Pointer to [**ServerlessClusterCreateSpecification**](ServerlessClusterCreateSpecification.md) |  | [optional] 
 
 ## Methods
@@ -120,6 +121,18 @@ GetPlan returns the Plan field if non-nil, zero value otherwise.
 `func (o *CreateClusterSpecification) SetPlan(v PlanType)`
 
 SetPlan sets Plan field to given value.
+
+### GetSecuritySettings
+
+`func (o *CreateClusterSpecification) GetSecuritySettings() ClusterSecuritySettingsUpdate`
+
+GetSecuritySettings returns the SecuritySettings field if non-nil, zero value otherwise.
+
+### SetSecuritySettings
+
+`func (o *CreateClusterSpecification) SetSecuritySettings(v ClusterSecuritySettingsUpdate)`
+
+SetSecuritySettings sets SecuritySettings field to given value.
 
 ### GetServerless
 

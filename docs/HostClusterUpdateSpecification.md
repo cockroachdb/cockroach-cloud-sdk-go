@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Hardware** | Pointer to [**DedicatedHardwareUpdateSpecification**](DedicatedHardwareUpdateSpecification.md) |  | [optional] 
 **RegionMachineSpecs** | Pointer to [**map[string]DedicatedMachineTypeSpecification**](DedicatedMachineTypeSpecification.md) | Limited Access: region_machine_specs updates machine types per region. Only regions named in this map are affected; unnamed regions retain their current machine type. Use this to add a new region with a distinct machine type or to resize an existing region independently of others. Mutually exclusive with hardware.machine_spec. | [optional] 
 **RegionNodes** | Pointer to **map[string]int32** | Region keys should match the cloud provider&#39;s zone code. For example, for Oregon, set region_name to \&quot;us-west2\&quot; for GCP and \&quot;us-west-2\&quot; for AWS. Values represent the node count. | [optional] 
+**WarmSqlPods** | Pointer to **int32** | Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps. A warm SQL pod is started ahead of need, so a virtual cluster that wakes up can use it instead of waiting for a new pod to start. Each warm SQL pod reserves about 1 GB of memory on the host&#39;s nodes in its region. The value is not checked against the host&#39;s capacity: pods that do not fit stay pending until nodes are added or the value is lowered.  Values from 3 to 500 are allowed. Omitting this field leaves the setting unchanged; passing 0 or null clears it back to the default, which is based on each region&#39;s node count. A request that sets warm_sql_pods cannot change anything else. | [optional] 
 
 ## Methods
 
@@ -67,6 +68,18 @@ GetRegionNodes returns the RegionNodes field if non-nil, zero value otherwise.
 `func (o *HostClusterUpdateSpecification) SetRegionNodes(v map[string]int32)`
 
 SetRegionNodes sets RegionNodes field to given value.
+
+### GetWarmSqlPods
+
+`func (o *HostClusterUpdateSpecification) GetWarmSqlPods() int32`
+
+GetWarmSqlPods returns the WarmSqlPods field if non-nil, zero value otherwise.
+
+### SetWarmSqlPods
+
+`func (o *HostClusterUpdateSpecification) SetWarmSqlPods(v int32)`
+
+SetWarmSqlPods sets WarmSqlPods field to given value.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

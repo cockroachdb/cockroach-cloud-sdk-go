@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add cluster security settings operations (`GetClusterSecuritySettings`, `UpdateClusterSecuritySettings`) with a configurable TLS policy, and allow setting security settings when creating a cluster.
+- Add preview support for online restore, including an online restore option, a restore pause reason, and the `DOWNLOADING` and `PAUSED` restore statuses.
+- Add Limited Access Continuum autoscaling fields (`CommittedVirtualCpus` and `MaxVirtualCpus`) to cluster usage limits.
+- Add Limited Access warm SQL pool support for host clusters.
+
 ## [11.0.0] - 2026-12-03
 
 ### Added

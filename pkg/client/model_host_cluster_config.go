@@ -29,7 +29,8 @@ type HostClusterConfig struct {
 	// num_virtual_cpus is the number of virtual CPUs per node in the cluster.
 	NumVirtualCpus int32 `json:"num_virtual_cpus"`
 	// storage_gib is the number of storage GiB per node in the cluster.
-	StorageGib int32 `json:"storage_gib"`
+	StorageGib int32         `json:"storage_gib"`
+	WarmPool   *HostWarmPool `json:"warm_pool,omitempty"`
 }
 
 // NewHostClusterConfig instantiates a new HostClusterConfig object.
@@ -127,4 +128,18 @@ func (o *HostClusterConfig) GetStorageGib() int32 {
 // SetStorageGib sets field value.
 func (o *HostClusterConfig) SetStorageGib(v int32) {
 	o.StorageGib = v
+}
+
+// GetWarmPool returns the WarmPool field value if set, zero value otherwise.
+func (o *HostClusterConfig) GetWarmPool() HostWarmPool {
+	if o == nil || o.WarmPool == nil {
+		var ret HostWarmPool
+		return ret
+	}
+	return *o.WarmPool
+}
+
+// SetWarmPool gets a reference to the given HostWarmPool and assigns it to the WarmPool field.
+func (o *HostClusterConfig) SetWarmPool(v HostWarmPool) {
+	o.WarmPool = &v
 }
