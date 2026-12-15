@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **MemoryGib** | **float32** | memory_gib is the memory GiB per node in the cluster. | 
 **NumVirtualCpus** | **int32** | num_virtual_cpus is the number of virtual CPUs per node in the cluster. | 
 **StorageGib** | **int32** | storage_gib is the number of storage GiB per node in the cluster. | 
+**WarmPool** | Pointer to [**HostWarmPool**](HostWarmPool.md) |  | [optional] 
 
 ## Methods
 
@@ -88,6 +89,18 @@ GetStorageGib returns the StorageGib field if non-nil, zero value otherwise.
 `func (o *HostClusterConfig) SetStorageGib(v int32)`
 
 SetStorageGib sets StorageGib field to given value.
+
+### GetWarmPool
+
+`func (o *HostClusterConfig) GetWarmPool() HostWarmPool`
+
+GetWarmPool returns the WarmPool field if non-nil, zero value otherwise.
+
+### SetWarmPool
+
+`func (o *HostClusterConfig) SetWarmPool(v HostWarmPool)`
+
+SetWarmPool sets WarmPool field to given value.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

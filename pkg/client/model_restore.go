@@ -45,8 +45,10 @@ type Restore struct {
 	// The unique identifier associated with the restore.
 	Id string `json:"id"`
 	// The list of database objects (databases, tables) that were restored.
-	Objects     *[]RestoreItem `json:"objects,omitempty"`
-	RestoreOpts *RestoreOpts   `json:"restore_opts,omitempty"`
+	Objects *[]RestoreItem `json:"objects,omitempty"`
+	// Preview: Why the background download of a restore with online_restore is paused. Empty unless status is PAUSED.
+	PauseReason string       `json:"pause_reason"`
+	RestoreOpts *RestoreOpts `json:"restore_opts,omitempty"`
 	// The name of the cluster from which the backup was taken.
 	SourceClusterName string            `json:"source_cluster_name"`
 	Status            RestoreStatusType `json:"status"`
@@ -57,7 +59,7 @@ type Restore struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRestore(backupEndTime time.Time, backupId string, completionPercent float32, createdAt time.Time, destinationClusterName string, id string, sourceClusterName string, status RestoreStatusType, type_ RestoreTypeType) *Restore {
+func NewRestore(backupEndTime time.Time, backupId string, completionPercent float32, createdAt time.Time, destinationClusterName string, id string, pauseReason string, sourceClusterName string, status RestoreStatusType, type_ RestoreTypeType) *Restore {
 	p := Restore{}
 	p.BackupEndTime = backupEndTime
 	p.BackupId = backupId
@@ -65,6 +67,7 @@ func NewRestore(backupEndTime time.Time, backupId string, completionPercent floa
 	p.CreatedAt = createdAt
 	p.DestinationClusterName = destinationClusterName
 	p.Id = id
+	p.PauseReason = pauseReason
 	p.SourceClusterName = sourceClusterName
 	p.Status = status
 	p.Type = type_
@@ -237,6 +240,21 @@ func (o *Restore) GetObjects() []RestoreItem {
 // SetObjects gets a reference to the given []RestoreItem and assigns it to the Objects field.
 func (o *Restore) SetObjects(v []RestoreItem) {
 	o.Objects = &v
+}
+
+// GetPauseReason returns the PauseReason field value.
+func (o *Restore) GetPauseReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PauseReason
+}
+
+// SetPauseReason sets field value.
+func (o *Restore) SetPauseReason(v string) {
+	o.PauseReason = v
 }
 
 // GetRestoreOpts returns the RestoreOpts field value if set, zero value otherwise.

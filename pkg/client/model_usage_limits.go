@@ -20,6 +20,10 @@ package client
 
 // UsageLimits struct for UsageLimits.
 type UsageLimits struct {
+	// CONTINUUM (Limited Access): committed_virtual_cpus is the committed vCPU baseline of a Continuum Standard cluster: the vCPUs kept continuously available. Zero means the cluster can scale to zero vCPUs when idle. It does not apply to non-Continuum clusters, which use provisioned_virtual_cpus. On a Continuum Standard cluster it is the same value as provisioned_virtual_cpus; on create and update set either, not both.
+	CommittedVirtualCpus *int32 `json:"committed_virtual_cpus,omitempty"`
+	// CONTINUUM (Limited Access): max_virtual_cpus is the ceiling a Continuum Standard cluster can autoscale up to; it is never below committed_virtual_cpus. The cluster does not autoscale when max_virtual_cpus equals committed_virtual_cpus or is unset (it defaults to committed_virtual_cpus). It does not apply to non-Continuum clusters.
+	MaxVirtualCpus *int32 `json:"max_virtual_cpus,omitempty"`
 	// provisioned_virtual_cpus is the maximum number of vCPUs that the cluster can use. Once this limit is reached, operation latency may increase due to throttling. It is an error for this to be zero.
 	ProvisionedVirtualCpus *int64 `json:"provisioned_virtual_cpus,omitempty,string"`
 	// request_unit_limit is the maximum number of request units that the cluster can consume during the month. If this limit is exceeded, then the cluster is disabled until the limit is increased, or until the beginning of the next month when more free request units are granted. It is an error for this to be zero.
@@ -35,6 +39,34 @@ type UsageLimits struct {
 func NewUsageLimits() *UsageLimits {
 	p := UsageLimits{}
 	return &p
+}
+
+// GetCommittedVirtualCpus returns the CommittedVirtualCpus field value if set, zero value otherwise.
+func (o *UsageLimits) GetCommittedVirtualCpus() int32 {
+	if o == nil || o.CommittedVirtualCpus == nil {
+		var ret int32
+		return ret
+	}
+	return *o.CommittedVirtualCpus
+}
+
+// SetCommittedVirtualCpus gets a reference to the given int32 and assigns it to the CommittedVirtualCpus field.
+func (o *UsageLimits) SetCommittedVirtualCpus(v int32) {
+	o.CommittedVirtualCpus = &v
+}
+
+// GetMaxVirtualCpus returns the MaxVirtualCpus field value if set, zero value otherwise.
+func (o *UsageLimits) GetMaxVirtualCpus() int32 {
+	if o == nil || o.MaxVirtualCpus == nil {
+		var ret int32
+		return ret
+	}
+	return *o.MaxVirtualCpus
+}
+
+// SetMaxVirtualCpus gets a reference to the given int32 and assigns it to the MaxVirtualCpus field.
+func (o *UsageLimits) SetMaxVirtualCpus(v int32) {
+	o.MaxVirtualCpus = &v
 }
 
 // GetProvisionedVirtualCpus returns the ProvisionedVirtualCpus field value if set, zero value otherwise.

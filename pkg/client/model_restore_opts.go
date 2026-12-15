@@ -24,6 +24,8 @@ type RestoreOpts struct {
 	IntoDb *string `json:"into_db,omitempty"`
 	// Specifies the name of the database to create during a database restore job. If not set, the name defaults to the original database name from the source cluster.
 	NewDbName *string `json:"new_db_name,omitempty"`
+	// Preview: If set, the restored data becomes available as soon as the backup files are linked into the cluster, and the data is downloaded in the background. Supported only when restoring into an Advanced cluster on CockroachDB v26.4 or later. CockroachDB runs a standard restore instead when it cannot link the backup's files, as with some encrypted backups. While the data downloads, the restore reports DOWNLOADING, or PAUSED if the download pauses, and it reports SUCCESS only once the download finishes.
+	OnlineRestore *bool `json:"online_restore,omitempty"`
 	// If set, only the schema will be restored and no user data will be included.
 	SchemaOnly *bool `json:"schema_only,omitempty"`
 	// Allows the restore job to continue in the event that there are mismatched localities between the backup and target cluster. Useful when restoring multi-region tables to a cluster missing some localities.
@@ -70,6 +72,20 @@ func (o *RestoreOpts) GetNewDbName() string {
 // SetNewDbName gets a reference to the given string and assigns it to the NewDbName field.
 func (o *RestoreOpts) SetNewDbName(v string) {
 	o.NewDbName = &v
+}
+
+// GetOnlineRestore returns the OnlineRestore field value if set, zero value otherwise.
+func (o *RestoreOpts) GetOnlineRestore() bool {
+	if o == nil || o.OnlineRestore == nil {
+		var ret bool
+		return ret
+	}
+	return *o.OnlineRestore
+}
+
+// SetOnlineRestore gets a reference to the given bool and assigns it to the OnlineRestore field.
+func (o *RestoreOpts) SetOnlineRestore(v bool) {
+	o.OnlineRestore = &v
 }
 
 // GetSchemaOnly returns the SchemaOnly field value if set, zero value otherwise.
