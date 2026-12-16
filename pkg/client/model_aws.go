@@ -24,9 +24,9 @@ type Aws struct {
 }
 
 // NewAws instantiates a new Aws object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts Aws as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
 func NewAws() *Aws {
 	p := Aws{}
 	return &p

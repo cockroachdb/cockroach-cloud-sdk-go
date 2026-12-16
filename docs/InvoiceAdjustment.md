@@ -11,12 +11,12 @@ Name | Type | Description | Notes
 
 ### NewInvoiceAdjustment
 
-`func NewInvoiceAdjustment(amount CurrencyAmount, name string, ) *InvoiceAdjustment`
+`func NewInvoiceAdjustment() *InvoiceAdjustment`
 
 NewInvoiceAdjustment instantiates a new InvoiceAdjustment object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts InvoiceAdjustment as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewInvoiceAdjustmentWithDefaults
 

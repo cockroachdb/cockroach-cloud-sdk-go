@@ -25,12 +25,11 @@ type ClusterDisruptionInfo struct {
 }
 
 // NewClusterDisruptionInfo instantiates a new ClusterDisruptionInfo object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewClusterDisruptionInfo(regionalDisruptorSpecifications []RegionalDisruptorSpecification) *ClusterDisruptionInfo {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ClusterDisruptionInfo as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewClusterDisruptionInfo() *ClusterDisruptionInfo {
 	p := ClusterDisruptionInfo{}
-	p.RegionalDisruptorSpecifications = regionalDisruptorSpecifications
 	return &p
 }
 

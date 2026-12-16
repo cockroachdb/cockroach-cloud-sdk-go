@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 
 ### NewScimAuthenticationScheme
 
-`func NewScimAuthenticationScheme(description string, name string, type_ string, ) *ScimAuthenticationScheme`
+`func NewScimAuthenticationScheme() *ScimAuthenticationScheme`
 
 NewScimAuthenticationScheme instantiates a new ScimAuthenticationScheme object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ScimAuthenticationScheme as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewScimAuthenticationSchemeWithDefaults
 

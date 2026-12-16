@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 
 ### NewConnectionStringParameters
 
-`func NewConnectionStringParameters(database string, host string, port string, ) *ConnectionStringParameters`
+`func NewConnectionStringParameters() *ConnectionStringParameters`
 
 NewConnectionStringParameters instantiates a new ConnectionStringParameters object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ConnectionStringParameters as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewConnectionStringParametersWithDefaults
 

@@ -31,16 +31,11 @@ type LineItem struct {
 }
 
 // NewLineItem instantiates a new LineItem object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewLineItem(description string, quantity float64, quantityUnit QuantityUnitType, total CurrencyAmount, unitCost float64) *LineItem {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts LineItem as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewLineItem() *LineItem {
 	p := LineItem{}
-	p.Description = description
-	p.Quantity = quantity
-	p.QuantityUnit = quantityUnit
-	p.Total = total
-	p.UnitCost = unitCost
 	return &p
 }
 

@@ -36,18 +36,11 @@ type FolderResource struct {
 }
 
 // NewFolderResource instantiates a new FolderResource object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewFolderResource(labels map[string]string, name string, organizationId string, parentId string, path []PathSegment, resourceId string, resourceType FolderResourceTypeType) *FolderResource {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts FolderResource as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewFolderResource() *FolderResource {
 	p := FolderResource{}
-	p.Labels = labels
-	p.Name = name
-	p.OrganizationId = organizationId
-	p.ParentId = parentId
-	p.Path = path
-	p.ResourceId = resourceId
-	p.ResourceType = resourceType
 	return &p
 }
 

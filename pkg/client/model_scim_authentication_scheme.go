@@ -29,14 +29,11 @@ type ScimAuthenticationScheme struct {
 }
 
 // NewScimAuthenticationScheme instantiates a new ScimAuthenticationScheme object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewScimAuthenticationScheme(description string, name string, type_ string) *ScimAuthenticationScheme {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ScimAuthenticationScheme as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewScimAuthenticationScheme() *ScimAuthenticationScheme {
 	p := ScimAuthenticationScheme{}
-	p.Description = description
-	p.Name = name
-	p.Type = type_
 	return &p
 }
 

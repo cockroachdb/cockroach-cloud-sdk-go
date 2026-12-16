@@ -35,12 +35,12 @@ Name | Type | Description | Notes
 
 ### NewCluster
 
-`func NewCluster(cidrRange string, cloudProvider CloudProviderType, cockroachVersion string, config ClusterConfig, creatorId string, id string, labels map[string]string, name string, operationStatus ClusterStatusType, regions []Region, state ClusterStateType, upgradeStatus ClusterUpgradeStatusType, ) *Cluster`
+`func NewCluster() *Cluster`
 
 NewCluster instantiates a new Cluster object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts Cluster as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewClusterWithDefaults
 

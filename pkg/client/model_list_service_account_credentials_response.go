@@ -26,12 +26,11 @@ type ListServiceAccountCredentialsResponse struct {
 }
 
 // NewListServiceAccountCredentialsResponse instantiates a new ListServiceAccountCredentialsResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListServiceAccountCredentialsResponse(credentials []ServiceAccountCredential) *ListServiceAccountCredentialsResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ListServiceAccountCredentialsResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewListServiceAccountCredentialsResponse() *ListServiceAccountCredentialsResponse {
 	p := ListServiceAccountCredentialsResponse{}
-	p.Credentials = credentials
 	return &p
 }
 

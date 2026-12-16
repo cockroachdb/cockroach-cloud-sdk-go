@@ -49,19 +49,11 @@ type EgressRule struct {
 }
 
 // NewEgressRule instantiates a new EgressRule object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewEgressRule(clusterId string, crlManaged bool, description string, destination string, id string, name string, state string, type_ string) *EgressRule {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts EgressRule as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewEgressRule() *EgressRule {
 	p := EgressRule{}
-	p.ClusterId = clusterId
-	p.CrlManaged = crlManaged
-	p.Description = description
-	p.Destination = destination
-	p.Id = id
-	p.Name = name
-	p.State = state
-	p.Type = type_
 	return &p
 }
 

@@ -36,16 +36,11 @@ type PrivateEndpointTrustedOwner struct {
 }
 
 // NewPrivateEndpointTrustedOwner instantiates a new PrivateEndpointTrustedOwner object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewPrivateEndpointTrustedOwner(clusterId string, createdAt time.Time, externalOwnerId string, id string, type_ PrivateEndpointTrustedOwnerTypeType) *PrivateEndpointTrustedOwner {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts PrivateEndpointTrustedOwner as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewPrivateEndpointTrustedOwner() *PrivateEndpointTrustedOwner {
 	p := PrivateEndpointTrustedOwner{}
-	p.ClusterId = clusterId
-	p.CreatedAt = createdAt
-	p.ExternalOwnerId = externalOwnerId
-	p.Id = id
-	p.Type = type_
 	return &p
 }
 

@@ -45,19 +45,11 @@ type ServiceAccountCredential struct {
 }
 
 // NewServiceAccountCredential instantiates a new ServiceAccountCredential object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewServiceAccountCredential(algorithm ServiceAccountCredentialAlgorithmType, clientId string, createdAt time.Time, credentialType ServiceAccountCredentialTypeType, expiresAt time.Time, id string, name string, serviceAccountId string) *ServiceAccountCredential {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ServiceAccountCredential as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewServiceAccountCredential() *ServiceAccountCredential {
 	p := ServiceAccountCredential{}
-	p.Algorithm = algorithm
-	p.ClientId = clientId
-	p.CreatedAt = createdAt
-	p.CredentialType = credentialType
-	p.ExpiresAt = expiresAt
-	p.Id = id
-	p.Name = name
-	p.ServiceAccountId = serviceAccountId
 	return &p
 }
 

@@ -34,17 +34,11 @@ type PrivateEndpointService struct {
 }
 
 // NewPrivateEndpointService instantiates a new PrivateEndpointService object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewPrivateEndpointService(availabilityZoneIds []string, cloudProvider CloudProviderType, endpointServiceId string, name string, regionName string, status PrivateEndpointServiceStatusType) *PrivateEndpointService {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts PrivateEndpointService as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewPrivateEndpointService() *PrivateEndpointService {
 	p := PrivateEndpointService{}
-	p.AvailabilityZoneIds = availabilityZoneIds
-	p.CloudProvider = cloudProvider
-	p.EndpointServiceId = endpointServiceId
-	p.Name = name
-	p.RegionName = regionName
-	p.Status = status
 	return &p
 }
 

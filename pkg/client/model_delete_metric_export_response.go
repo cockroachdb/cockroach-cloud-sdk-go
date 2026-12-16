@@ -25,12 +25,11 @@ type DeleteMetricExportResponse struct {
 }
 
 // NewDeleteMetricExportResponse instantiates a new DeleteMetricExportResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewDeleteMetricExportResponse(clusterId string) *DeleteMetricExportResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts DeleteMetricExportResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewDeleteMetricExportResponse() *DeleteMetricExportResponse {
 	p := DeleteMetricExportResponse{}
-	p.ClusterId = clusterId
 	return &p
 }
 

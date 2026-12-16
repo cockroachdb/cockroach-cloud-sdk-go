@@ -26,13 +26,11 @@ type CreateApiKeyResponse struct {
 }
 
 // NewCreateApiKeyResponse instantiates a new CreateApiKeyResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateApiKeyResponse(apiKey ApiKey, secret string) *CreateApiKeyResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts CreateApiKeyResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewCreateApiKeyResponse() *CreateApiKeyResponse {
 	p := CreateApiKeyResponse{}
-	p.ApiKey = apiKey
-	p.Secret = secret
 	return &p
 }
 

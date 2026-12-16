@@ -54,20 +54,11 @@ type Restore struct {
 }
 
 // NewRestore instantiates a new Restore object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewRestore(backupEndTime time.Time, backupId string, completionPercent float32, createdAt time.Time, destinationClusterName string, id string, sourceClusterName string, status RestoreStatusType, type_ RestoreTypeType) *Restore {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts Restore as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewRestore() *Restore {
 	p := Restore{}
-	p.BackupEndTime = backupEndTime
-	p.BackupId = backupId
-	p.CompletionPercent = completionPercent
-	p.CreatedAt = createdAt
-	p.DestinationClusterName = destinationClusterName
-	p.Id = id
-	p.SourceClusterName = sourceClusterName
-	p.Status = status
-	p.Type = type_
 	return &p
 }
 

@@ -44,17 +44,11 @@ type Invoice struct {
 }
 
 // NewInvoice instantiates a new Invoice object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewInvoice(balances []CurrencyAmount, invoiceId string, invoiceItems []InvoiceItem, periodEnd time.Time, periodStart time.Time, totals []CurrencyAmount) *Invoice {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts Invoice as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewInvoice() *Invoice {
 	p := Invoice{}
-	p.Balances = balances
-	p.InvoiceId = invoiceId
-	p.InvoiceItems = invoiceItems
-	p.PeriodEnd = periodEnd
-	p.PeriodStart = periodStart
-	p.Totals = totals
 	return &p
 }
 

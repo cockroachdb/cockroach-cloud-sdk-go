@@ -33,16 +33,11 @@ type AwsEndpointConnection struct {
 }
 
 // NewAwsEndpointConnection instantiates a new AwsEndpointConnection object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewAwsEndpointConnection(cloudProvider CloudProviderType, endpointId string, regionName string, serviceId string, status AWSEndpointConnectionStatusType) *AwsEndpointConnection {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts AwsEndpointConnection as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewAwsEndpointConnection() *AwsEndpointConnection {
 	p := AwsEndpointConnection{}
-	p.CloudProvider = cloudProvider
-	p.EndpointId = endpointId
-	p.RegionName = regionName
-	p.ServiceId = serviceId
-	p.Status = status
 	return &p
 }
 

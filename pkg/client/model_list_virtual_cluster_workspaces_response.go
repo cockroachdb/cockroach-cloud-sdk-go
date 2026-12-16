@@ -26,12 +26,11 @@ type ListVirtualClusterWorkspacesResponse struct {
 }
 
 // NewListVirtualClusterWorkspacesResponse instantiates a new ListVirtualClusterWorkspacesResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVirtualClusterWorkspacesResponse(workspaces []VirtualClusterWorkspace) *ListVirtualClusterWorkspacesResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ListVirtualClusterWorkspacesResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewListVirtualClusterWorkspacesResponse() *ListVirtualClusterWorkspacesResponse {
 	p := ListVirtualClusterWorkspacesResponse{}
-	p.Workspaces = workspaces
 	return &p
 }
 

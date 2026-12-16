@@ -26,14 +26,11 @@ type Node struct {
 }
 
 // NewNode instantiates a new Node object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewNode(name string, regionName string, status NodeStatusType) *Node {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts Node as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewNode() *Node {
 	p := Node{}
-	p.Name = name
-	p.RegionName = regionName
-	p.Status = status
 	return &p
 }
 

@@ -40,18 +40,11 @@ type VirtualClusterWorkspace struct {
 }
 
 // NewVirtualClusterWorkspace instantiates a new VirtualClusterWorkspace object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewVirtualClusterWorkspace(cloudProvider CloudProviderType, createdAt time.Time, defaultVirtualCpuBurstLimit int32, id string, name string, regions []string, updatedAt time.Time) *VirtualClusterWorkspace {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts VirtualClusterWorkspace as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewVirtualClusterWorkspace() *VirtualClusterWorkspace {
 	p := VirtualClusterWorkspace{}
-	p.CloudProvider = cloudProvider
-	p.CreatedAt = createdAt
-	p.DefaultVirtualCpuBurstLimit = defaultVirtualCpuBurstLimit
-	p.Id = id
-	p.Name = name
-	p.Regions = regions
-	p.UpdatedAt = updatedAt
 	return &p
 }
 

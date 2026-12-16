@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 
 ### NewScimBulkSupport
 
-`func NewScimBulkSupport(maxOperations int32, maxPayloadSize int32, supported bool, ) *ScimBulkSupport`
+`func NewScimBulkSupport() *ScimBulkSupport`
 
 NewScimBulkSupport instantiates a new ScimBulkSupport object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ScimBulkSupport as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewScimBulkSupportWithDefaults
 

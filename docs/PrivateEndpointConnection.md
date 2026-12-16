@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 
 ### NewPrivateEndpointConnection
 
-`func NewPrivateEndpointConnection(cloudProvider CloudProviderType, endpointId string, endpointServiceId string, regionName string, serviceName string, status PrivateEndpointConnectionStatus, ) *PrivateEndpointConnection`
+`func NewPrivateEndpointConnection() *PrivateEndpointConnection`
 
 NewPrivateEndpointConnection instantiates a new PrivateEndpointConnection object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts PrivateEndpointConnection as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewPrivateEndpointConnectionWithDefaults
 

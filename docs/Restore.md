@@ -24,12 +24,12 @@ Name | Type | Description | Notes
 
 ### NewRestore
 
-`func NewRestore(backupEndTime time.Time, backupId string, completionPercent float32, createdAt time.Time, destinationClusterName string, id string, sourceClusterName string, status RestoreStatusType, type_ RestoreTypeType, ) *Restore`
+`func NewRestore() *Restore`
 
 NewRestore instantiates a new Restore object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts Restore as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewRestoreWithDefaults
 

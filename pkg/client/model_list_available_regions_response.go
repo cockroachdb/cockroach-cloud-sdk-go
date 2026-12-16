@@ -25,12 +25,11 @@ type ListAvailableRegionsResponse struct {
 }
 
 // NewListAvailableRegionsResponse instantiates a new ListAvailableRegionsResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListAvailableRegionsResponse(regions []CloudProviderRegion) *ListAvailableRegionsResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ListAvailableRegionsResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewListAvailableRegionsResponse() *ListAvailableRegionsResponse {
 	p := ListAvailableRegionsResponse{}
-	p.Regions = regions
 	return &p
 }
 

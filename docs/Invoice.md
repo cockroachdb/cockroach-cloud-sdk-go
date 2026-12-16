@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 
 ### NewInvoice
 
-`func NewInvoice(balances []CurrencyAmount, invoiceId string, invoiceItems []InvoiceItem, periodEnd time.Time, periodStart time.Time, totals []CurrencyAmount, ) *Invoice`
+`func NewInvoice() *Invoice`
 
 NewInvoice instantiates a new Invoice object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts Invoice as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewInvoiceWithDefaults
 

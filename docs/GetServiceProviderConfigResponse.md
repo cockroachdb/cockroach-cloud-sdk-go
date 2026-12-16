@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 
 ### NewGetServiceProviderConfigResponse
 
-`func NewGetServiceProviderConfigResponse(authenticationSchemes []ScimAuthenticationScheme, bulk ScimBulkSupport, changePassword ScimChangePasswordSupport, etag ScimEtagSupport, filter ScimFilterSupport, schemas []string, sort ScimSortSupport, ) *GetServiceProviderConfigResponse`
+`func NewGetServiceProviderConfigResponse() *GetServiceProviderConfigResponse`
 
 NewGetServiceProviderConfigResponse instantiates a new GetServiceProviderConfigResponse object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts GetServiceProviderConfigResponse as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewGetServiceProviderConfigResponseWithDefaults
 

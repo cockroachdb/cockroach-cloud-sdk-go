@@ -37,13 +37,11 @@ type ServiceAccountIPAllowlistEntry struct {
 }
 
 // NewServiceAccountIPAllowlistEntry instantiates a new ServiceAccountIPAllowlistEntry object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewServiceAccountIPAllowlistEntry(cidrIp string, cidrMask int32) *ServiceAccountIPAllowlistEntry {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ServiceAccountIPAllowlistEntry as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewServiceAccountIPAllowlistEntry() *ServiceAccountIPAllowlistEntry {
 	p := ServiceAccountIPAllowlistEntry{}
-	p.CidrIp = cidrIp
-	p.CidrMask = cidrMask
 	return &p
 }
 

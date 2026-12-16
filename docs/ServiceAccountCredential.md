@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 
 ### NewServiceAccountCredential
 
-`func NewServiceAccountCredential(algorithm ServiceAccountCredentialAlgorithmType, clientId string, createdAt time.Time, credentialType ServiceAccountCredentialTypeType, expiresAt time.Time, id string, name string, serviceAccountId string, ) *ServiceAccountCredential`
+`func NewServiceAccountCredential() *ServiceAccountCredential`
 
 NewServiceAccountCredential instantiates a new ServiceAccountCredential object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ServiceAccountCredential as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewServiceAccountCredentialWithDefaults
 

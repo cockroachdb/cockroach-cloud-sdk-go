@@ -17373,7 +17373,8 @@
           "REJECTED",
           "FAILED",
           "EXPIRED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AWSPrivateLinkServiceDetail": {
         "type": "object",
@@ -17398,7 +17399,8 @@
           "service_name",
           "service_id",
           "availability_zone_ids"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AddEgressRuleBody": {
         "type": "object",
@@ -17467,7 +17469,8 @@
         "required": [
           "Rule"
         ],
-        "title": "AddEgressRuleResponse"
+        "title": "AddEgressRuleResponse",
+        "x-go-no-constructor": true
       },
       "AddJWTIssuerRequest": {
         "type": "object",
@@ -17552,7 +17555,8 @@
         },
         "required": [
           "trusted_owner"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AddServiceAccountIPAllowlistEntryBody": {
         "type": "object",
@@ -17626,7 +17630,8 @@
             "type": "string"
           }
         },
-        "additionalProperties": {}
+        "additionalProperties": {},
+        "x-go-no-constructor": true
       },
       "ApiKey": {
         "type": "object",
@@ -17665,7 +17670,8 @@
           "service_account_id",
           "name",
           "created_at"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AuditLogAction": {
         "type": "string",
@@ -17792,7 +17798,8 @@
           "AUDIT_LOG_ACTION_DELETE_SERVICE_ACCOUNT_IP_ALLOWLIST",
           "AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED",
           "AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AuditLogEntry": {
         "description": "AuditLogEntry represents an entry in the cloud event log.\nNote that this message definition should always match exactly with the\ncorresponding `AuditLogEntry` message in `console/consolepb/console.proto`.",
@@ -17851,7 +17858,8 @@
             "description": "UserEmail is the email address of the user that triggered this log entry.\nIf it was not a human user, it will be empty.",
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "AuditLogMetadata": {
         "type": "object",
@@ -17859,7 +17867,8 @@
           "ip_address": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "AuditLogSource": {
         "type": "string",
@@ -17870,7 +17879,8 @@
           "AUDIT_LOG_SOURCE_INTERNAL",
           "AUDIT_LOG_SOURCE_MCP",
           "AUDIT_LOG_SOURCE_SSH_GATEWAY"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Aws": {
         "type": "object",
@@ -17879,7 +17889,8 @@
             "type": "string",
             "title": "AWS IAM user ARN used by CockroachDB Cloud"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "AwsCustomerCloudAccount": {
         "type": "object",
@@ -17925,7 +17936,8 @@
           "status",
           "endpoint_id",
           "service_id"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "AwsEndpointConnections": {
         "type": "object",
@@ -17940,7 +17952,8 @@
         },
         "required": [
           "connections"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Azure": {
         "type": "object",
@@ -17953,7 +17966,8 @@
             "type": "string",
             "title": "Azure app registration name used by CockroachDB Cloud"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "AzureCustomerCloudAccount": {
         "type": "object",
@@ -18000,7 +18014,8 @@
           "retention_days",
           "frequency_minutes"
         ],
-        "title": "BackupConfiguration"
+        "title": "BackupConfiguration",
+        "x-go-no-constructor": true
       },
       "BackupSummary": {
         "type": "object",
@@ -18018,7 +18033,8 @@
         "required": [
           "id",
           "as_of_time"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "BlackoutWindow": {
         "description": "BlackoutWindow schedules a period of up to 14 days for an\nADVANCED cluster to block \"high-risk\" operations that\nimpact SQL availability or require CRDB pod restarts.",
@@ -18055,7 +18071,8 @@
           "start_time",
           "end_time"
         ],
-        "title": "BlackoutWindow"
+        "title": "BlackoutWindow",
+        "x-go-no-constructor": true
       },
       "BuiltInFromGroups": {
         "type": "object",
@@ -18069,7 +18086,8 @@
           "role": {
             "$ref": "#/components/schemas/BuiltInRole"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "BuiltInRole": {
         "type": "object",
@@ -18099,7 +18117,8 @@
           "status": {
             "$ref": "#/components/schemas/CMEKStatus"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "CMEKCustomerAction": {
         "description": "CMEKCustomerAction enumerates the actions a customer can take on a cluster\nthat has been enabled for CMEK.",
@@ -18129,7 +18148,8 @@
           "user_message": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "CMEKKeySpecification": {
         "description": "CMEKKeySpecification contains all the details necessary to use a customer-provided\nencryption key.\n\nThis involves the type/location of the key and the principal to authenticate as \nwhen accessing it.",
@@ -18172,7 +18192,8 @@
           "status": {
             "$ref": "#/components/schemas/CMEKStatus"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "CMEKRegionSpecification": {
         "description": "CMEKRegionSpecification declares the customer-provided key specification that\nshould be used in a given region.",
@@ -18201,7 +18222,8 @@
           "REVOKED",
           "REVOKING",
           "REVOKE_FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ChargeCategory.Type": {
         "description": " - USAGE: USAGE is a metered charge attributed to a cluster on a specific day.\n - ADJUSTMENT: ADJUSTMENT is an invoice-level credit or charge (e.g. premium support)\nnot tied to a cluster or a specific day.",
@@ -18209,7 +18231,8 @@
         "enum": [
           "USAGE",
           "ADJUSTMENT"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClientCACertInfo": {
         "type": "object",
@@ -18220,7 +18243,8 @@
           "x509_pem_cert": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ClientCACertStatus": {
         "description": " - NOT_SET: NOT_SET indicates a client CA cert is not set on the cluster.\nNew clusters won't have a client CA cert set.\n - IS_SET: IS_SET indicates a client CA cert is set on the cluster.\n - PENDING: PENDING indicates a client CA cert update is in flight on the cluster.\n - FAILED: FAILED indicates a client CA cert update was attempted, but failed.",
@@ -18230,7 +18254,8 @@
           "IS_SET",
           "PENDING",
           "FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClientCACertUpdateMode.Type": {
         "description": "- REPLACE: REPLACE overwrites all existing certs with the provided cert. This\nmatches the behavior of the SetClientCACert (POST) endpoint. This is the\ndefault when update_mode is omitted.\n - APPEND: APPEND adds the provided cert to the existing cert bundle. This mode\nenables no-downtime certificate rotation: append the new cert, roll it\nout across clients, then REPLACE with only the new cert to drop the old\none.",
@@ -18277,7 +18302,8 @@
           "provider",
           "serverless",
           "distance"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "CloudWatchMetricExportInfo": {
         "type": "object",
@@ -18312,7 +18338,8 @@
           "cluster_id",
           "role_arn"
         ],
-        "title": "CloudWatchMetricExportInfo"
+        "title": "CloudWatchMetricExportInfo",
+        "x-go-no-constructor": true
       },
       "Cluster": {
         "type": "object",
@@ -18463,7 +18490,8 @@
           "regions",
           "cidr_range",
           "labels"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterConfig": {
         "type": "object",
@@ -18480,7 +18508,8 @@
           "virtual": {
             "$ref": "#/components/schemas/VirtualClusterConfig"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ClusterDisruptionInfo": {
         "type": "object",
@@ -18495,7 +18524,8 @@
         },
         "required": [
           "regional_disruptor_specifications"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterMajorVersion": {
         "description": "For more information about CockroachDB cluster version support, see https://docs.cockroachlabs.com/docs/releases/release-support-policy",
@@ -18527,7 +18557,8 @@
           "support_end",
           "release_type",
           "allowed_upgrades"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterMajorVersionSupportStatus.Type": {
         "type": "string",
@@ -18535,7 +18566,8 @@
           "UNSUPPORTED",
           "SUPPORTED",
           "PREVIEW"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterState.Type": {
         "description": " - LOCKED: An exclusive operation is being performed on this cluster.\nOther operations should not proceed if they did not set a cluster into the LOCKED state.",
@@ -18546,7 +18578,8 @@
           "CREATION_FAILED",
           "DELETED",
           "LOCKED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterStatus.Type": {
         "description": " - UNSPECIFIED: No ongoing operation. The cluster is running normally.\n - CRDB_MAJOR_UPGRADE_RUNNING: A major CockroachDB version upgrade is in progress.\n - CRDB_MAJOR_UPGRADE_FAILED: A major CockroachDB version upgrade has failed.\n - CRDB_MAJOR_ROLLBACK_RUNNING: A major CockroachDB version rollback is in progress.\n - CRDB_MAJOR_ROLLBACK_FAILED: A major CockroachDB version rollback has failed.\n - CRDB_PATCH_RUNNING: A CockroachDB patch version update is in progress.\n - CRDB_PATCH_FAILED: A CockroachDB patch version update has failed.\n - CRDB_SCALE_RUNNING: A cluster scale operation is in progress.\n - CRDB_SCALE_FAILED: A cluster scale operation has failed.\n - MAINTENANCE_RUNNING: A cluster maintenance operation is in progress.\n - CRDB_INSTANCE_UPDATE_RUNNING: A cluster instance update is in progress.\n - CRDB_INSTANCE_UPDATE_FAILED: A cluster instance update has failed.\n - CRDB_EDIT_CLUSTER_RUNNING: A cluster edit operation is in progress.\n - CRDB_EDIT_CLUSTER_FAILED: A cluster edit operation has failed.\n - CRDB_CMEK_OPERATION_RUNNING: A CMEK key operation is in progress.\n - CRDB_CMEK_OPERATION_FAILED: A CMEK key operation has failed.\n - TENANT_RESTORE_RUNNING: A tenant restore operation is in progress.\n - TENANT_RESTORE_FAILED: A tenant restore operation has failed.\n - CRDB_LOG_EXPORT_OPERATION_RUNNING: A log export configuration operation is in progress.\n - CRDB_LOG_EXPORT_OPERATION_FAILED: A log export configuration operation has failed.\n - CRDB_CLUSTER_DISRUPTION_RUNNING: A cluster disruption operation is in progress.\n - CRDB_CLUSTER_DISRUPTION_FAILED: A cluster disruption operation has failed.\n - CRDB_REPAVE_RUNNING: A cluster node repave operation is in progress.\n - CRDB_REPAVE_FAILED: A cluster node repave operation has failed.\n - CRDB_CUSTOM_CLIENT_CA_RUNNING: A custom client CA certificate operation is in progress.\n - CRDB_CUSTOM_CLIENT_CA_FAILED: A custom client CA certificate operation has failed.\n - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING: A dedicated cluster full restore is in progress.\n - DEDICATED_FULL_CLUSTER_RESTORE_FAILED: A dedicated cluster full restore has failed.",
@@ -18580,7 +18613,8 @@
           "CRDB_CUSTOM_CLIENT_CA_FAILED",
           "DEDICATED_FULL_CLUSTER_RESTORE_RUNNING",
           "DEDICATED_FULL_CLUSTER_RESTORE_FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ClusterUpgradeStatus.Type": {
         "description": " - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.\n - MAJOR_UPGRADE_RUNNING: An major version upgrade is currently in progress.\n - UPGRADE_AVAILABLE: An upgrade is available. If preview builds are enabled for the parent organization, this could indicate that a preview upgrade is available.\n - PENDING_FINALIZATION: An upgrade is complete, but pending finalization. Upgrades are automatically finalized after 72 hours. For more information, see https://docs.cockroachlabs.com/docs/stable/upgrade-cockroach-version\n - ROLLBACK_RUNNING: A rollback operation is currently in progress.",
@@ -18613,7 +18647,8 @@
         "required": [
           "deferral_policy"
         ],
-        "title": "ClusterVersionDeferral"
+        "title": "ClusterVersionDeferral",
+        "x-go-no-constructor": true
       },
       "ClusterVersionDeferralPolicy.Type": {
         "description": " - NOT_DEFERRED: automatic patch version upgrades are applied immediately after release.\n - DEFERRAL_60_DAYS: automatic patch version upgrades are applied in a maintenance window at\nleast 60 days after the patch version release date.\n - FIXED_DEFERRAL: Deprecated: FIXED_DEFERRAL is equivalent to DEFERRAL_60_DAYS. It will be\nremoved in a future version.\n - DEFERRAL_30_DAYS: automatic patch version upgrades are applied in a maintenance window at\nleast 30 days after the patch version release date.\n - DEFERRAL_90_DAYS: automatic patch version upgrades are applied in a maintenance window at\nleast 90 days after the patch version release date.",
@@ -18658,7 +18693,8 @@
           "gcp": {
             "$ref": "#/components/schemas/Gcp"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ConnectionStringParameters": {
         "description": "Individual parameters used to create a connection string.",
@@ -18681,7 +18717,8 @@
           "Host",
           "Port",
           "Database"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "CreateApiKeyRequest": {
         "type": "object",
@@ -18723,7 +18760,8 @@
         "required": [
           "api_key",
           "secret"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "CreateBlackoutWindowBody": {
         "type": "object",
@@ -19208,7 +19246,8 @@
           "schemas",
           "id"
         ],
-        "title": "CreateUserResponse"
+        "title": "CreateUserResponse",
+        "x-go-no-constructor": true
       },
       "CreateVirtualClusterBody": {
         "type": "object",
@@ -19268,7 +19307,8 @@
           "USD",
           "CRDB_CLOUD_CREDITS",
           "COCKROACH_CREDITS"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "CurrencyAmount": {
         "type": "object",
@@ -19281,7 +19321,8 @@
           "currency": {
             "$ref": "#/components/schemas/Currency.Type"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "CustomerCloudAccount": {
         "type": "object",
@@ -19329,7 +19370,8 @@
           "id",
           "name",
           "cloud_provider"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "DailyUsageLineItem": {
         "description": "DailyUsageLineItem is the charge carried by a daily usage row, priced along\nthe dimensions daily usage is billed on.",
@@ -19380,7 +19422,8 @@
           "quantity",
           "unit_cost",
           "total"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Database": {
         "type": "object",
@@ -19396,7 +19439,8 @@
         "required": [
           "name"
         ],
-        "title": "Database"
+        "title": "Database",
+        "x-go-no-constructor": true
       },
       "DatadogMetricExportInfo": {
         "type": "object",
@@ -19422,7 +19466,8 @@
           "cluster_id",
           "site"
         ],
-        "title": "DatadogMetricExportInfo"
+        "title": "DatadogMetricExportInfo",
+        "x-go-no-constructor": true
       },
       "DatadogSite.Type": {
         "type": "string",
@@ -19545,7 +19590,8 @@
           "storage_gib",
           "memory_gib",
           "disk_iops"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "DedicatedHardwareCreateSpecification": {
         "description": "Exactly one of machine_spec or DedicatedClusterCreateSpecification.region_machine_specs must be provided. For the standard (non-limited-access) cluster creation flow, machine_spec is effectively required; it may only be omitted by callers using the limited-access region_machine_specs field.",
@@ -19611,7 +19657,8 @@
         "required": [
           "Rule"
         ],
-        "title": "DeleteEgressRuleResponse"
+        "title": "DeleteEgressRuleResponse",
+        "x-go-no-constructor": true
       },
       "DeleteMetricExportResponse": {
         "type": "object",
@@ -19626,7 +19673,8 @@
         "required": [
           "cluster_id"
         ],
-        "title": "DeleteMetricExportResponse"
+        "title": "DeleteMetricExportResponse",
+        "x-go-no-constructor": true
       },
       "DeleteProtectionState.Type": {
         "type": "string",
@@ -19708,7 +19756,8 @@
         "required": [
           "Rule"
         ],
-        "title": "EditEgressRuleResponse"
+        "title": "EditEgressRuleResponse",
+        "x-go-no-constructor": true
       },
       "Edition.Type": {
         "description": "A Continuum edition, which determines the capabilities a cluster's license\ngrants. Editions are available only to clusters in Cockroach Continuum\norganizations, and a request that sets an edition from a non-Continuum\norganization is rejected. Editions and plans are mutually exclusive, so a\ncluster reports one or the other, never both.\n\n - STANDARD: The Standard edition grants the Standard capability set. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.\n - MISSION_CRITICAL: The Mission Critical edition grants the Standard capability set plus the\nMission Critical capabilities. See\n[Editions and add-ons](https://docs.cockroachlabs.com/docs/continuum/editions-and-add-ons)\nfor the capabilities each edition includes.",
@@ -19768,7 +19817,8 @@
           "state",
           "domain_names"
         ],
-        "title": "EgressPrivateEndpoint"
+        "title": "EgressPrivateEndpoint",
+        "x-go-no-constructor": true
       },
       "EgressPrivateEndpointDomainNamesState.Type": {
         "type": "string",
@@ -19778,7 +19828,8 @@
           "AVAILABLE",
           "FAILED"
         ],
-        "title": "- EMPTY: EMPTY indicates that there are no egress private endpoint domain names on the cluster\n - PENDING: PENDING indicates that the domain names are currently being applied on the cluster\n - AVAILABLE: AVAILABLE indicates that the domain names have been applied on the cluster\n - FAILED: FAILED indicates that the domain names have failed to apply on the cluster"
+        "title": "- EMPTY: EMPTY indicates that there are no egress private endpoint domain names on the cluster\n - PENDING: PENDING indicates that the domain names are currently being applied on the cluster\n - AVAILABLE: AVAILABLE indicates that the domain names have been applied on the cluster\n - FAILED: FAILED indicates that the domain names have failed to apply on the cluster",
+        "x-go-no-constructor": true
       },
       "EgressPrivateEndpointState.Type": {
         "type": "string",
@@ -19791,7 +19842,8 @@
           "REJECTED",
           "FAILED",
           "EXPIRED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "EgressPrivateEndpointTargetServiceType.Type": {
         "type": "string",
@@ -19870,7 +19922,8 @@
           "destination",
           "description"
         ],
-        "title": "EgressRule"
+        "title": "EgressRule",
+        "x-go-no-constructor": true
       },
       "EgressTrafficPolicy.Type": {
         "description": " - UNSPECIFIED: UNSPECIFIED signifies the egress traffic policy is unspecified.\n - ERROR: ERROR signifies there has been an internal server error during\nan update to the egress traffic policy.\n - ALLOW_ALL: ALLOW_ALL signifies all outbound connections from CockroachDB are allowed.\n - DEFAULT_DENY: DEFAULT_DENY signifies that CockroachDB can only initiate network\nconnections to destinations explicitly allowed by the user or CockroachDB\nCloud operators.\n - UPDATING: UPDATING signifies the egress traffic policy is updating.",
@@ -19881,7 +19934,8 @@
           "ALLOW_ALL",
           "DEFAULT_DENY",
           "UPDATING"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "EnableCMEKSpecBody": {
         "type": "object",
@@ -20151,7 +20205,8 @@
           "path",
           "labels"
         ],
-        "title": "FolderResource"
+        "title": "FolderResource",
+        "x-go-no-constructor": true
       },
       "FolderResourceList": {
         "description": "FolderResourceList contains a list of resources.",
@@ -20166,14 +20221,16 @@
               "$ref": "#/components/schemas/FolderResource"
             }
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "FolderResourceType.Type": {
         "type": "string",
         "enum": [
           "FOLDER",
           "CLUSTER"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Gcp": {
         "type": "object",
@@ -20182,7 +20239,8 @@
             "type": "string",
             "title": "GCP service account email used by CockroachDB Cloud"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "GcpCustomerCloudAccount": {
         "type": "object",
@@ -20211,7 +20269,8 @@
               "$ref": "#/components/schemas/BuiltInRole"
             }
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "GetConnectionStringResponse": {
         "type": "object",
@@ -20227,7 +20286,8 @@
         "required": [
           "connection_string",
           "params"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "GetEgressRuleResponse": {
         "type": "object",
@@ -20239,7 +20299,8 @@
         "required": [
           "rule"
         ],
-        "title": "GetEgressRuleResponse"
+        "title": "GetEgressRuleResponse",
+        "x-go-no-constructor": true
       },
       "GetGroup2Body": {
         "type": "object",
@@ -20310,7 +20371,8 @@
           "schemas",
           "totalResults"
         ],
-        "title": "GetGroupsResponse"
+        "title": "GetGroupsResponse",
+        "x-go-no-constructor": true
       },
       "GetPersonUsersByEmailResponse": {
         "type": "object",
@@ -20321,7 +20383,8 @@
         },
         "required": [
           "user"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "GetPrivateEndpointTrustedOwnerResponse": {
         "type": "object",
@@ -20332,7 +20395,8 @@
         },
         "required": [
           "trusted_owner"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "GetResourceTypesResponse": {
         "type": "object",
@@ -20366,7 +20430,8 @@
           "schemas",
           "totalResults"
         ],
-        "title": "GetResourceTypesResponse"
+        "title": "GetResourceTypesResponse",
+        "x-go-no-constructor": true
       },
       "GetSchemasResponse": {
         "type": "object",
@@ -20400,7 +20465,8 @@
           "schemas",
           "totalResults"
         ],
-        "title": "GetSchemasResponse"
+        "title": "GetSchemasResponse",
+        "x-go-no-constructor": true
       },
       "GetServiceProviderConfigResponse": {
         "type": "object",
@@ -20445,7 +20511,8 @@
           "etag",
           "authenticationSchemes"
         ],
-        "title": "GetServiceProviderConfigResponse"
+        "title": "GetServiceProviderConfigResponse",
+        "x-go-no-constructor": true
       },
       "GetUser2Body": {
         "type": "object",
@@ -20516,7 +20583,8 @@
           "schemas",
           "totalResults"
         ],
-        "title": "GetUsersResponse"
+        "title": "GetUsersResponse",
+        "x-go-no-constructor": true
       },
       "HostClusterConfig": {
         "description": "HostClusterConfig describes the hardware of a host cluster.",
@@ -20560,7 +20628,8 @@
           "storage_gib",
           "memory_gib",
           "disk_iops"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "HostClusterCreateSpecification": {
         "description": "HostClusterCreateSpecification creates a cluster that holds virtual\nclusters.",
@@ -20716,7 +20785,8 @@
           "period_end",
           "invoice_items",
           "balances"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "InvoiceAdjustment": {
         "type": "object",
@@ -20732,7 +20802,8 @@
         "required": [
           "name",
           "amount"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "InvoiceDailyUsageItem": {
         "description": "InvoiceDailyUsageItem is a single row of an invoice's daily usage breakdown.",
@@ -20778,7 +20849,8 @@
         "required": [
           "charge_category",
           "line_item"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "InvoiceItem": {
         "type": "object",
@@ -20805,14 +20877,16 @@
           "cluster",
           "totals",
           "line_items"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "InvoiceStatus.Type": {
         "type": "string",
         "enum": [
           "FINALIZED",
           "DRAFT"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "JWTIssuer": {
         "type": "object",
@@ -20856,7 +20930,8 @@
           "issuer_url",
           "audience"
         ],
-        "title": "JWTIssuer"
+        "title": "JWTIssuer",
+        "x-go-no-constructor": true
       },
       "JWTIssuerIdentityMapEntry": {
         "type": "object",
@@ -20887,7 +20962,8 @@
           "previous_page": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "LineItem": {
         "type": "object",
@@ -20919,7 +20995,8 @@
           "unit_cost",
           "total",
           "quantity_unit"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListAllowlistEntriesResponse": {
         "type": "object",
@@ -20941,7 +21018,8 @@
           "allowlist",
           "propagating"
         ],
-        "title": "ListAllowlistEntriesResponse"
+        "title": "ListAllowlistEntriesResponse",
+        "x-go-no-constructor": true
       },
       "ListApiKeysResponse": {
         "type": "object",
@@ -20959,7 +21037,8 @@
         },
         "required": [
           "api_keys"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListAuditLogsResponse": {
         "type": "object",
@@ -20976,7 +21055,8 @@
             "type": "string",
             "format": "date-time"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ListAvailableRegionsResponse": {
         "type": "object",
@@ -20993,7 +21073,8 @@
         },
         "required": [
           "regions"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListBackupsResponse": {
         "type": "object",
@@ -21010,7 +21091,8 @@
         },
         "required": [
           "backups"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListBlackoutWindowsResponse": {
         "type": "object",
@@ -21025,7 +21107,8 @@
             "$ref": "#/components/schemas/KeysetPaginationResponse"
           }
         },
-        "title": "ListBlackoutWindowsResponse"
+        "title": "ListBlackoutWindowsResponse",
+        "x-go-no-constructor": true
       },
       "ListClusterNodesResponse": {
         "type": "object",
@@ -21042,7 +21125,8 @@
         },
         "required": [
           "nodes"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListClustersResponse": {
         "type": "object",
@@ -21059,7 +21143,8 @@
         },
         "required": [
           "clusters"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListDatabasesResponse": {
         "type": "object",
@@ -21077,7 +21162,8 @@
         "required": [
           "databases"
         ],
-        "title": "ListDatabasesResponse"
+        "title": "ListDatabasesResponse",
+        "x-go-no-constructor": true
       },
       "ListEgressPrivateEndpointsResponse": {
         "type": "object",
@@ -21096,7 +21182,8 @@
         "required": [
           "egress_private_endpoints"
         ],
-        "title": "ListEgressPrivateEndpointsResponse"
+        "title": "ListEgressPrivateEndpointsResponse",
+        "x-go-no-constructor": true
       },
       "ListEgressRulesResponse": {
         "type": "object",
@@ -21112,7 +21199,8 @@
             }
           }
         },
-        "title": "ListEgressRulesResponse"
+        "title": "ListEgressRulesResponse",
+        "x-go-no-constructor": true
       },
       "ListFoldersResponse": {
         "type": "object",
@@ -21129,7 +21217,8 @@
         },
         "required": [
           "folders"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListInvoiceDailyUsageResponse": {
         "description": "ListInvoiceDailyUsageResponse is the output of the ListInvoiceDailyUsage\nRPC. Invoice-level details (billing period, totals) are available from\nGetInvoice.",
@@ -21177,7 +21266,8 @@
         },
         "required": [
           "usage_items"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListInvoicesResponse": {
         "type": "object",
@@ -21192,7 +21282,8 @@
         },
         "required": [
           "invoices"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListJWTIssuersResponse": {
         "type": "object",
@@ -21208,7 +21299,8 @@
             "$ref": "#/components/schemas/KeysetPaginationResponse"
           }
         },
-        "title": "ListJWTIssuersResponse"
+        "title": "ListJWTIssuersResponse",
+        "x-go-no-constructor": true
       },
       "ListMajorClusterVersionsResponse": {
         "type": "object",
@@ -21225,7 +21317,8 @@
         },
         "required": [
           "versions"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListPrivateEndpointTrustedOwnersResponse": {
         "type": "object",
@@ -21237,7 +21330,8 @@
               "$ref": "#/components/schemas/PrivateEndpointTrustedOwner"
             }
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ListRestoresResponse": {
         "type": "object",
@@ -21254,7 +21348,8 @@
         },
         "required": [
           "restores"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListRoleGrantsResponse": {
         "type": "object",
@@ -21274,7 +21369,8 @@
               "$ref": "#/components/schemas/UserGroupRoleGrant"
             }
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ListSQLUsersResponse": {
         "type": "object",
@@ -21291,7 +21387,8 @@
         },
         "required": [
           "users"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListServiceAccountCredentialsResponse": {
         "type": "object",
@@ -21324,7 +21421,8 @@
         },
         "required": [
           "credentials"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListServiceAccountIPAllowlistEntriesResponse": {
         "type": "object",
@@ -21353,7 +21451,8 @@
         "required": [
           "entries"
         ],
-        "title": "ListServiceAccountIPAllowlistEntriesResponse"
+        "title": "ListServiceAccountIPAllowlistEntriesResponse",
+        "x-go-no-constructor": true
       },
       "ListServiceAccountsResponse": {
         "type": "object",
@@ -21371,7 +21470,8 @@
         },
         "required": [
           "service_accounts"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ListVirtualClusterWorkspacesResponse": {
         "type": "object",
@@ -21406,7 +21506,8 @@
         },
         "required": [
           "workspaces"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "LogExportClusterInfo": {
         "description": "LogExportClusterInfo contains a package of information that fully\ndescribes both the intended state of the log export configuration for\na specific cluster but also some metadata around its deployment\nstatus, any error messages, and some timestamps.",
@@ -21439,7 +21540,8 @@
           "user_message": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "LogExportClusterSpecification": {
         "description": "LogExportClusterSpecification contains all the data necessary to\nconfigure log export for an individual cluster. Users would supply\nthis data via the API and also receive it back when inspecting the\nstate of their log export configuration.",
@@ -21525,7 +21627,8 @@
           "type": {
             "$ref": "#/components/schemas/LogExportType"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "LogExportDeliveryStatus": {
         "description": "LogExportDeliveryStatus reports whether logs are reaching the customer's\ndestination. This is independent of LogExportStatus, which reports whether\nthe integration is configured and running. Delivery health is currently\nreported only for OTLP_HTTP sinks.\n\n - DELIVERY_HEALTHY: The destination is receiving log records normally.\n - DELIVERY_UNHEALTHY: The destination is rejecting or failing to receive a substantial fraction\nof log records. The cause is intentionally not distinguished — it may be\ninvalid credentials, a wrong endpoint, or a transient outage.",
@@ -21533,7 +21636,8 @@
         "enum": [
           "DELIVERY_HEALTHY",
           "DELIVERY_UNHEALTHY"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "LogExportGroup": {
         "description": "LogExportGroup contains an export configuration for a single\nlog group which can route logs for a subset of CRDB channels.",
@@ -21578,7 +21682,8 @@
           "ENABLING",
           "ENABLE_FAILED",
           "CREDENTIALS_ERROR"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "LogExportType": {
         "description": "LogExportType identifies the destination used for exported logs.\nCloud-native destinations use their provider's logging service, while\nOTLP_HTTP sends logs to a customer-configured OTLP/HTTP endpoint.\n\n - AZURE_LOG_ANALYTICS: AZURE_LOG_ANALYTICS is the legacy Azure export path via the HTTP Data\nCollector API (retiring 2026-09-14). Deprecated: use\nAZURE_LOG_ANALYTICS_V2 instead.\n - AZURE_LOG_ANALYTICS_V2: AZURE_LOG_ANALYTICS_V2 exports to Azure Monitor via the Logs Ingestion API\nand DCR-based ingestion, replacing the deprecated AZURE_LOG_ANALYTICS path\nthat uses the HTTP Data Collector API (retiring 2026-09-14). V2 authenticates\nwith a tenant/client/secret + DCR endpoint and rule, whereas the legacy type\nuses a workspace ID + shared key.",
@@ -21632,7 +21737,8 @@
           "ENABLING",
           "ENABLED",
           "ERROR"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "MigrationAssistant": {
         "description": "MigrationAssistant is a per-cluster migration assistant deployment. The url,\nusername, password, and bucket_grantee are populated only while the status is\nRUNNING. The last_error is populated only when the status is FAILED.",
@@ -21710,7 +21816,8 @@
           "updated_at",
           "health"
         ],
-        "title": "MigrationAssistant"
+        "title": "MigrationAssistant",
+        "x-go-no-constructor": true
       },
       "MigrationAssistantHealth.Type": {
         "description": " - NOT_COMPUTED: Health is not computed; the assistant is not RUNNING.\n - HEALTHY: The assistant is ready and serving.\n - UNAVAILABLE: The assistant is RUNNING but not currently serving. This is usually\ntransient (for example, its pod is restarting); retry shortly.\n - UNKNOWN: The live health probe could not be reached, so serving health is not\nknown. This is usually transient; retry shortly.",
@@ -21720,7 +21827,8 @@
           "HEALTHY",
           "UNAVAILABLE",
           "UNKNOWN"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "MigrationAssistantSourceCACert": {
         "description": "MigrationAssistantSourceCACert is the CA certificate bundle a Migration\nAssistant trusts when connecting to its source database.",
@@ -21734,7 +21842,8 @@
         "example": {
           "x509_pem_cert": "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
         },
-        "title": "MigrationAssistantSourceCACert"
+        "title": "MigrationAssistantSourceCACert",
+        "x-go-no-constructor": true
       },
       "MigrationAssistantStatus.Type": {
         "description": " - PENDING: The assistant has been requested and is being provisioned.\n - RUNNING: The assistant is ready; its URL and credentials are available.\n - DELETING: Deletion has been requested and is in progress.\n - FAILED: A provisioning or deletion operation failed; see last_error.",
@@ -21744,7 +21853,8 @@
           "RUNNING",
           "DELETING",
           "FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "NetworkVisibility.Type": {
         "description": "Whether networking is public or private.\n\n - PUBLIC: PUBLIC means public IP addresses are assigned and reachable from the\ninternet.\n - PRIVATE: PRIVATE means no public IP addresses are assigned, and access is only\nover private connectivity.",
@@ -21771,14 +21881,16 @@
           "name",
           "region_name",
           "status"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "NodeStatus.Type": {
         "type": "string",
         "enum": [
           "LIVE",
           "NOT_READY"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "OperatingSystemType": {
         "type": "string",
@@ -21786,7 +21898,8 @@
           "MAC",
           "LINUX",
           "WINDOWS"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Organization": {
         "type": "object",
@@ -21813,7 +21926,8 @@
           "label",
           "name",
           "created_at"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "OrganizationUserRole.Type": {
         "description": " - FOLDER_ADMIN: Preview: A folder admin role.\n - FOLDER_MOVER: Preview: A folder mover role.\n - AUDITOR: Limited Access: An auditor role with org-wide, read-only visibility into configuration, identity, authorization, audit logs, and cluster metadata.\n - CLUSTER_DATA_ACCESSOR: Limited Access: A cluster data accessor role with SQL and data access to clusters (databases, SQL shell, DB Console) without cluster-management privileges.",
@@ -21887,7 +22001,8 @@
         "required": [
           "role_arn"
         ],
-        "title": "OtlpMetricExportCloudWatchInfo"
+        "title": "OtlpMetricExportCloudWatchInfo",
+        "x-go-no-constructor": true
       },
       "OtlpMetricExportInfo": {
         "type": "object",
@@ -21921,7 +22036,8 @@
           "user_message",
           "status"
         ],
-        "title": "OtlpMetricExportInfo"
+        "title": "OtlpMetricExportInfo",
+        "x-go-no-constructor": true
       },
       "PatchGroupBody": {
         "type": "object",
@@ -22043,7 +22159,8 @@
             "description": "name is a folder name.",
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "PersonUserInfo": {
         "type": "object",
@@ -22060,7 +22177,8 @@
         "required": [
           "id"
         ],
-        "title": "person_user_info contains information about a person"
+        "title": "person_user_info contains information about a person",
+        "x-go-no-constructor": true
       },
       "PhysicalReplicationStream": {
         "type": "object",
@@ -22133,7 +22251,8 @@
           "primary_cluster_id",
           "standby_cluster_id",
           "created_at"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PhysicalReplicationStreamList": {
         "type": "object",
@@ -22151,7 +22270,8 @@
         },
         "required": [
           "physical_replication_streams"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Plan.Type": {
         "description": " - BASIC: The Basic plan includes essential operational features, is available in\nselect regions, and offers on-demand capacity, making it ideal for small\nteams with unpredictable workloads.\n - STANDARD: The Standard plan includes standard enterprise security and monitoring\nfeatures, is available in all supported regions, and offers provisioned\npricing, making it the default choice for most CockroachDB production\nworkloads.\n - ADVANCED: The Advanced plan is ideal for workloads with stringent isolation,\ncompliance, and security requirements such as CMEK, PCI and HIPAA-readiness,\nand support for dedicated hardware. Customers are advised to have their\naccount team and/or Cockroach Labs Support <support@cockroachlabs.com>\ninvolved when provisioning Advanced clusters.",
@@ -22207,7 +22327,8 @@
           "endpoint_id",
           "endpoint_service_id",
           "service_name"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointConnectionStatus": {
         "description": "PrivateEndpointConnectionStatus enumerates the possible statuses\nfor the private endpoints connection.\n\n - STATUS_STALE: Indicates that the endpoint was deleted outside of CockroachDB Cloud. Delete the endpoint\nthrough the Cloud API or Console to manually remove the connection entry.",
@@ -22222,7 +22343,8 @@
           "STATUS_FAILED",
           "STATUS_EXPIRED",
           "STATUS_STALE"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointConnections": {
         "type": "object",
@@ -22237,7 +22359,8 @@
         },
         "required": [
           "connections"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointService": {
         "type": "object",
@@ -22278,7 +22401,8 @@
           "name",
           "endpoint_service_id",
           "availability_zone_ids"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointServiceStatus.Type": {
         "type": "string",
@@ -22288,7 +22412,8 @@
           "CREATE_FAILED",
           "DELETING",
           "DELETE_FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointServices": {
         "type": "object",
@@ -22303,7 +22428,8 @@
         },
         "required": [
           "services"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "PrivateEndpointTrustedOwner": {
         "description": "PrivateEndpointTrustedOwner represents a trusted owner entry for private\nendpoint connections.",
@@ -22337,7 +22463,8 @@
           "external_owner_id",
           "created_at"
         ],
-        "title": "PrivateEndpointTrustedOwner"
+        "title": "PrivateEndpointTrustedOwner",
+        "x-go-no-constructor": true
       },
       "PrivateEndpointTrustedOwnerType.Type": {
         "description": " - AWS_ACCOUNT_ID: AWS_ACCOUNT_ID represents the 12-digit AWS account number.",
@@ -22369,7 +22496,8 @@
         "required": [
           "cluster_id"
         ],
-        "title": "PrometheusMetricExportInfo"
+        "title": "PrometheusMetricExportInfo",
+        "x-go-no-constructor": true
       },
       "QuantityUnit.Type": {
         "type": "string",
@@ -22379,7 +22507,8 @@
           "GIB",
           "GIB_HOURS",
           "VCPU_HOURS"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "Region": {
         "type": "object",
@@ -22438,7 +22567,8 @@
           "node_count",
           "internal_dns",
           "private_endpoint_dns"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "RegionalDisruptorSpecification": {
         "description": "RegionalDisruptorSpecification represents how a region is disrupted. To\nreduce ambiguity, a RegionalDisruptorSpecification should not represent a\nhealthy cluster - there should be at least some disrupted pods.",
@@ -22477,7 +22607,8 @@
         "enum": [
           "REGULAR",
           "INNOVATION"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "RemovePrivateEndpointTrustedOwnerResponse": {
         "type": "object",
@@ -22488,7 +22619,8 @@
         },
         "required": [
           "trusted_owner"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ReplicationStreamStatus.Type": {
         "description": "status describes the desired status of the replication stream.\n\n - STARTING: signifies that a stream is starting\n - REPLICATING: signifies that the standby is receiving the primary's changes. Failover\nis available once the stream reports a 'replicated_time'.\n - FAILING_OVER: used to trigger a failover, or to signify that a failover is occurring.\n - COMPLETED: signifies that a failover is complete.\n - CANCELED: signifies that a stream is canceled.",
@@ -22621,7 +22753,8 @@
           "source_cluster_name",
           "destination_cluster_name",
           "backup_end_time"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "RestoreItem": {
         "type": "object",
@@ -22679,7 +22812,8 @@
           "PENDING",
           "SUCCESS",
           "FAILED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "RestoreType.Type": {
         "type": "string",
@@ -22711,7 +22845,8 @@
         "required": [
           "type"
         ],
-        "title": "RuntimeScanningInfo"
+        "title": "RuntimeScanningInfo",
+        "x-go-no-constructor": true
       },
       "SQLUser": {
         "type": "object",
@@ -22722,7 +22857,8 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ScimAuthenticationScheme": {
         "type": "object",
@@ -22751,7 +22887,8 @@
           "description",
           "type"
         ],
-        "title": "ScimAuthenticationScheme"
+        "title": "ScimAuthenticationScheme",
+        "x-go-no-constructor": true
       },
       "ScimBulkSupport": {
         "type": "object",
@@ -22773,7 +22910,8 @@
           "maxOperations",
           "maxPayloadSize"
         ],
-        "title": "ScimBulkSupport"
+        "title": "ScimBulkSupport",
+        "x-go-no-constructor": true
       },
       "ScimChangePasswordSupport": {
         "type": "object",
@@ -22785,7 +22923,8 @@
         "required": [
           "supported"
         ],
-        "title": "ScimChangePasswordSupport"
+        "title": "ScimChangePasswordSupport",
+        "x-go-no-constructor": true
       },
       "ScimEmail": {
         "type": "object",
@@ -22821,7 +22960,8 @@
         "required": [
           "supported"
         ],
-        "title": "ScimEtagSupport"
+        "title": "ScimEtagSupport",
+        "x-go-no-constructor": true
       },
       "ScimFilterSupport": {
         "type": "object",
@@ -22838,7 +22978,8 @@
           "supported",
           "maxResults"
         ],
-        "title": "ScimFilterSupport"
+        "title": "ScimFilterSupport",
+        "x-go-no-constructor": true
       },
       "ScimGroup": {
         "description": "SCIM 2.0 Group Resource",
@@ -22874,7 +23015,8 @@
           "id",
           "displayName"
         ],
-        "title": "ScimGroup"
+        "title": "ScimGroup",
+        "x-go-no-constructor": true
       },
       "ScimMetadata": {
         "type": "object",
@@ -22892,7 +23034,8 @@
             "type": "string"
           }
         },
-        "title": "meta"
+        "title": "meta",
+        "x-go-no-constructor": true
       },
       "ScimName": {
         "type": "object",
@@ -22972,7 +23115,8 @@
           "endpoint",
           "schema"
         ],
-        "title": "ScimResourceType"
+        "title": "ScimResourceType",
+        "x-go-no-constructor": true
       },
       "ScimSchema": {
         "type": "object",
@@ -22999,7 +23143,8 @@
         "required": [
           "id"
         ],
-        "title": "ScimSchema"
+        "title": "ScimSchema",
+        "x-go-no-constructor": true
       },
       "ScimSchemaAttribute": {
         "type": "object",
@@ -23049,7 +23194,8 @@
           "uniqueness": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "ScimSortSupport": {
         "type": "object",
@@ -23061,7 +23207,8 @@
         "required": [
           "supported"
         ],
-        "title": "ScimSortSupport"
+        "title": "ScimSortSupport",
+        "x-go-no-constructor": true
       },
       "ScimUser": {
         "description": "SCIM 2.0 User Resource",
@@ -23111,7 +23258,8 @@
           "schemas",
           "id"
         ],
-        "title": "ScimUser"
+        "title": "ScimUser",
+        "x-go-no-constructor": true
       },
       "SearchGroupBody": {
         "type": "object",
@@ -23154,7 +23302,8 @@
         "required": [
           "routing_id",
           "upgrade_type"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ServerlessClusterCreateSpecification": {
         "type": "object",
@@ -23272,7 +23421,8 @@
           "roles",
           "group_roles"
         ],
-        "title": "ServiceAccount"
+        "title": "ServiceAccount",
+        "x-go-no-constructor": true
       },
       "ServiceAccountCredential": {
         "description": "ServiceAccountCredential is an OAuth 2.0 jwt-bearer credential a service\naccount uses to obtain short-lived access tokens. CockroachDB Cloud stores\nonly the public key and signature algorithm; it never holds a secret on the\ncustomer's behalf.",
@@ -23348,7 +23498,8 @@
           "created_at",
           "expires_at"
         ],
-        "title": "ServiceAccountCredential"
+        "title": "ServiceAccountCredential",
+        "x-go-no-constructor": true
       },
       "ServiceAccountCredentialAlgorithm.Type": {
         "description": " - RS256: RS256 (RSASSA-PKCS1-v1_5 using SHA-256).\n - PS256: PS256 (RSASSA-PSS using SHA-256).\n - ES256: ES256 (ECDSA using P-256 and SHA-256).\n - ES384: ES384 (ECDSA using P-384 and SHA-384).",
@@ -23365,7 +23516,8 @@
         "type": "string",
         "enum": [
           "JWT_BEARER"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "ServiceAccountIPAllowlistEntry": {
         "description": "ServiceAccountIPAllowlistEntry is a single IP allowlist entry for a service\naccount.",
@@ -23408,7 +23560,8 @@
           "cidr_ip",
           "cidr_mask"
         ],
-        "title": "ServiceAccountIPAllowlistEntry"
+        "title": "ServiceAccountIPAllowlistEntry",
+        "x-go-no-constructor": true
       },
       "SetAWSEndpointConnectionStatus.Type": {
         "description": " - AVAILABLE: accept/verify the connection on the service side.\n - REJECTED: reject the connection on the service side.",
@@ -23508,14 +23661,16 @@
           "message": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "SystemActorName": {
         "description": "SystemActorName identifies a system process that triggered an audit log\nentry when the action was not initiated by a human user or service account.",
         "type": "string",
         "enum": [
           "SYSTEM_ACTOR_NAME_SYSTEM"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "UnitCategory.Type": {
         "description": " - COMPUTE: COMPUTE is compute usage (e.g. provisioned vCPUs, request units).\n - STORAGE: STORAGE is primary data storage usage.\n - DATA_TRANSFER: DATA_TRANSFER is network data transfer usage.\n - BACKUP_STORAGE: BACKUP_STORAGE is backup storage usage.\n - CHANGEFEED: CHANGEFEED is changefeed (CDC) usage.",
@@ -23526,7 +23681,8 @@
           "DATA_TRANSFER",
           "BACKUP_STORAGE",
           "CHANGEFEED"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "UpdateApiKeySpecification": {
         "type": "object",
@@ -24083,7 +24239,8 @@
           "user_id": {
             "type": "string"
           }
-        }
+        },
+        "x-go-no-constructor": true
       },
       "UserRoleGrants": {
         "type": "object",
@@ -24115,7 +24272,8 @@
         "required": [
           "user_id",
           "roles"
-        ]
+        ],
+        "x-go-no-constructor": true
       },
       "VirtualClusterConfig": {
         "description": "VirtualClusterConfig describes a virtual cluster: a tenant running on a\ncustomer-owned host cluster, as a member of a workspace.",
@@ -24145,7 +24303,8 @@
           "workspace_id",
           "virtual_cpu_burst_limit"
         ],
-        "title": "VirtualClusterConfig"
+        "title": "VirtualClusterConfig",
+        "x-go-no-constructor": true
       },
       "VirtualClusterWorkspace": {
         "description": "A workspace is a named handle for the infrastructure a set of virtual\nclusters runs on.",
@@ -24206,7 +24365,8 @@
           "created_at",
           "updated_at"
         ],
-        "title": "VirtualClusterWorkspace"
+        "title": "VirtualClusterWorkspace",
+        "x-go-no-constructor": true
       }
     },
     "requestBodies": {},

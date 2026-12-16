@@ -24,12 +24,11 @@ type RuntimeScanningInfo struct {
 }
 
 // NewRuntimeScanningInfo instantiates a new RuntimeScanningInfo object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewRuntimeScanningInfo(type_ RuntimeScanningType) *RuntimeScanningInfo {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts RuntimeScanningInfo as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewRuntimeScanningInfo() *RuntimeScanningInfo {
 	p := RuntimeScanningInfo{}
-	p.Type = type_
 	return &p
 }
 

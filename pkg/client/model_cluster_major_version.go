@@ -32,16 +32,11 @@ type ClusterMajorVersion struct {
 }
 
 // NewClusterMajorVersion instantiates a new ClusterMajorVersion object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewClusterMajorVersion(allowedUpgrades []string, releaseType ReleaseTypeType, supportEnd time.Time, supportStatus ClusterMajorVersionSupportStatusType, version string) *ClusterMajorVersion {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ClusterMajorVersion as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewClusterMajorVersion() *ClusterMajorVersion {
 	p := ClusterMajorVersion{}
-	p.AllowedUpgrades = allowedUpgrades
-	p.ReleaseType = releaseType
-	p.SupportEnd = supportEnd
-	p.SupportStatus = supportStatus
-	p.Version = version
 	return &p
 }
 
