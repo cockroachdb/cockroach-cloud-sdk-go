@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 
 ### NewPrivateEndpointService
 
-`func NewPrivateEndpointService(availabilityZoneIds []string, cloudProvider CloudProviderType, endpointServiceId string, name string, regionName string, status PrivateEndpointServiceStatusType, ) *PrivateEndpointService`
+`func NewPrivateEndpointService() *PrivateEndpointService`
 
 NewPrivateEndpointService instantiates a new PrivateEndpointService object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts PrivateEndpointService as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewPrivateEndpointServiceWithDefaults
 

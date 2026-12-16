@@ -29,14 +29,11 @@ type ScimGroup struct {
 }
 
 // NewScimGroup instantiates a new ScimGroup object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewScimGroup(displayName string, id string, schemas []string) *ScimGroup {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ScimGroup as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewScimGroup() *ScimGroup {
 	p := ScimGroup{}
-	p.DisplayName = displayName
-	p.Id = id
-	p.Schemas = schemas
 	return &p
 }
 

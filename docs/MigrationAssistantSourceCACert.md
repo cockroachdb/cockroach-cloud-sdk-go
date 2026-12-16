@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 `func NewMigrationAssistantSourceCACert() *MigrationAssistantSourceCACert`
 
 NewMigrationAssistantSourceCACert instantiates a new MigrationAssistantSourceCACert object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts MigrationAssistantSourceCACert as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### GetX509PemCert
 

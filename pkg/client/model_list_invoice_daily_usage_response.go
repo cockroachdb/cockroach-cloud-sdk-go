@@ -26,12 +26,11 @@ type ListInvoiceDailyUsageResponse struct {
 }
 
 // NewListInvoiceDailyUsageResponse instantiates a new ListInvoiceDailyUsageResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListInvoiceDailyUsageResponse(usageItems []InvoiceDailyUsageItem) *ListInvoiceDailyUsageResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ListInvoiceDailyUsageResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewListInvoiceDailyUsageResponse() *ListInvoiceDailyUsageResponse {
 	p := ListInvoiceDailyUsageResponse{}
-	p.UsageItems = usageItems
 	return &p
 }
 

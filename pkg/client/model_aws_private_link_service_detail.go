@@ -29,14 +29,11 @@ type AWSPrivateLinkServiceDetail struct {
 }
 
 // NewAWSPrivateLinkServiceDetail instantiates a new AWSPrivateLinkServiceDetail object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewAWSPrivateLinkServiceDetail(availabilityZoneIds []string, serviceId string, serviceName string) *AWSPrivateLinkServiceDetail {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts AWSPrivateLinkServiceDetail as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewAWSPrivateLinkServiceDetail() *AWSPrivateLinkServiceDetail {
 	p := AWSPrivateLinkServiceDetail{}
-	p.AvailabilityZoneIds = availabilityZoneIds
-	p.ServiceId = serviceId
-	p.ServiceName = serviceName
 	return &p
 }
 

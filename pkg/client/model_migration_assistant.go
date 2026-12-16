@@ -49,18 +49,11 @@ type MigrationAssistant struct {
 }
 
 // NewMigrationAssistant instantiates a new MigrationAssistant object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewMigrationAssistant(clusterId string, createdAt time.Time, deployedRegion string, health MigrationAssistantHealthType, id string, status MigrationAssistantStatusType, updatedAt time.Time) *MigrationAssistant {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts MigrationAssistant as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewMigrationAssistant() *MigrationAssistant {
 	p := MigrationAssistant{}
-	p.ClusterId = clusterId
-	p.CreatedAt = createdAt
-	p.DeployedRegion = deployedRegion
-	p.Health = health
-	p.Id = id
-	p.Status = status
-	p.UpdatedAt = updatedAt
 	return &p
 }
 

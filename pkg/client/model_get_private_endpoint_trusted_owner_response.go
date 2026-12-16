@@ -24,12 +24,11 @@ type GetPrivateEndpointTrustedOwnerResponse struct {
 }
 
 // NewGetPrivateEndpointTrustedOwnerResponse instantiates a new GetPrivateEndpointTrustedOwnerResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetPrivateEndpointTrustedOwnerResponse(trustedOwner PrivateEndpointTrustedOwner) *GetPrivateEndpointTrustedOwnerResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts GetPrivateEndpointTrustedOwnerResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewGetPrivateEndpointTrustedOwnerResponse() *GetPrivateEndpointTrustedOwnerResponse {
 	p := GetPrivateEndpointTrustedOwnerResponse{}
-	p.TrustedOwner = trustedOwner
 	return &p
 }
 

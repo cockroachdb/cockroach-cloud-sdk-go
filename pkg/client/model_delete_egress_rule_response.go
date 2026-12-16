@@ -24,12 +24,11 @@ type DeleteEgressRuleResponse struct {
 }
 
 // NewDeleteEgressRuleResponse instantiates a new DeleteEgressRuleResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewDeleteEgressRuleResponse(rule EgressRule) *DeleteEgressRuleResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts DeleteEgressRuleResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewDeleteEgressRuleResponse() *DeleteEgressRuleResponse {
 	p := DeleteEgressRuleResponse{}
-	p.Rule = rule
 	return &p
 }
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Breaking Change: Constructors for models the API only returns, such as `NewCluster` and `NewRestore`, no longer take arguments. Required properties are set by decoding a response, and the signatures no longer change when the API adds a required property to a response.
+
 ## [11.0.0] - 2026-12-03
 
 ### Added

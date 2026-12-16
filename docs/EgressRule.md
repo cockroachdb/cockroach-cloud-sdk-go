@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 
 ### NewEgressRule
 
-`func NewEgressRule(clusterId string, crlManaged bool, description string, destination string, id string, name string, state string, type_ string, ) *EgressRule`
+`func NewEgressRule() *EgressRule`
 
 NewEgressRule instantiates a new EgressRule object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts EgressRule as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewEgressRuleWithDefaults
 

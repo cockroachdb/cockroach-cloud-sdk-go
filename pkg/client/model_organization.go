@@ -32,15 +32,11 @@ type Organization struct {
 }
 
 // NewOrganization instantiates a new Organization object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewOrganization(createdAt time.Time, id string, label string, name string) *Organization {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts Organization as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewOrganization() *Organization {
 	p := Organization{}
-	p.CreatedAt = createdAt
-	p.Id = id
-	p.Label = label
-	p.Name = name
 	return &p
 }
 

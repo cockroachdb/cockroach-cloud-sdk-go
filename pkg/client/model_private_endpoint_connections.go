@@ -25,12 +25,11 @@ type PrivateEndpointConnections struct {
 }
 
 // NewPrivateEndpointConnections instantiates a new PrivateEndpointConnections object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewPrivateEndpointConnections(connections []PrivateEndpointConnection) *PrivateEndpointConnections {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts PrivateEndpointConnections as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewPrivateEndpointConnections() *PrivateEndpointConnections {
 	p := PrivateEndpointConnections{}
-	p.Connections = connections
 	return &p
 }
 

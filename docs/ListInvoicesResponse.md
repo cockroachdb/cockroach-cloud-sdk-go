@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 
 ### NewListInvoicesResponse
 
-`func NewListInvoicesResponse(invoices []Invoice, ) *ListInvoicesResponse`
+`func NewListInvoicesResponse() *ListInvoicesResponse`
 
 NewListInvoicesResponse instantiates a new ListInvoicesResponse object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ListInvoicesResponse as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewListInvoicesResponseWithDefaults
 

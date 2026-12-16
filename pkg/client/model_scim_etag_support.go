@@ -25,12 +25,11 @@ type ScimEtagSupport struct {
 }
 
 // NewScimEtagSupport instantiates a new ScimEtagSupport object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewScimEtagSupport(supported bool) *ScimEtagSupport {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ScimEtagSupport as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewScimEtagSupport() *ScimEtagSupport {
 	p := ScimEtagSupport{}
-	p.Supported = supported
 	return &p
 }
 

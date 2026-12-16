@@ -30,6 +30,27 @@ type {{classname}} struct {
 type {{#lambda.camelcase}}{{{classname}}}{{/lambda.camelcase}} {{{classname}}}
 
 {{/isAdditionalPropertiesTrue}}
+{{#vendorExtensions.x-go-no-constructor}}
+// New{{classname}} instantiates a new {{classname}} object.
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts {{classname}} as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func New{{classname}}() *{{classname}} {
+	p := {{classname}}{}
+{{#vars}}
+{{#defaultValue}}
+{{^vendorExtensions.x-golang-is-container}}
+{{^isReadOnly}}
+	var {{nameInCamelCase}} {{{dataType}}} = {{{.}}}
+	p.{{name}} = {{^required}}&{{/required}}{{nameInCamelCase}}
+{{/isReadOnly}}
+{{/vendorExtensions.x-golang-is-container}}
+{{/defaultValue}}
+{{/vars}}
+	return &p
+}
+{{/vendorExtensions.x-go-no-constructor}}
+{{^vendorExtensions.x-go-no-constructor}}
 // New{{classname}} instantiates a new {{classname}} object.
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
@@ -53,6 +74,7 @@ func New{{classname}}({{#requiredVars}}{{nameInCamelCase}} {{dataType}}{{^-last}
 {{/allVars}}
 	return &p
 }
+{{/vendorExtensions.x-go-no-constructor}}
 
 {{! If there are no required vars, NewX and NewXWithDefaults are the same. }}
 {{#hasRequired}}

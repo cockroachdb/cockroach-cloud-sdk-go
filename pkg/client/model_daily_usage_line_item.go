@@ -34,15 +34,11 @@ type DailyUsageLineItem struct {
 }
 
 // NewDailyUsageLineItem instantiates a new DailyUsageLineItem object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewDailyUsageLineItem(description string, quantity float64, total CurrencyAmount, unitCost float64) *DailyUsageLineItem {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts DailyUsageLineItem as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewDailyUsageLineItem() *DailyUsageLineItem {
 	p := DailyUsageLineItem{}
-	p.Description = description
-	p.Quantity = quantity
-	p.Total = total
-	p.UnitCost = unitCost
 	return &p
 }
 

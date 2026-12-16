@@ -37,19 +37,11 @@ type EgressPrivateEndpoint struct {
 }
 
 // NewEgressPrivateEndpoint instantiates a new EgressPrivateEndpoint object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewEgressPrivateEndpoint(domainNames []string, endpointAddress string, endpointConnectionId string, id string, region string, state EgressPrivateEndpointStateType, targetServiceIdentifier string, targetServiceType EgressPrivateEndpointTargetServiceTypeType) *EgressPrivateEndpoint {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts EgressPrivateEndpoint as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewEgressPrivateEndpoint() *EgressPrivateEndpoint {
 	p := EgressPrivateEndpoint{}
-	p.DomainNames = domainNames
-	p.EndpointAddress = endpointAddress
-	p.EndpointConnectionId = endpointConnectionId
-	p.Id = id
-	p.Region = region
-	p.State = state
-	p.TargetServiceIdentifier = targetServiceIdentifier
-	p.TargetServiceType = targetServiceType
 	return &p
 }
 

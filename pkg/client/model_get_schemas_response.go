@@ -28,13 +28,11 @@ type GetSchemasResponse struct {
 }
 
 // NewGetSchemasResponse instantiates a new GetSchemasResponse object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSchemasResponse(schemas []string, totalResults int32) *GetSchemasResponse {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts GetSchemasResponse as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewGetSchemasResponse() *GetSchemasResponse {
 	p := GetSchemasResponse{}
-	p.Schemas = schemas
-	p.TotalResults = totalResults
 	return &p
 }
 

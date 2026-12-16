@@ -13143,6 +13143,7 @@ components:
       - FAILED
       - EXPIRED
       type: string
+      x-go-no-constructor: true
     AWSPrivateLinkServiceDetail:
       example:
         availability_zone_ids:
@@ -13173,6 +13174,7 @@ components:
       - service_id
       - service_name
       type: object
+      x-go-no-constructor: true
     AddEgressRuleBody:
       example:
         description: egress for GCP storage buckets
@@ -13252,6 +13254,7 @@ components:
       - Rule
       title: AddEgressRuleResponse
       type: object
+      x-go-no-constructor: true
     AddJWTIssuerRequest:
       example:
         audience: 1234567890abcd
@@ -13342,6 +13345,7 @@ components:
       required:
       - trusted_owner
       type: object
+      x-go-no-constructor: true
     AddServiceAccountIPAllowlistEntryBody:
       example:
         cidr_ip: 192.168.1.1
@@ -13459,6 +13463,7 @@ components:
             a potential security issue. Do not attempt to contact type URLs.
           type: string
       type: object
+      x-go-no-constructor: true
     ApiKey:
       example:
         created_at: 2022-03-22T20:23:11.285067Z
@@ -13490,6 +13495,7 @@ components:
       - name
       - service_account_id
       type: object
+      x-go-no-constructor: true
     AuditLogAction:
       enum:
       - AUDIT_LOG_ACTION_CREATE_CLUSTER
@@ -13615,6 +13621,7 @@ components:
       - AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED
       - AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM
       type: string
+      x-go-no-constructor: true
     AuditLogEntry:
       description: |-
         AuditLogEntry represents an entry in the cloud event log.
@@ -13695,6 +13702,7 @@ components:
             If it was not a human user, it will be empty.
           type: string
       type: object
+      x-go-no-constructor: true
     AuditLogMetadata:
       example:
         ip_address: ip_address
@@ -13702,6 +13710,7 @@ components:
         ip_address:
           type: string
       type: object
+      x-go-no-constructor: true
     AuditLogSource:
       enum:
       - AUDIT_LOG_SOURCE_CC_API
@@ -13711,6 +13720,7 @@ components:
       - AUDIT_LOG_SOURCE_MCP
       - AUDIT_LOG_SOURCE_SSH_GATEWAY
       type: string
+      x-go-no-constructor: true
     Aws:
       example:
         user_arn: user_arn
@@ -13719,6 +13729,7 @@ components:
           title: AWS IAM user ARN used by CockroachDB Cloud
           type: string
       type: object
+      x-go-no-constructor: true
     AwsCustomerCloudAccount:
       properties:
         arn:
@@ -13766,6 +13777,7 @@ components:
       - service_id
       - status
       type: object
+      x-go-no-constructor: true
     AwsEndpointConnections:
       example:
         connections:
@@ -13790,6 +13802,7 @@ components:
       required:
       - connections
       type: object
+      x-go-no-constructor: true
     Azure:
       example:
         app_registration_client_id: app_registration_client_id
@@ -13802,6 +13815,7 @@ components:
           title: Azure app registration name used by CockroachDB Cloud
           type: string
       type: object
+      x-go-no-constructor: true
     AzureCustomerCloudAccount:
       properties:
         subscription_id:
@@ -13843,6 +13857,7 @@ components:
       - retention_days
       title: BackupConfiguration
       type: object
+      x-go-no-constructor: true
     BackupSummary:
       example:
         id: id
@@ -13859,6 +13874,7 @@ components:
       - as_of_time
       - id
       type: object
+      x-go-no-constructor: true
     BlackoutWindow:
       description: |-
         BlackoutWindow schedules a period of up to 14 days for an
@@ -13896,6 +13912,7 @@ components:
       - start_time
       title: BlackoutWindow
       type: object
+      x-go-no-constructor: true
     BuiltInFromGroups:
       example:
         role:
@@ -13914,6 +13931,7 @@ components:
         role:
           $ref: '#/components/schemas/BuiltInRole'
       type: object
+      x-go-no-constructor: true
     BuiltInRole:
       example:
         resource:
@@ -13982,6 +14000,7 @@ components:
         status:
           $ref: '#/components/schemas/CMEKStatus'
       type: object
+      x-go-no-constructor: true
     CMEKCustomerAction:
       description: |-
         CMEKCustomerAction enumerates the actions a customer can take on a cluster
@@ -14016,6 +14035,7 @@ components:
         user_message:
           type: string
       type: object
+      x-go-no-constructor: true
     CMEKKeySpecification:
       description: "CMEKKeySpecification contains all the details necessary to use\
         \ a customer-provided\nencryption key.\n\nThis involves the type/location\
@@ -14074,6 +14094,7 @@ components:
         status:
           $ref: '#/components/schemas/CMEKStatus'
       type: object
+      x-go-no-constructor: true
     CMEKRegionSpecification:
       description: |-
         CMEKRegionSpecification declares the customer-provided key specification that
@@ -14126,6 +14147,7 @@ components:
       - REVOKING
       - REVOKE_FAILED
       type: string
+      x-go-no-constructor: true
     ChargeCategory.Type:
       description: |2-
          - USAGE: USAGE is a metered charge attributed to a cluster on a specific day.
@@ -14135,6 +14157,7 @@ components:
       - USAGE
       - ADJUSTMENT
       type: string
+      x-go-no-constructor: true
     ClientCACertInfo:
       example:
         x509_pem_cert: x509_pem_cert
@@ -14145,6 +14168,7 @@ components:
         x509_pem_cert:
           type: string
       type: object
+      x-go-no-constructor: true
     ClientCACertStatus:
       description: |2-
          - NOT_SET: NOT_SET indicates a client CA cert is not set on the cluster.
@@ -14158,6 +14182,7 @@ components:
       - PENDING
       - FAILED
       type: string
+      x-go-no-constructor: true
     ClientCACertUpdateMode.Type:
       description: |-
         - REPLACE: REPLACE overwrites all existing certs with the provided cert. This
@@ -14209,6 +14234,7 @@ components:
       - provider
       - serverless
       type: object
+      x-go-no-constructor: true
     CloudWatchMetricExportInfo:
       example:
         target_region: target_region
@@ -14248,6 +14274,7 @@ components:
       - role_arn
       title: CloudWatchMetricExportInfo
       type: object
+      x-go-no-constructor: true
     Cluster:
       example:
         account_id: ""
@@ -14390,6 +14417,7 @@ components:
       - state
       - upgrade_status
       type: object
+      x-go-no-constructor: true
     ClusterConfig:
       properties:
         dedicated:
@@ -14401,6 +14429,7 @@ components:
         virtual:
           $ref: '#/components/schemas/VirtualClusterConfig'
       type: object
+      x-go-no-constructor: true
     ClusterDisruptionInfo:
       example:
         regional_disruptor_specifications:
@@ -14431,6 +14460,7 @@ components:
       required:
       - regional_disruptor_specifications
       type: object
+      x-go-no-constructor: true
     ClusterMajorVersion:
       description: "For more information about CockroachDB cluster version support,\
         \ see https://docs.cockroachlabs.com/docs/releases/release-support-policy"
@@ -14463,12 +14493,14 @@ components:
       - support_status
       - version
       type: object
+      x-go-no-constructor: true
     ClusterMajorVersionSupportStatus.Type:
       enum:
       - UNSUPPORTED
       - SUPPORTED
       - PREVIEW
       type: string
+      x-go-no-constructor: true
     ClusterState.Type:
       description: |2-
          - LOCKED: An exclusive operation is being performed on this cluster.
@@ -14480,6 +14512,7 @@ components:
       - DELETED
       - LOCKED
       type: string
+      x-go-no-constructor: true
     ClusterStatus.Type:
       description: |2-
          - UNSPECIFIED: No ongoing operation. The cluster is running normally.
@@ -14540,6 +14573,7 @@ components:
       - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING
       - DEDICATED_FULL_CLUSTER_RESTORE_FAILED
       type: string
+      x-go-no-constructor: true
     ClusterUpgradeStatus.Type:
       description: |2-
          - FINALIZED: The cluster is running the latest available CockroachDB version, and all upgrades have been finalized.
@@ -14582,6 +14616,7 @@ components:
       - deferral_policy
       title: ClusterVersionDeferral
       type: object
+      x-go-no-constructor: true
     ClusterVersionDeferralPolicy.Type:
       description: |2-
          - NOT_DEFERRED: automatic patch version upgrades are applied immediately after release.
@@ -14632,6 +14667,7 @@ components:
         gcp:
           $ref: '#/components/schemas/Gcp'
       type: object
+      x-go-no-constructor: true
     ConnectionStringParameters:
       description: Individual parameters used to create a connection string.
       example:
@@ -14653,6 +14689,7 @@ components:
       - Host
       - Port
       type: object
+      x-go-no-constructor: true
     CreateApiKeyRequest:
       example:
         name: example name
@@ -14694,6 +14731,7 @@ components:
       - api_key
       - secret
       type: object
+      x-go-no-constructor: true
     CreateBlackoutWindowBody:
       example:
         end_time: 2025-10-15T06:00:00Z
@@ -15109,6 +15147,7 @@ components:
       - schemas
       title: CreateUserResponse
       type: object
+      x-go-no-constructor: true
     CreateVirtualClusterBody:
       example:
         name: reporting
@@ -15171,6 +15210,7 @@ components:
       - CRDB_CLOUD_CREDITS
       - COCKROACH_CREDITS
       type: string
+      x-go-no-constructor: true
     CurrencyAmount:
       example:
         amount: 0.8008281904610115
@@ -15187,6 +15227,7 @@ components:
         currency:
           $ref: '#/components/schemas/Currency.Type'
       type: object
+      x-go-no-constructor: true
     CustomerCloudAccount:
       properties:
         aws:
@@ -15226,6 +15267,7 @@ components:
       - id
       - name
       type: object
+      x-go-no-constructor: true
     DailyUsageLineItem:
       description: |-
         DailyUsageLineItem is the charge carried by a daily usage row, priced along
@@ -15271,6 +15313,7 @@ components:
       - total
       - unit_cost
       type: object
+      x-go-no-constructor: true
     Database:
       example:
         table_count: 0
@@ -15285,6 +15328,7 @@ components:
       - name
       title: Database
       type: object
+      x-go-no-constructor: true
     DatadogMetricExportInfo:
       example:
         cluster_id: cluster_id
@@ -15309,6 +15353,7 @@ components:
       - site
       title: DatadogMetricExportInfo
       type: object
+      x-go-no-constructor: true
     DatadogSite.Type:
       enum:
       - US1
@@ -15444,6 +15489,7 @@ components:
       - num_virtual_cpus
       - storage_gib
       type: object
+      x-go-no-constructor: true
     DedicatedHardwareCreateSpecification:
       description: "Exactly one of machine_spec or DedicatedClusterCreateSpecification.region_machine_specs\
         \ must be provided. For the standard (non-limited-access) cluster creation\
@@ -15529,6 +15575,7 @@ components:
       - Rule
       title: DeleteEgressRuleResponse
       type: object
+      x-go-no-constructor: true
     DeleteMetricExportResponse:
       example:
         cluster_id: cluster_id
@@ -15542,6 +15589,7 @@ components:
       - cluster_id
       title: DeleteMetricExportResponse
       type: object
+      x-go-no-constructor: true
     DeleteProtectionState.Type:
       enum:
       - ENABLED
@@ -15628,6 +15676,7 @@ components:
       - Rule
       title: EditEgressRuleResponse
       type: object
+      x-go-no-constructor: true
     Edition.Type:
       description: |-
         A Continuum edition, which determines the capabilities a cluster's license
@@ -15711,6 +15760,7 @@ components:
       - target_service_type
       title: EgressPrivateEndpoint
       type: object
+      x-go-no-constructor: true
     EgressPrivateEndpointDomainNamesState.Type:
       enum:
       - EMPTY
@@ -15723,6 +15773,7 @@ components:
          - AVAILABLE: AVAILABLE indicates that the domain names have been applied on the cluster
          - FAILED: FAILED indicates that the domain names have failed to apply on the cluster
       type: string
+      x-go-no-constructor: true
     EgressPrivateEndpointState.Type:
       enum:
       - PENDING
@@ -15734,6 +15785,7 @@ components:
       - FAILED
       - EXPIRED
       type: string
+      x-go-no-constructor: true
     EgressPrivateEndpointTargetServiceType.Type:
       enum:
       - PRIVATE_SERVICE
@@ -15828,6 +15880,7 @@ components:
       - type
       title: EgressRule
       type: object
+      x-go-no-constructor: true
     EgressTrafficPolicy.Type:
       description: |2-
          - UNSPECIFIED: UNSPECIFIED signifies the egress traffic policy is unspecified.
@@ -15845,6 +15898,7 @@ components:
       - DEFAULT_DENY
       - UPDATING
       type: string
+      x-go-no-constructor: true
     EnableCMEKSpecBody:
       example:
         region_specs:
@@ -16127,6 +16181,7 @@ components:
       - resource_type
       title: FolderResource
       type: object
+      x-go-no-constructor: true
     FolderResourceList:
       description: FolderResourceList contains a list of resources.
       example:
@@ -16166,11 +16221,13 @@ components:
             $ref: '#/components/schemas/FolderResource'
           type: array
       type: object
+      x-go-no-constructor: true
     FolderResourceType.Type:
       enum:
       - FOLDER
       - CLUSTER
       type: string
+      x-go-no-constructor: true
     Gcp:
       example:
         service_account_email: service_account_email
@@ -16179,6 +16236,7 @@ components:
           title: GCP service account email used by CockroachDB Cloud
           type: string
       type: object
+      x-go-no-constructor: true
     GcpCustomerCloudAccount:
       properties:
         service_account_email:
@@ -16230,6 +16288,7 @@ components:
             $ref: '#/components/schemas/BuiltInRole'
           type: array
       type: object
+      x-go-no-constructor: true
     GetConnectionStringResponse:
       example:
         params:
@@ -16249,6 +16308,7 @@ components:
       - connection_string
       - params
       type: object
+      x-go-no-constructor: true
     GetEgressRuleResponse:
       example:
         rule:
@@ -16274,6 +16334,7 @@ components:
       - rule
       title: GetEgressRuleResponse
       type: object
+      x-go-no-constructor: true
     GetGroup2Body:
       example:
         attributes: attributes
@@ -16386,6 +16447,7 @@ components:
       - totalResults
       title: GetGroupsResponse
       type: object
+      x-go-no-constructor: true
     GetPersonUsersByEmailResponse:
       example:
         user:
@@ -16397,6 +16459,7 @@ components:
       required:
       - user
       type: object
+      x-go-no-constructor: true
     GetPrivateEndpointTrustedOwnerResponse:
       example:
         trusted_owner:
@@ -16411,6 +16474,7 @@ components:
       required:
       - trusted_owner
       type: object
+      x-go-no-constructor: true
     GetResourceTypesResponse:
       example:
         startIndex: 6
@@ -16469,6 +16533,7 @@ components:
       - totalResults
       title: GetResourceTypesResponse
       type: object
+      x-go-no-constructor: true
     GetSchemasResponse:
       example:
         startIndex: 6
@@ -16591,6 +16656,7 @@ components:
       - totalResults
       title: GetSchemasResponse
       type: object
+      x-go-no-constructor: true
     GetServiceProviderConfigResponse:
       example:
         filter:
@@ -16659,6 +16725,7 @@ components:
       - sort
       title: GetServiceProviderConfigResponse
       type: object
+      x-go-no-constructor: true
     GetUser2Body:
       example:
         attributes: attributes
@@ -16799,6 +16866,7 @@ components:
       - totalResults
       title: GetUsersResponse
       type: object
+      x-go-no-constructor: true
     HostClusterConfig:
       description: HostClusterConfig describes the hardware of a host cluster.
       example:
@@ -16844,6 +16912,7 @@ components:
       - num_virtual_cpus
       - storage_gib
       type: object
+      x-go-no-constructor: true
     HostClusterCreateSpecification:
       description: |-
         HostClusterCreateSpecification creates a cluster that holds virtual
@@ -17150,6 +17219,7 @@ components:
       - period_start
       - totals
       type: object
+      x-go-no-constructor: true
     InvoiceAdjustment:
       example:
         amount:
@@ -17166,6 +17236,7 @@ components:
       - amount
       - name
       type: object
+      x-go-no-constructor: true
     InvoiceDailyUsageItem:
       description: InvoiceDailyUsageItem is a single row of an invoice's daily usage
         breakdown.
@@ -17203,6 +17274,7 @@ components:
       - charge_category
       - line_item
       type: object
+      x-go-no-constructor: true
     InvoiceItem:
       example:
         cluster:
@@ -17274,11 +17346,13 @@ components:
       - line_items
       - totals
       type: object
+      x-go-no-constructor: true
     InvoiceStatus.Type:
       enum:
       - FINALIZED
       - DRAFT
       type: string
+      x-go-no-constructor: true
     JWTIssuer:
       example:
         audience: 1234567890abcd
@@ -17330,6 +17404,7 @@ components:
       - issuer_url
       title: JWTIssuer
       type: object
+      x-go-no-constructor: true
     JWTIssuerIdentityMapEntry:
       example:
         token_identity: /^sso_(.*)$
@@ -17365,6 +17440,7 @@ components:
         previous_page:
           type: string
       type: object
+      x-go-no-constructor: true
     LineItem:
       example:
         quantity_unit: null
@@ -17397,6 +17473,7 @@ components:
       - total
       - unit_cost
       type: object
+      x-go-no-constructor: true
     ListAllowlistEntriesResponse:
       example:
         allowlist:
@@ -17428,6 +17505,7 @@ components:
       - propagating
       title: ListAllowlistEntriesResponse
       type: object
+      x-go-no-constructor: true
     ListApiKeysResponse:
       example:
         pagination:
@@ -17453,6 +17531,7 @@ components:
       required:
       - api_keys
       type: object
+      x-go-no-constructor: true
     ListAuditLogsResponse:
       example:
         next_starting_from: 2000-01-23T04:56:07.000+00:00
@@ -17504,6 +17583,7 @@ components:
           format: date-time
           type: string
       type: object
+      x-go-no-constructor: true
     ListAvailableRegionsResponse:
       example:
         pagination:
@@ -17530,6 +17610,7 @@ components:
       required:
       - regions
       type: object
+      x-go-no-constructor: true
     ListBackupsResponse:
       example:
         pagination:
@@ -17550,6 +17631,7 @@ components:
       required:
       - backups
       type: object
+      x-go-no-constructor: true
     ListBlackoutWindowsResponse:
       example:
         pagination:
@@ -17573,6 +17655,7 @@ components:
           $ref: '#/components/schemas/KeysetPaginationResponse'
       title: ListBlackoutWindowsResponse
       type: object
+      x-go-no-constructor: true
     ListClusterNodesResponse:
       example:
         nodes:
@@ -17595,6 +17678,7 @@ components:
       required:
       - nodes
       type: object
+      x-go-no-constructor: true
     ListClustersResponse:
       example:
         pagination:
@@ -17669,6 +17753,7 @@ components:
       required:
       - clusters
       type: object
+      x-go-no-constructor: true
     ListDatabasesResponse:
       example:
         databases:
@@ -17690,6 +17775,7 @@ components:
       - databases
       title: ListDatabasesResponse
       type: object
+      x-go-no-constructor: true
     ListEgressPrivateEndpointsResponse:
       example:
         pagination:
@@ -17731,6 +17817,7 @@ components:
       - egress_private_endpoints
       title: ListEgressPrivateEndpointsResponse
       type: object
+      x-go-no-constructor: true
     ListEgressRulesResponse:
       example:
         pagination:
@@ -17778,6 +17865,7 @@ components:
           type: array
       title: ListEgressRulesResponse
       type: object
+      x-go-no-constructor: true
     ListFoldersResponse:
       example:
         folders:
@@ -17818,6 +17906,7 @@ components:
       required:
       - folders
       type: object
+      x-go-no-constructor: true
     ListInvoiceDailyUsageResponse:
       description: |-
         ListInvoiceDailyUsageResponse is the output of the ListInvoiceDailyUsage
@@ -17859,6 +17948,7 @@ components:
       required:
       - usage_items
       type: object
+      x-go-no-constructor: true
     ListInvoicesResponse:
       example:
         invoices:
@@ -18169,6 +18259,7 @@ components:
       required:
       - invoices
       type: object
+      x-go-no-constructor: true
     ListJWTIssuersResponse:
       example:
         pagination:
@@ -18209,6 +18300,7 @@ components:
           $ref: '#/components/schemas/KeysetPaginationResponse'
       title: ListJWTIssuersResponse
       type: object
+      x-go-no-constructor: true
     ListMajorClusterVersionsResponse:
       example:
         pagination:
@@ -18239,6 +18331,7 @@ components:
       required:
       - versions
       type: object
+      x-go-no-constructor: true
     ListPrivateEndpointTrustedOwnersResponse:
       example:
         trusted_owners:
@@ -18261,6 +18354,7 @@ components:
             $ref: '#/components/schemas/PrivateEndpointTrustedOwner'
           type: array
       type: object
+      x-go-no-constructor: true
     ListRestoresResponse:
       example:
         pagination:
@@ -18303,6 +18397,7 @@ components:
       required:
       - restores
       type: object
+      x-go-no-constructor: true
     ListRoleGrantsResponse:
       example:
         grants:
@@ -18370,6 +18465,7 @@ components:
             $ref: '#/components/schemas/UserGroupRoleGrant'
           type: array
       type: object
+      x-go-no-constructor: true
     ListSQLUsersResponse:
       example:
         pagination:
@@ -18388,6 +18484,7 @@ components:
       required:
       - users
       type: object
+      x-go-no-constructor: true
     ListServiceAccountCredentialsResponse:
       example:
         credentials:
@@ -18411,6 +18508,7 @@ components:
       required:
       - credentials
       type: object
+      x-go-no-constructor: true
     ListServiceAccountIPAllowlistEntriesResponse:
       example:
         entries:
@@ -18431,6 +18529,7 @@ components:
       - entries
       title: ListServiceAccountIPAllowlistEntriesResponse
       type: object
+      x-go-no-constructor: true
     ListServiceAccountsResponse:
       example:
         pagination:
@@ -18468,6 +18567,7 @@ components:
       required:
       - service_accounts
       type: object
+      x-go-no-constructor: true
     ListVirtualClusterWorkspacesResponse:
       example:
         pagination: {}
@@ -18492,6 +18592,7 @@ components:
       required:
       - workspaces
       type: object
+      x-go-no-constructor: true
     LogExportClusterInfo:
       description: |-
         LogExportClusterInfo contains a package of information that fully
@@ -18566,6 +18667,7 @@ components:
         user_message:
           type: string
       type: object
+      x-go-no-constructor: true
     LogExportClusterSpecification:
       description: |-
         LogExportClusterSpecification contains all the data necessary to
@@ -18714,6 +18816,7 @@ components:
         type:
           $ref: '#/components/schemas/LogExportType'
       type: object
+      x-go-no-constructor: true
     LogExportDeliveryStatus:
       description: |-
         LogExportDeliveryStatus reports whether logs are reaching the customer's
@@ -18729,6 +18832,7 @@ components:
       - DELIVERY_HEALTHY
       - DELIVERY_UNHEALTHY
       type: string
+      x-go-no-constructor: true
     LogExportGroup:
       description: |-
         LogExportGroup contains an export configuration for a single
@@ -18785,6 +18889,7 @@ components:
       - ENABLE_FAILED
       - CREDENTIALS_ERROR
       type: string
+      x-go-no-constructor: true
     LogExportType:
       description: |-
         LogExportType identifies the destination used for exported logs.
@@ -18858,6 +18963,7 @@ components:
       - ENABLED
       - ERROR
       type: string
+      x-go-no-constructor: true
     MigrationAssistant:
       description: |-
         MigrationAssistant is a per-cluster migration assistant deployment. The url,
@@ -18931,6 +19037,7 @@ components:
       - updated_at
       title: MigrationAssistant
       type: object
+      x-go-no-constructor: true
     MigrationAssistantHealth.Type:
       description: |2-
          - NOT_COMPUTED: Health is not computed; the assistant is not RUNNING.
@@ -18945,6 +19052,7 @@ components:
       - UNAVAILABLE
       - UNKNOWN
       type: string
+      x-go-no-constructor: true
     MigrationAssistantSourceCACert:
       description: |-
         MigrationAssistantSourceCACert is the CA certificate bundle a Migration
@@ -18957,6 +19065,7 @@ components:
           type: string
       title: MigrationAssistantSourceCACert
       type: object
+      x-go-no-constructor: true
     MigrationAssistantStatus.Type:
       description: |2-
          - PENDING: The assistant has been requested and is being provisioned.
@@ -18969,6 +19078,7 @@ components:
       - DELETING
       - FAILED
       type: string
+      x-go-no-constructor: true
     NetworkVisibility.Type:
       description: |-
         Whether networking is public or private.
@@ -18998,17 +19108,20 @@ components:
       - region_name
       - status
       type: object
+      x-go-no-constructor: true
     NodeStatus.Type:
       enum:
       - LIVE
       - NOT_READY
       type: string
+      x-go-no-constructor: true
     OperatingSystemType:
       enum:
       - MAC
       - LINUX
       - WINDOWS
       type: string
+      x-go-no-constructor: true
     Organization:
       example:
         name: name
@@ -19041,6 +19154,7 @@ components:
       - label
       - name
       type: object
+      x-go-no-constructor: true
     OrganizationUserRole.Type:
       description: |2-
          - FOLDER_ADMIN: Preview: A folder admin role.
@@ -19114,6 +19228,7 @@ components:
       - role_arn
       title: OtlpMetricExportCloudWatchInfo
       type: object
+      x-go-no-constructor: true
     OtlpMetricExportInfo:
       example:
         cloudwatch:
@@ -19141,6 +19256,7 @@ components:
       - user_message
       title: OtlpMetricExportInfo
       type: object
+      x-go-no-constructor: true
     PatchGroupBody:
       example:
         Operations:
@@ -19225,6 +19341,7 @@ components:
           description: name is a folder name.
           type: string
       type: object
+      x-go-no-constructor: true
     PersonUserInfo:
       example:
         id: id
@@ -19240,6 +19357,7 @@ components:
       - id
       title: person_user_info contains information about a person
       type: object
+      x-go-no-constructor: true
     PhysicalReplicationStream:
       example:
         activated_at: 2006-01-03T15:04:15Z
@@ -19325,6 +19443,7 @@ components:
       - standby_cluster_id
       - status
       type: object
+      x-go-no-constructor: true
     PhysicalReplicationStreamList:
       example:
         pagination:
@@ -19360,6 +19479,7 @@ components:
       required:
       - physical_replication_streams
       type: object
+      x-go-no-constructor: true
     Plan.Type:
       description: |2-
          - BASIC: The Basic plan includes essential operational features, is available in
@@ -19425,6 +19545,7 @@ components:
       - service_name
       - status
       type: object
+      x-go-no-constructor: true
     PrivateEndpointConnectionStatus:
       description: |-
         PrivateEndpointConnectionStatus enumerates the possible statuses
@@ -19443,6 +19564,7 @@ components:
       - STATUS_EXPIRED
       - STATUS_STALE
       type: string
+      x-go-no-constructor: true
     PrivateEndpointConnections:
       example:
         connections:
@@ -19467,6 +19589,7 @@ components:
       required:
       - connections
       type: object
+      x-go-no-constructor: true
     PrivateEndpointService:
       example:
         availability_zone_ids:
@@ -19519,6 +19642,7 @@ components:
       - region_name
       - status
       type: object
+      x-go-no-constructor: true
     PrivateEndpointServiceStatus.Type:
       enum:
       - CREATING
@@ -19527,6 +19651,7 @@ components:
       - DELETING
       - DELETE_FAILED
       type: string
+      x-go-no-constructor: true
     PrivateEndpointServices:
       example:
         services:
@@ -19567,6 +19692,7 @@ components:
       required:
       - services
       type: object
+      x-go-no-constructor: true
     PrivateEndpointTrustedOwner:
       description: |-
         PrivateEndpointTrustedOwner represents a trusted owner entry for private
@@ -19605,6 +19731,7 @@ components:
       - type
       title: PrivateEndpointTrustedOwner
       type: object
+      x-go-no-constructor: true
     PrivateEndpointTrustedOwnerType.Type:
       description: " - AWS_ACCOUNT_ID: AWS_ACCOUNT_ID represents the 12-digit AWS\
         \ account number."
@@ -19634,6 +19761,7 @@ components:
       - cluster_id
       title: PrometheusMetricExportInfo
       type: object
+      x-go-no-constructor: true
     QuantityUnit.Type:
       enum:
       - HOURS
@@ -19642,6 +19770,7 @@ components:
       - GIB_HOURS
       - VCPU_HOURS
       type: string
+      x-go-no-constructor: true
     Region:
       properties:
         disk_iops:
@@ -19709,6 +19838,7 @@ components:
       - sql_dns
       - ui_dns
       type: object
+      x-go-no-constructor: true
     RegionalDisruptorSpecification:
       description: |-
         RegionalDisruptorSpecification represents how a region is disrupted. To
@@ -19762,6 +19892,7 @@ components:
       - REGULAR
       - INNOVATION
       type: string
+      x-go-no-constructor: true
     RemovePrivateEndpointTrustedOwnerResponse:
       example:
         trusted_owner:
@@ -19776,6 +19907,7 @@ components:
       required:
       - trusted_owner
       type: object
+      x-go-no-constructor: true
     ReplicationStreamStatus.Type:
       description: |-
         status describes the desired status of the replication stream.
@@ -19896,6 +20028,7 @@ components:
       - status
       - type
       type: object
+      x-go-no-constructor: true
     RestoreItem:
       properties:
         database:
@@ -19958,6 +20091,7 @@ components:
       - SUCCESS
       - FAILED
       type: string
+      x-go-no-constructor: true
     RestoreType.Type:
       enum:
       - CLUSTER
@@ -19985,6 +20119,7 @@ components:
       - type
       title: RuntimeScanningInfo
       type: object
+      x-go-no-constructor: true
     SQLUser:
       example:
         name: name
@@ -19994,6 +20129,7 @@ components:
       required:
       - name
       type: object
+      x-go-no-constructor: true
     ScimAuthenticationScheme:
       example:
         documentationUri: documentationUri
@@ -20021,6 +20157,7 @@ components:
       - type
       title: ScimAuthenticationScheme
       type: object
+      x-go-no-constructor: true
     ScimBulkSupport:
       example:
         maxPayloadSize: 6
@@ -20041,6 +20178,7 @@ components:
       - supported
       title: ScimBulkSupport
       type: object
+      x-go-no-constructor: true
     ScimChangePasswordSupport:
       example:
         supported: true
@@ -20051,6 +20189,7 @@ components:
       - supported
       title: ScimChangePasswordSupport
       type: object
+      x-go-no-constructor: true
     ScimEmail:
       example:
         display: display
@@ -20083,6 +20222,7 @@ components:
       - supported
       title: ScimEtagSupport
       type: object
+      x-go-no-constructor: true
     ScimFilterSupport:
       example:
         maxResults: 5
@@ -20098,6 +20238,7 @@ components:
       - supported
       title: ScimFilterSupport
       type: object
+      x-go-no-constructor: true
     ScimGroup:
       description: SCIM 2.0 Group Resource
       example:
@@ -20144,6 +20285,7 @@ components:
       - schemas
       title: ScimGroup
       type: object
+      x-go-no-constructor: true
     ScimMetadata:
       example:
         created: created
@@ -20161,6 +20303,7 @@ components:
           type: string
       title: meta
       type: object
+      x-go-no-constructor: true
     ScimName:
       example:
         familyName: familyName
@@ -20237,6 +20380,7 @@ components:
       - schema
       title: ScimResourceType
       type: object
+      x-go-no-constructor: true
     ScimSchema:
       example:
         meta:
@@ -20301,6 +20445,7 @@ components:
       - id
       title: ScimSchema
       type: object
+      x-go-no-constructor: true
     ScimSchemaAttribute:
       example:
         uniqueness: uniqueness
@@ -20353,6 +20498,7 @@ components:
         uniqueness:
           type: string
       type: object
+      x-go-no-constructor: true
     ScimSortSupport:
       example:
         supported: true
@@ -20363,6 +20509,7 @@ components:
       - supported
       title: ScimSortSupport
       type: object
+      x-go-no-constructor: true
     ScimUser:
       description: SCIM 2.0 User Resource
       example:
@@ -20432,6 +20579,7 @@ components:
       - schemas
       title: ScimUser
       type: object
+      x-go-no-constructor: true
     SearchGroupBody:
       example:
         attributes: attributes
@@ -20468,6 +20616,7 @@ components:
       - routing_id
       - upgrade_type
       type: object
+      x-go-no-constructor: true
     ServerlessClusterCreateSpecification:
       properties:
         primary_region:
@@ -20573,6 +20722,7 @@ components:
       - roles
       title: ServiceAccount
       type: object
+      x-go-no-constructor: true
     ServiceAccountCredential:
       description: |-
         ServiceAccountCredential is an OAuth 2.0 jwt-bearer credential a service
@@ -20643,6 +20793,7 @@ components:
       - service_account_id
       title: ServiceAccountCredential
       type: object
+      x-go-no-constructor: true
     ServiceAccountCredentialAlgorithm.Type:
       description: |2-
          - RS256: RS256 (RSASSA-PKCS1-v1_5 using SHA-256).
@@ -20662,6 +20813,7 @@ components:
       enum:
       - JWT_BEARER
       type: string
+      x-go-no-constructor: true
     ServiceAccountIPAllowlistEntry:
       description: |-
         ServiceAccountIPAllowlistEntry is a single IP allowlist entry for a service
@@ -20705,6 +20857,7 @@ components:
       - cidr_mask
       title: ServiceAccountIPAllowlistEntry
       type: object
+      x-go-no-constructor: true
     SetAWSEndpointConnectionStatus.Type:
       description: |2-
          - AVAILABLE: accept/verify the connection on the service side.
@@ -20783,6 +20936,7 @@ components:
         message:
           type: string
       type: object
+      x-go-no-constructor: true
     SystemActorName:
       description: |-
         SystemActorName identifies a system process that triggered an audit log
@@ -20790,6 +20944,7 @@ components:
       enum:
       - SYSTEM_ACTOR_NAME_SYSTEM
       type: string
+      x-go-no-constructor: true
     UnitCategory.Type:
       description: |2-
          - COMPUTE: COMPUTE is compute usage (e.g. provisioned vCPUs, request units).
@@ -20804,6 +20959,7 @@ components:
       - BACKUP_STORAGE
       - CHANGEFEED
       type: string
+      x-go-no-constructor: true
     UpdateApiKeySpecification:
       example:
         name: new name
@@ -21327,6 +21483,7 @@ components:
         user_id:
           type: string
       type: object
+      x-go-no-constructor: true
     UserRoleGrants:
       example:
         roles:
@@ -21349,6 +21506,7 @@ components:
       - roles
       - user_id
       type: object
+      x-go-no-constructor: true
     VirtualClusterConfig:
       description: |-
         VirtualClusterConfig describes a virtual cluster: a tenant running on a
@@ -21377,6 +21535,7 @@ components:
       - workspace_id
       title: VirtualClusterConfig
       type: object
+      x-go-no-constructor: true
     VirtualClusterWorkspace:
       description: |-
         A workspace is a named handle for the infrastructure a set of virtual
@@ -21433,6 +21592,7 @@ components:
       - updated_at
       title: VirtualClusterWorkspace
       type: object
+      x-go-no-constructor: true
     AllowlistEntry_1:
       example:
         cidr_ip: 192.168.1.1

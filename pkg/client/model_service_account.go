@@ -41,18 +41,11 @@ type ServiceAccount struct {
 }
 
 // NewServiceAccount instantiates a new ServiceAccount object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewServiceAccount(createdAt time.Time, creatorName string, description string, groupRoles []BuiltInFromGroups, id string, name string, roles []BuiltInRole) *ServiceAccount {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts ServiceAccount as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewServiceAccount() *ServiceAccount {
 	p := ServiceAccount{}
-	p.CreatedAt = createdAt
-	p.CreatorName = creatorName
-	p.Description = description
-	p.GroupRoles = groupRoles
-	p.Id = id
-	p.Name = name
-	p.Roles = roles
 	return &p
 }
 

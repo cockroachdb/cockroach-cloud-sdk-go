@@ -29,16 +29,11 @@ type CloudProviderRegion struct {
 }
 
 // NewCloudProviderRegion instantiates a new CloudProviderRegion object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCloudProviderRegion(distance float32, location string, name string, provider CloudProviderType, serverless bool) *CloudProviderRegion {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts CloudProviderRegion as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewCloudProviderRegion() *CloudProviderRegion {
 	p := CloudProviderRegion{}
-	p.Distance = distance
-	p.Location = location
-	p.Name = name
-	p.Provider = provider
-	p.Serverless = serverless
 	return &p
 }
 

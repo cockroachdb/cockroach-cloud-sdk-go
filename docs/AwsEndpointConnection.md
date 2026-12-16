@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 
 ### NewAwsEndpointConnection
 
-`func NewAwsEndpointConnection(cloudProvider CloudProviderType, endpointId string, regionName string, serviceId string, status AWSEndpointConnectionStatusType, ) *AwsEndpointConnection`
+`func NewAwsEndpointConnection() *AwsEndpointConnection`
 
 NewAwsEndpointConnection instantiates a new AwsEndpointConnection object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts AwsEndpointConnection as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewAwsEndpointConnectionWithDefaults
 

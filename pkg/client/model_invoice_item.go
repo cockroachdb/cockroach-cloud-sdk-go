@@ -28,14 +28,11 @@ type InvoiceItem struct {
 }
 
 // NewInvoiceItem instantiates a new InvoiceItem object.
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewInvoiceItem(cluster Cluster, lineItems []LineItem, totals []CurrencyAmount) *InvoiceItem {
+// This constructor will only assign default values to properties that have it
+// defined. The API never accepts InvoiceItem as input, so required properties
+// are not arguments and the signature stays stable as the API adds them.
+func NewInvoiceItem() *InvoiceItem {
 	p := InvoiceItem{}
-	p.Cluster = cluster
-	p.LineItems = lineItems
-	p.Totals = totals
 	return &p
 }
 

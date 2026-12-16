@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 
 ### NewScimSchema
 
-`func NewScimSchema(id string, ) *ScimSchema`
+`func NewScimSchema() *ScimSchema`
 
 NewScimSchema instantiates a new ScimSchema object.
-This constructor will assign default values to properties that have it defined,
-and makes sure properties required by API are set, but the set of arguments
-will change when the set of required properties is changed.
+This constructor will only assign default values to properties that have it
+defined. The API never accepts ScimSchema as input, so required properties
+are not arguments and the signature stays stable as the API adds them.
 
 ### NewScimSchemaWithDefaults
 
