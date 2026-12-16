@@ -35,6 +35,19 @@ Follow Keep a Changelog conventions when updating CHANGELOG.md.
 - Don't list individual fields, models, or implementation details unless they're the primary change.
 - For OpenAPI spec syncs: mention the new operations and capabilities, not the sync process itself.
 
+**Properties Added to Response Models:**
+
+Constructors for models the API only returns take no arguments, so a new
+property on one of those models does not change an exported signature and is
+not a breaking change.
+
+- Call out the model and the property anyway, under `### Added`. This is an
+  exception to the rule about not listing individual fields.
+- Nothing breaks the build for callers who construct these models by hand, such
+  as test fixtures, so the changelog is the only place they learn the property
+  exists.
+- Example: `Add PauseReason to Cluster, returned when a cluster is paused.`
+
 **Examples:**
 - Good: `Add support for JWT issuer management operations (CreateJwtIssuer, GetJwtIssuer, ListJwtIssuers, UpdateJwtIssuer, DeleteJwtIssuer).`
 - Bad: `Sync OpenAPI spec from managed-service PR #1234 and add JwtIssuer CRUD operations with Audience, IssuerUrl, JwksUri, and ClaimMap fields.`
