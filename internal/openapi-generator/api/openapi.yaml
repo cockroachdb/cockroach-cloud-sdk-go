@@ -37,6 +37,7 @@ tags:
 - name: API Keys
 - name: Folders
 - name: Version Deferral
+- name: Cluster Security Settings
 - name: JWT Issuers
 - name: Private Endpoint Services
 - name: Physical Cluster Replication
@@ -9079,6 +9080,165 @@ paths:
             --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/runtime-scanning \
             --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \
             --json '{"type":"WIZ"}'
+  /api/v1/clusters/{cluster_id}/security-settings:
+    get:
+      description: |
+        Can be used by the following roles assigned at the organization, folder or cluster scope:
+        - CLUSTER_ADMIN
+        - CLUSTER_OPERATOR_WRITER
+        - CLUSTER_DEVELOPER
+        - AUDITOR
+        - CLUSTER_DATA_ACCESSOR
+      operationId: CockroachCloud_GetClusterSecuritySettings
+      parameters:
+      - description: cluster_id is the ID of the cluster whose security settings are
+          returned.
+        explode: false
+        in: path
+        name: cluster_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClusterSecuritySettings'
+          description: A successful response.
+        "400":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when a request field is invalid.
+        "401":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the token bearer cannot be authenticated.
+        "403":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            application/json:
+              schema: {}
+          description: Server error
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+          description: An unexpected error response.
+      summary: |-
+        Get the security settings of a cluster. These are the settings last
+        requested: while a change is rolling out, the cluster's operation_status is
+        SECURITY_SETTINGS_UPDATE_RUNNING and some nodes may still run with the
+        previous settings.
+      tags:
+      - Cluster Security Settings
+      x-badges:
+      - color: red
+        label: LIMITED ACCESS
+      x-codeSamples:
+      - lang: Shell + Curl
+        source: |-
+          curl --request GET \
+            --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/security-settings \
+            --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'
+    patch:
+      description: |
+        Can be used by the following roles assigned at the organization, folder or cluster scope:
+        - CLUSTER_ADMIN
+        - CLUSTER_OPERATOR_WRITER
+      operationId: CockroachCloud_UpdateClusterSecuritySettings
+      parameters:
+      - description: cluster_id is the ID of the cluster whose security settings are
+          updated.
+        explode: false
+        in: path
+        name: cluster_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClusterSecuritySettingsUpdate'
+        description: |-
+          security_settings holds the new values. Only the fields present in the
+          request body are changed; omitted fields keep their current values. A
+          request that sets no field, or sets tls_policy to UNSPECIFIED, is
+          rejected with InvalidArgument.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClusterSecuritySettings'
+          description: A successful response.
+        "400":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when a request field is invalid.
+        "401":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the token bearer cannot be authenticated.
+        "403":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            application/json:
+              schema: {}
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            application/json:
+              schema: {}
+          description: Server error
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+          description: An unexpected error response.
+      summary: |-
+        Update the security settings of a cluster. Only the fields included in
+        the request body are changed. Setting a field to its current value changes
+        nothing and does not restart the cluster. A change that rolling-restarts
+        the cluster is reported as the cluster's operation_status
+        SECURITY_SETTINGS_UPDATE_RUNNING until every node runs with it.
+      tags:
+      - Cluster Security Settings
+      x-badges:
+      - color: red
+        label: LIMITED ACCESS
+      x-codeSamples:
+      - lang: Shell + Curl
+        source: |-
+          curl --request PATCH \
+            --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/security-settings \
+            --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \
+            --json '{"tls_policy":"TLS_1_3_ONLY"}'
   /api/v1/clusters/{cluster_id}/sql-users:
     get:
       description: |
@@ -13620,6 +13780,7 @@ components:
       - AUDIT_LOG_ACTION_DELETE_SERVICE_ACCOUNT_IP_ALLOWLIST
       - AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED
       - AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM
+      - AUDIT_LOG_ACTION_UPDATE_CLUSTER_SECURITY_SETTINGS
       type: string
       x-go-no-constructor: true
     AuditLogEntry:
@@ -14501,6 +14662,30 @@ components:
       - PREVIEW
       type: string
       x-go-no-constructor: true
+    ClusterSecuritySettings:
+      description: ClusterSecuritySettings holds a cluster's security settings.
+      example:
+        tls_policy: TLS_1_3_ONLY
+      properties:
+        tls_policy:
+          $ref: '#/components/schemas/TLSPolicy.Type'
+      required:
+      - tls_policy
+      title: ClusterSecuritySettings
+      type: object
+      x-go-no-constructor: true
+    ClusterSecuritySettingsUpdate:
+      description: |-
+        ClusterSecuritySettingsUpdate holds the security settings to apply. On
+        update every field is optional, and an omitted field keeps its current
+        value. At creation, tls_policy is required when security_settings is set.
+      example:
+        tls_policy: TLS_1_3_ONLY
+      properties:
+        tls_policy:
+          $ref: '#/components/schemas/TLSPolicy.Type'
+      title: ClusterSecuritySettingsUpdate
+      type: object
     ClusterState.Type:
       description: |2-
          - LOCKED: An exclusive operation is being performed on this cluster.
@@ -14543,6 +14728,8 @@ components:
          - CRDB_CUSTOM_CLIENT_CA_FAILED: A custom client CA certificate operation has failed.
          - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING: A dedicated cluster full restore is in progress.
          - DEDICATED_FULL_CLUSTER_RESTORE_FAILED: A dedicated cluster full restore has failed.
+         - SECURITY_SETTINGS_UPDATE_RUNNING: A security settings update that rolling-restarts the cluster, such as a
+        TLS policy change, is in progress.
       enum:
       - UNSPECIFIED
       - CRDB_MAJOR_UPGRADE_RUNNING
@@ -14572,6 +14759,7 @@ components:
       - CRDB_CUSTOM_CLIENT_CA_FAILED
       - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING
       - DEDICATED_FULL_CLUSTER_RESTORE_FAILED
+      - SECURITY_SETTINGS_UPDATE_RUNNING
       type: string
       x-go-no-constructor: true
     ClusterUpgradeStatus.Type:
@@ -14807,6 +14995,8 @@ components:
           type: string
         plan:
           $ref: '#/components/schemas/Plan.Type'
+        security_settings:
+          $ref: '#/components/schemas/ClusterSecuritySettingsUpdate'
         serverless:
           $ref: '#/components/schemas/ServerlessClusterCreateSpecification'
       type: object
@@ -20983,6 +21173,16 @@ components:
       - SYSTEM_ACTOR_NAME_SYSTEM
       type: string
       x-go-no-constructor: true
+    TLSPolicy.Type:
+      description: |2-
+         - DEFAULT: DEFAULT applies no TLS restriction beyond CockroachDB defaults.
+         - TLS_1_3_ONLY: TLS_1_3_ONLY refuses SQL, RPC and HTTP connections that do not use TLS 1.3.
+        Requires a CockroachDB version that supports it; setting it on, or
+        changing the cluster to, an unsupported version is rejected.
+      enum:
+      - DEFAULT
+      - TLS_1_3_ONLY
+      type: string
     UnitCategory.Type:
       description: |2-
          - COMPUTE: COMPUTE is compute usage (e.g. provisioned vCPUs, request units).

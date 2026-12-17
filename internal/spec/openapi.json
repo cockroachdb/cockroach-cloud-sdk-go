@@ -11803,6 +11803,201 @@
         ]
       }
     },
+    "/api/v1/clusters/{cluster_id}/security-settings": {
+      "get": {
+        "operationId": "CockroachCloud_GetClusterSecuritySettings",
+        "summary": "Get the security settings of a cluster. These are the settings last\nrequested: while a change is rolling out, the cluster's operation_status is\nSECURITY_SETTINGS_UPDATE_RUNNING and some nodes may still run with the\nprevious settings.",
+        "description": "Can be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n- CLUSTER_OPERATOR_WRITER\n- CLUSTER_DEVELOPER\n- AUDITOR\n- CLUSTER_DATA_ACCESSOR\n",
+        "parameters": [
+          {
+            "name": "cluster_id",
+            "in": "path",
+            "description": "cluster_id is the ID of the cluster whose security settings are returned.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterSecuritySettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Cluster Security Settings"],
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "LIMITED ACCESS"
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request GET \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/security-settings \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "CockroachCloud_UpdateClusterSecuritySettings",
+        "summary": "Update the security settings of a cluster. Only the fields included in\nthe request body are changed. Setting a field to its current value changes\nnothing and does not restart the cluster. A change that rolling-restarts\nthe cluster is reported as the cluster's operation_status\nSECURITY_SETTINGS_UPDATE_RUNNING until every node runs with it.",
+        "description": "Can be used by the following roles assigned at the organization, folder or cluster scope:\n- CLUSTER_ADMIN\n- CLUSTER_OPERATOR_WRITER\n",
+        "parameters": [
+          {
+            "name": "cluster_id",
+            "in": "path",
+            "description": "cluster_id is the ID of the cluster whose security settings are updated.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "security_settings holds the new values. Only the fields present in the\nrequest body are changed; omitted fields keep their current values. A\nrequest that sets no field, or sets tls_policy to UNSPECIFIED, is\nrejected with InvalidArgument.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClusterSecuritySettingsUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterSecuritySettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned when a request field is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when the token bearer cannot be authenticated.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Cluster Security Settings"],
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "LIMITED ACCESS"
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request PATCH \\\n  --url https://cockroachlabs.cloud/api/v1/clusters/{cluster_id}/security-settings \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --json '{\"tls_policy\":\"TLS_1_3_ONLY\"}'"
+          }
+        ]
+      }
+    },
     "/api/v1/clusters/{cluster_id}/sql-users": {
       "get": {
         "operationId": "CockroachCloud_ListSQLUsers",
@@ -17312,7 +17507,8 @@
           "AUDIT_LOG_ACTION_EDIT_SERVICE_ACCOUNT_IP_ALLOWLIST",
           "AUDIT_LOG_ACTION_DELETE_SERVICE_ACCOUNT_IP_ALLOWLIST",
           "AUDIT_LOG_ACTION_SERVICE_ACCOUNT_IP_BLOCKED",
-          "AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM"
+          "AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM",
+          "AUDIT_LOG_ACTION_UPDATE_CLUSTER_SECURITY_SETTINGS"
         ]
       },
       "AuditLogEntry": {
@@ -17999,13 +18195,40 @@
         "type": "string",
         "enum": ["UNSUPPORTED", "SUPPORTED", "PREVIEW"]
       },
+      "ClusterSecuritySettings": {
+        "description": "ClusterSecuritySettings holds a cluster's security settings.",
+        "type": "object",
+        "properties": {
+          "tls_policy": {
+            "$ref": "#/components/schemas/TLSPolicy.Type"
+          }
+        },
+        "example": {
+          "tls_policy": "TLS_1_3_ONLY"
+        },
+        "required": ["tls_policy"],
+        "title": "ClusterSecuritySettings"
+      },
+      "ClusterSecuritySettingsUpdate": {
+        "description": "ClusterSecuritySettingsUpdate holds the security settings to apply. On\nupdate every field is optional, and an omitted field keeps its current\nvalue. At creation, tls_policy is required when security_settings is set.",
+        "type": "object",
+        "properties": {
+          "tls_policy": {
+            "$ref": "#/components/schemas/TLSPolicy.Type"
+          }
+        },
+        "example": {
+          "tls_policy": "TLS_1_3_ONLY"
+        },
+        "title": "ClusterSecuritySettingsUpdate"
+      },
       "ClusterState.Type": {
         "description": " - LOCKED: An exclusive operation is being performed on this cluster.\nOther operations should not proceed if they did not set a cluster into the LOCKED state.",
         "type": "string",
         "enum": ["CREATING", "CREATED", "CREATION_FAILED", "DELETED", "LOCKED"]
       },
       "ClusterStatus.Type": {
-        "description": " - UNSPECIFIED: No ongoing operation. The cluster is running normally.\n - CRDB_MAJOR_UPGRADE_RUNNING: A major CockroachDB version upgrade is in progress.\n - CRDB_MAJOR_UPGRADE_FAILED: A major CockroachDB version upgrade has failed.\n - CRDB_MAJOR_ROLLBACK_RUNNING: A major CockroachDB version rollback is in progress.\n - CRDB_MAJOR_ROLLBACK_FAILED: A major CockroachDB version rollback has failed.\n - CRDB_PATCH_RUNNING: A CockroachDB patch version update is in progress.\n - CRDB_PATCH_FAILED: A CockroachDB patch version update has failed.\n - CRDB_SCALE_RUNNING: A cluster scale operation is in progress.\n - CRDB_SCALE_FAILED: A cluster scale operation has failed.\n - MAINTENANCE_RUNNING: A cluster maintenance operation is in progress.\n - CRDB_INSTANCE_UPDATE_RUNNING: A cluster instance update is in progress.\n - CRDB_INSTANCE_UPDATE_FAILED: A cluster instance update has failed.\n - CRDB_EDIT_CLUSTER_RUNNING: A cluster edit operation is in progress.\n - CRDB_EDIT_CLUSTER_FAILED: A cluster edit operation has failed.\n - CRDB_CMEK_OPERATION_RUNNING: A CMEK key operation is in progress.\n - CRDB_CMEK_OPERATION_FAILED: A CMEK key operation has failed.\n - TENANT_RESTORE_RUNNING: A tenant restore operation is in progress.\n - TENANT_RESTORE_FAILED: A tenant restore operation has failed.\n - CRDB_LOG_EXPORT_OPERATION_RUNNING: A log export configuration operation is in progress.\n - CRDB_LOG_EXPORT_OPERATION_FAILED: A log export configuration operation has failed.\n - CRDB_CLUSTER_DISRUPTION_RUNNING: A cluster disruption operation is in progress.\n - CRDB_CLUSTER_DISRUPTION_FAILED: A cluster disruption operation has failed.\n - CRDB_REPAVE_RUNNING: A cluster node repave operation is in progress.\n - CRDB_REPAVE_FAILED: A cluster node repave operation has failed.\n - CRDB_CUSTOM_CLIENT_CA_RUNNING: A custom client CA certificate operation is in progress.\n - CRDB_CUSTOM_CLIENT_CA_FAILED: A custom client CA certificate operation has failed.\n - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING: A dedicated cluster full restore is in progress.\n - DEDICATED_FULL_CLUSTER_RESTORE_FAILED: A dedicated cluster full restore has failed.",
+        "description": " - UNSPECIFIED: No ongoing operation. The cluster is running normally.\n - CRDB_MAJOR_UPGRADE_RUNNING: A major CockroachDB version upgrade is in progress.\n - CRDB_MAJOR_UPGRADE_FAILED: A major CockroachDB version upgrade has failed.\n - CRDB_MAJOR_ROLLBACK_RUNNING: A major CockroachDB version rollback is in progress.\n - CRDB_MAJOR_ROLLBACK_FAILED: A major CockroachDB version rollback has failed.\n - CRDB_PATCH_RUNNING: A CockroachDB patch version update is in progress.\n - CRDB_PATCH_FAILED: A CockroachDB patch version update has failed.\n - CRDB_SCALE_RUNNING: A cluster scale operation is in progress.\n - CRDB_SCALE_FAILED: A cluster scale operation has failed.\n - MAINTENANCE_RUNNING: A cluster maintenance operation is in progress.\n - CRDB_INSTANCE_UPDATE_RUNNING: A cluster instance update is in progress.\n - CRDB_INSTANCE_UPDATE_FAILED: A cluster instance update has failed.\n - CRDB_EDIT_CLUSTER_RUNNING: A cluster edit operation is in progress.\n - CRDB_EDIT_CLUSTER_FAILED: A cluster edit operation has failed.\n - CRDB_CMEK_OPERATION_RUNNING: A CMEK key operation is in progress.\n - CRDB_CMEK_OPERATION_FAILED: A CMEK key operation has failed.\n - TENANT_RESTORE_RUNNING: A tenant restore operation is in progress.\n - TENANT_RESTORE_FAILED: A tenant restore operation has failed.\n - CRDB_LOG_EXPORT_OPERATION_RUNNING: A log export configuration operation is in progress.\n - CRDB_LOG_EXPORT_OPERATION_FAILED: A log export configuration operation has failed.\n - CRDB_CLUSTER_DISRUPTION_RUNNING: A cluster disruption operation is in progress.\n - CRDB_CLUSTER_DISRUPTION_FAILED: A cluster disruption operation has failed.\n - CRDB_REPAVE_RUNNING: A cluster node repave operation is in progress.\n - CRDB_REPAVE_FAILED: A cluster node repave operation has failed.\n - CRDB_CUSTOM_CLIENT_CA_RUNNING: A custom client CA certificate operation is in progress.\n - CRDB_CUSTOM_CLIENT_CA_FAILED: A custom client CA certificate operation has failed.\n - DEDICATED_FULL_CLUSTER_RESTORE_RUNNING: A dedicated cluster full restore is in progress.\n - DEDICATED_FULL_CLUSTER_RESTORE_FAILED: A dedicated cluster full restore has failed.\n - SECURITY_SETTINGS_UPDATE_RUNNING: A security settings update that rolling-restarts the cluster, such as a\nTLS policy change, is in progress.",
         "type": "string",
         "enum": [
           "UNSPECIFIED",
@@ -18035,7 +18258,8 @@
           "CRDB_CUSTOM_CLIENT_CA_RUNNING",
           "CRDB_CUSTOM_CLIENT_CA_FAILED",
           "DEDICATED_FULL_CLUSTER_RESTORE_RUNNING",
-          "DEDICATED_FULL_CLUSTER_RESTORE_FAILED"
+          "DEDICATED_FULL_CLUSTER_RESTORE_FAILED",
+          "SECURITY_SETTINGS_UPDATE_RUNNING"
         ]
       },
       "ClusterUpgradeStatus.Type": {
@@ -18249,6 +18473,9 @@
           },
           "plan": {
             "$ref": "#/components/schemas/Plan.Type"
+          },
+          "security_settings": {
+            "$ref": "#/components/schemas/ClusterSecuritySettingsUpdate"
           },
           "serverless": {
             "$ref": "#/components/schemas/ServerlessClusterCreateSpecification"
@@ -22581,6 +22808,11 @@
         "type": "string",
         "enum": ["SYSTEM_ACTOR_NAME_SYSTEM"]
       },
+      "TLSPolicy.Type": {
+        "description": " - DEFAULT: DEFAULT applies no TLS restriction beyond CockroachDB defaults.\n - TLS_1_3_ONLY: TLS_1_3_ONLY refuses SQL, RPC and HTTP connections that do not use TLS 1.3.\nRequires a CockroachDB version that supports it; setting it on, or\nchanging the cluster to, an unsupported version is rejected.",
+        "type": "string",
+        "enum": ["DEFAULT", "TLS_1_3_ONLY"]
+      },
       "UnitCategory.Type": {
         "description": " - COMPUTE: COMPUTE is compute usage (e.g. provisioned vCPUs, request units).\n - STORAGE: STORAGE is primary data storage usage.\n - DATA_TRANSFER: DATA_TRANSFER is network data transfer usage.\n - BACKUP_STORAGE: BACKUP_STORAGE is backup storage usage.\n - CHANGEFEED: CHANGEFEED is changefeed (CDC) usage.",
         "type": "string",
@@ -23306,6 +23538,9 @@
     },
     {
       "name": "Version Deferral"
+    },
+    {
+      "name": "Cluster Security Settings"
     },
     {
       "name": "JWT Issuers"
