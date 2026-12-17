@@ -18371,6 +18371,7 @@ components:
           - database: mydb
             schema: public
             table: users
+          pause_reason: ""
           source_cluster_name: src-cluster
           status: PENDING
           type: TABLE
@@ -18384,6 +18385,7 @@ components:
           - database: mydb
             schema: public
             table: users
+          pause_reason: ""
           source_cluster_name: src-cluster
           status: PENDING
           type: TABLE
@@ -19959,6 +19961,7 @@ components:
         - database: mydb
           schema: public
           table: users
+        pause_reason: ""
         source_cluster_name: src-cluster
         status: PENDING
         type: TABLE
@@ -20008,6 +20011,11 @@ components:
           items:
             $ref: '#/components/schemas/RestoreItem'
           type: array
+        pause_reason:
+          description: |-
+            Preview: Why the background download of a restore with online_restore is paused.
+            Empty unless status is PAUSED.
+          type: string
         restore_opts:
           $ref: '#/components/schemas/RestoreOpts'
         source_cluster_name:
@@ -20024,6 +20032,7 @@ components:
       - created_at
       - destination_cluster_name
       - id
+      - pause_reason
       - source_cluster_name
       - status
       - type
@@ -20054,6 +20063,17 @@ components:
             database restore job. If not set, the name defaults to
             the original database name from the source cluster.
           type: string
+        online_restore:
+          description: |-
+            Preview: If set, the restored data becomes available as soon as the backup
+            files are linked into the cluster, and the data is downloaded in the
+            background. Supported only when restoring into an Advanced cluster on
+            CockroachDB v26.4 or later. CockroachDB runs a standard restore instead
+            when it cannot link the backup's files, as with some encrypted backups.
+            While the data downloads, the restore reports DOWNLOADING, or PAUSED if
+            the download pauses, and it reports SUCCESS only once the download
+            finishes.
+          type: boolean
         schema_only:
           description: |-
             If set, only the schema will be restored and no user data will
@@ -20086,10 +20106,28 @@ components:
           type: boolean
       type: object
     RestoreStatus.Type:
+      description: |2-
+         - PENDING: The restore job is running and the restored data is not yet available.
+        A restore with online_restore stays PENDING until the backup's files are
+        linked into the cluster.
+         - SUCCESS: The restore is complete and can no longer be rolled back. A restore with
+        online_restore reports SUCCESS once all of its data is downloaded, not
+        when the data first becomes available to query.
+         - FAILED: The restore failed and the restored data is not available. A restore
+        with online_restore can fail after its data became available to query,
+        in which case the restored data is dropped.
+         - DOWNLOADING: The restored data is available to query and CockroachDB is downloading
+        it in the background. Queries are slower until the download finishes.
+        Reported only for restores with online_restore.
+         - PAUSED: The background download has paused; pause_reason says why. Data stays
+        available to query unless its backup files cannot be read. Reported
+        only for restores with online_restore.
       enum:
       - PENDING
       - SUCCESS
       - FAILED
+      - DOWNLOADING
+      - PAUSED
       type: string
       x-go-no-constructor: true
     RestoreType.Type:

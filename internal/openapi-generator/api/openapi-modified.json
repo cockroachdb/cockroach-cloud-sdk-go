@@ -22711,6 +22711,10 @@
               "$ref": "#/components/schemas/RestoreItem"
             }
           },
+          "pause_reason": {
+            "description": "Preview: Why the background download of a restore with online_restore is paused.\nEmpty unless status is PAUSED.",
+            "type": "string"
+          },
           "restore_opts": {
             "$ref": "#/components/schemas/RestoreOpts"
           },
@@ -22739,6 +22743,7 @@
               "table": "users"
             }
           ],
+          "pause_reason": "",
           "source_cluster_name": "src-cluster",
           "status": "PENDING",
           "type": "TABLE"
@@ -22752,7 +22757,8 @@
           "completion_percent",
           "source_cluster_name",
           "destination_cluster_name",
-          "backup_end_time"
+          "backup_end_time",
+          "pause_reason"
         ],
         "x-go-no-constructor": true
       },
@@ -22784,6 +22790,10 @@
             "description": "Specifies the name of the database to create during a\ndatabase restore job. If not set, the name defaults to\nthe original database name from the source cluster.",
             "type": "string"
           },
+          "online_restore": {
+            "description": "Preview: If set, the restored data becomes available as soon as the backup\nfiles are linked into the cluster, and the data is downloaded in the\nbackground. Supported only when restoring into an Advanced cluster on\nCockroachDB v26.4 or later. CockroachDB runs a standard restore instead\nwhen it cannot link the backup's files, as with some encrypted backups.\nWhile the data downloads, the restore reports DOWNLOADING, or PAUSED if\nthe download pauses, and it reports SUCCESS only once the download\nfinishes.",
+            "type": "boolean"
+          },
           "schema_only": {
             "description": "If set, only the schema will be restored and no user data will\nbe included.",
             "type": "boolean"
@@ -22807,11 +22817,14 @@
         }
       },
       "RestoreStatus.Type": {
+        "description": " - PENDING: The restore job is running and the restored data is not yet available.\nA restore with online_restore stays PENDING until the backup's files are\nlinked into the cluster.\n - SUCCESS: The restore is complete and can no longer be rolled back. A restore with\nonline_restore reports SUCCESS once all of its data is downloaded, not\nwhen the data first becomes available to query.\n - FAILED: The restore failed and the restored data is not available. A restore\nwith online_restore can fail after its data became available to query,\nin which case the restored data is dropped.\n - DOWNLOADING: The restored data is available to query and CockroachDB is downloading\nit in the background. Queries are slower until the download finishes.\nReported only for restores with online_restore.\n - PAUSED: The background download has paused; pause_reason says why. Data stays\navailable to query unless its backup files cannot be read. Reported\nonly for restores with online_restore.",
         "type": "string",
         "enum": [
           "PENDING",
           "SUCCESS",
-          "FAILED"
+          "FAILED",
+          "DOWNLOADING",
+          "PAUSED"
         ],
         "x-go-no-constructor": true
       },

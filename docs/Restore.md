@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **DestinationClusterName** | **string** | The name of the cluster to which the restore is being applied. | 
 **Id** | **string** | The unique identifier associated with the restore. | 
 **Objects** | Pointer to [**[]RestoreItem**](RestoreItem.md) | The list of database objects (databases, tables) that were restored. | [optional] 
+**PauseReason** | **string** | Preview: Why the background download of a restore with online_restore is paused. Empty unless status is PAUSED. | 
 **RestoreOpts** | Pointer to [**RestoreOpts**](RestoreOpts.md) |  | [optional] 
 **SourceClusterName** | **string** | The name of the cluster from which the backup was taken. | 
 **Status** | [**RestoreStatusType**](RestoreStatusType.md) |  | 
@@ -170,6 +171,18 @@ GetObjects returns the Objects field if non-nil, zero value otherwise.
 `func (o *Restore) SetObjects(v []RestoreItem)`
 
 SetObjects sets Objects field to given value.
+
+### GetPauseReason
+
+`func (o *Restore) GetPauseReason() string`
+
+GetPauseReason returns the PauseReason field if non-nil, zero value otherwise.
+
+### SetPauseReason
+
+`func (o *Restore) SetPauseReason(v string)`
+
+SetPauseReason sets PauseReason field to given value.
 
 ### GetRestoreOpts
 
