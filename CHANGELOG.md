@@ -7,9 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [12.0.0] - 2026-12-17
+
+### Added
+
+- Add cluster security settings operations (`GetClusterSecuritySettings` and `UpdateClusterSecuritySettings`) for setting a cluster's TLS policy, with `SecuritySettings` on `CreateClusterSpecification`, the `SECURITY_SETTINGS_UPDATE_RUNNING` cluster status, and the `UPDATE_CLUSTER_SECURITY_SETTINGS` audit log action.
+- Add Preview online restore support with `OnlineRestore` on `RestoreOpts` and the `DOWNLOADING` and `PAUSED` restore statuses.
+- Add `PauseReason` to `Restore`, returned when an online restore's background download is paused.
+- Add Limited Access warm SQL pod configuration for host clusters with `WarmSqlPods` on host cluster create and update.
+- Add `WarmPool` to `HostClusterConfig`, returned with a host cluster's warm SQL pod count and each region's target.
+
 ### Changed
 
-- Breaking Change: Constructors for models the API only returns, such as `NewCluster` and `NewRestore`, no longer take arguments. Required properties are set by decoding a response, and the signatures no longer change when the API adds a property to a response. Properties added to these models are listed individually in the changelog, which is the signal for callers that build them by hand.
+- Breaking Change: Constructors for models the API only returns, such as `NewCluster` and `NewRestore`, no longer take arguments. Required properties are set by decoding a response, and the signatures no longer change when the API adds a property to a response. Properties added to these models are listed individually in the changelog, which is the signal for callers that build them by hand. Consumers must update imports from `/v11` to `/v12`.
 
 ## [11.0.0] - 2026-12-03
 
