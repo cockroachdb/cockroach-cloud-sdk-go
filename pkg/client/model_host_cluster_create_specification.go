@@ -32,6 +32,8 @@ type HostClusterCreateSpecification struct {
 	RegionNodes map[string]int32 `json:"region_nodes"`
 	// Preview: restrict_egress_traffic if set, results in an egress traffic policy of default-deny at creation time.
 	RestrictEgressTraffic *bool `json:"restrict_egress_traffic,omitempty"`
+	// Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps. A warm SQL pod is started ahead of need, so a virtual cluster that wakes up can use it instead of waiting for a new pod to start. Each warm SQL pod reserves about 1 GB of memory on the host's nodes in its region. The value is not checked against the host's capacity: pods that do not fit stay pending until nodes are added or the value is lowered.  Values from 3 to 500 are allowed. Omitting this field or passing 0 uses the default, which is based on each region's node count.
+	WarmSqlPods *int32 `json:"warm_sql_pods,omitempty"`
 }
 
 // NewHostClusterCreateSpecification instantiates a new HostClusterCreateSpecification object.
@@ -151,4 +153,18 @@ func (o *HostClusterCreateSpecification) GetRestrictEgressTraffic() bool {
 // SetRestrictEgressTraffic gets a reference to the given bool and assigns it to the RestrictEgressTraffic field.
 func (o *HostClusterCreateSpecification) SetRestrictEgressTraffic(v bool) {
 	o.RestrictEgressTraffic = &v
+}
+
+// GetWarmSqlPods returns the WarmSqlPods field value if set, zero value otherwise.
+func (o *HostClusterCreateSpecification) GetWarmSqlPods() int32 {
+	if o == nil || o.WarmSqlPods == nil {
+		var ret int32
+		return ret
+	}
+	return *o.WarmSqlPods
+}
+
+// SetWarmSqlPods gets a reference to the given int32 and assigns it to the WarmSqlPods field.
+func (o *HostClusterCreateSpecification) SetWarmSqlPods(v int32) {
+	o.WarmSqlPods = &v
 }

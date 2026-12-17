@@ -17095,6 +17095,8 @@ components:
           description: storage_gib is the number of storage GiB per node in the cluster.
           format: int32
           type: integer
+        warm_pool:
+          $ref: '#/components/schemas/HostWarmPool'
       required:
       - disk_iops
       - machine_type
@@ -17157,6 +17159,19 @@ components:
             Preview: restrict_egress_traffic if set, results in an egress traffic policy of
             default-deny at creation time.
           type: boolean
+        warm_sql_pods:
+          description: |-
+            Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps.
+            A warm SQL pod is started ahead of need, so a virtual cluster that wakes
+            up can use it instead of waiting for a new pod to start. Each warm SQL pod
+            reserves about 1 GB of memory on the host's nodes in its region. The value
+            is not checked against the host's capacity: pods that do not fit stay
+            pending until nodes are added or the value is lowered.
+
+            Values from 3 to 500 are allowed. Omitting this field or passing 0 uses
+            the default, which is based on each region's node count.
+          format: int32
+          type: integer
       required:
       - hardware
       - region_nodes
@@ -17198,7 +17213,61 @@ components:
             For example, for Oregon, set region_name to "us-west2" for
             GCP and "us-west-2" for AWS. Values represent the node count.
           type: object
+        warm_sql_pods:
+          description: |-
+            Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps.
+            A warm SQL pod is started ahead of need, so a virtual cluster that wakes
+            up can use it instead of waiting for a new pod to start. Each warm SQL pod
+            reserves about 1 GB of memory on the host's nodes in its region. The value
+            is not checked against the host's capacity: pods that do not fit stay
+            pending until nodes are added or the value is lowered.
+
+            Values from 3 to 500 are allowed. Omitting this field leaves the setting
+            unchanged; passing 0 or null clears it back to the default, which is
+            based on each region's node count. A request that sets warm_sql_pods
+            cannot change anything else.
+          format: int32
+          type: integer
       type: object
+    HostWarmPool:
+      description: |-
+        HostWarmPool is a host cluster's warm SQL pod setting and the number of warm
+        SQL pods each region keeps as a result. As HostClusterConfig.warm_pool, it is
+        returned by GetCluster, and by UpdateCluster when the request sets
+        warm_sql_pods. ListClusters, CreateCluster and DeleteCluster responses never
+        include it. It is always null for a deleted cluster and when warm SQL pod
+        configuration is not enabled for the organization.
+      example:
+        count_per_region: 30
+        region_targets:
+          us-east-1: 30
+          us-west-2: 30
+      properties:
+        count_per_region:
+          description: |-
+            count_per_region is the number of warm SQL pods each region of the host
+            keeps, set through warm_sql_pods; the same count applies to every region.
+            It is 0 when none is set, in which case each region keeps a default based
+            on its node count; region_targets shows each region's resulting value.
+          format: int32
+          type: integer
+        region_targets:
+          additionalProperties:
+            format: int32
+            type: integer
+          description: |-
+            region_targets is read-only. It maps each region code to the number of
+            warm SQL pods that region currently targets: count_per_region when it is
+            set, otherwise the region's default. Cockroach Labs can override the warm
+            pool size of a specific host; while it does, region_targets shows the
+            override and count_per_region takes effect again once the override is
+            removed. It is 0 while a region has no pool for new virtual clusters.
+          type: object
+      required:
+      - count_per_region
+      - region_targets
+      type: object
+      x-go-no-constructor: true
     Invoice:
       description: |-
         Invoice message represents the details and the total charges associated with

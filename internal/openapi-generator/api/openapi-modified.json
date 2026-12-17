@@ -20847,6 +20847,9 @@
             "description": "storage_gib is the number of storage GiB per node in the cluster.",
             "type": "integer",
             "format": "int32"
+          },
+          "warm_pool": {
+            "$ref": "#/components/schemas/HostWarmPool"
           }
         },
         "example": {
@@ -20901,6 +20904,11 @@
           "restrict_egress_traffic": {
             "description": "Preview: restrict_egress_traffic if set, results in an egress traffic policy of\ndefault-deny at creation time.",
             "type": "boolean"
+          },
+          "warm_sql_pods": {
+            "description": "Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps.\nA warm SQL pod is started ahead of need, so a virtual cluster that wakes\nup can use it instead of waiting for a new pod to start. Each warm SQL pod\nreserves about 1 GB of memory on the host's nodes in its region. The value\nis not checked against the host's capacity: pods that do not fit stay\npending until nodes are added or the value is lowered.\n\nValues from 3 to 500 are allowed. Omitting this field or passing 0 uses\nthe default, which is based on each region's node count.",
+            "type": "integer",
+            "format": "int32"
           }
         },
         "example": {
@@ -20947,6 +20955,11 @@
               "format": "int32",
               "type": "integer"
             }
+          },
+          "warm_sql_pods": {
+            "description": "Limited Access: warm_sql_pods sets how many warm SQL pods each region of the host keeps.\nA warm SQL pod is started ahead of need, so a virtual cluster that wakes\nup can use it instead of waiting for a new pod to start. Each warm SQL pod\nreserves about 1 GB of memory on the host's nodes in its region. The value\nis not checked against the host's capacity: pods that do not fit stay\npending until nodes are added or the value is lowered.\n\nValues from 3 to 500 are allowed. Omitting this field leaves the setting\nunchanged; passing 0 or null clears it back to the default, which is\nbased on each region's node count. A request that sets warm_sql_pods\ncannot change anything else.",
+            "type": "integer",
+            "format": "int32"
           }
         },
         "example": {
@@ -20954,6 +20967,37 @@
             "us-east-1": 6
           }
         }
+      },
+      "HostWarmPool": {
+        "description": "HostWarmPool is a host cluster's warm SQL pod setting and the number of warm\nSQL pods each region keeps as a result. As HostClusterConfig.warm_pool, it is\nreturned by GetCluster, and by UpdateCluster when the request sets\nwarm_sql_pods. ListClusters, CreateCluster and DeleteCluster responses never\ninclude it. It is always null for a deleted cluster and when warm SQL pod\nconfiguration is not enabled for the organization.",
+        "type": "object",
+        "properties": {
+          "count_per_region": {
+            "description": "count_per_region is the number of warm SQL pods each region of the host\nkeeps, set through warm_sql_pods; the same count applies to every region.\nIt is 0 when none is set, in which case each region keeps a default based\non its node count; region_targets shows each region's resulting value.",
+            "type": "integer",
+            "format": "int32"
+          },
+          "region_targets": {
+            "description": "region_targets is read-only. It maps each region code to the number of\nwarm SQL pods that region currently targets: count_per_region when it is\nset, otherwise the region's default. Cockroach Labs can override the warm\npool size of a specific host; while it does, region_targets shows the\noverride and count_per_region takes effect again once the override is\nremoved. It is 0 while a region has no pool for new virtual clusters.",
+            "type": "object",
+            "additionalProperties": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        },
+        "example": {
+          "count_per_region": 30,
+          "region_targets": {
+            "us-east-1": 30,
+            "us-west-2": 30
+          }
+        },
+        "required": [
+          "count_per_region",
+          "region_targets"
+        ],
+        "x-go-no-constructor": true
       },
       "Invoice": {
         "description": "Invoice message represents the details and the total charges associated with\none billing period, which starts at the beginning of the month and ends at\nthe beginning of the next month.\n\nThe message also includes details about each invoice item.",

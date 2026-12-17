@@ -147,6 +147,7 @@ docs/GetUsersResponse.md
 docs/HostClusterConfig.md
 docs/HostClusterCreateSpecification.md
 docs/HostClusterUpdateSpecification.md
+docs/HostWarmPool.md
 docs/IPAllowlistsApi.md
 docs/Invoice.md
 docs/InvoiceAdjustment.md
@@ -443,6 +444,7 @@ model_get_users_response.go
 model_host_cluster_config.go
 model_host_cluster_create_specification.go
 model_host_cluster_update_specification.go
+model_host_warm_pool.go
 model_invoice.go
 model_invoice_adjustment.go
 model_invoice_daily_usage_item.go
