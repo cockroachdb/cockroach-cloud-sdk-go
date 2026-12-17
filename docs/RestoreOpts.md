@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **IntoDb** | Pointer to **string** | Specifies the target database to restore the table into during a table restore job. If not set, the table will be restored into the database it belonged to in the source backup. | [optional] 
 **NewDbName** | Pointer to **string** | Specifies the name of the database to create during a database restore job. If not set, the name defaults to the original database name from the source cluster. | [optional] 
+**OnlineRestore** | Pointer to **bool** | Preview: If set, the restored data becomes available as soon as the backup files are linked into the cluster, and the data is downloaded in the background. Supported only when restoring into an Advanced cluster on CockroachDB v26.4 or later. CockroachDB runs a standard restore instead when it cannot link the backup&#39;s files, as with some encrypted backups. While the data downloads, the restore reports DOWNLOADING, or PAUSED if the download pauses, and it reports SUCCESS only once the download finishes. | [optional] 
 **SchemaOnly** | Pointer to **bool** | If set, only the schema will be restored and no user data will be included. | [optional] 
 **SkipLocalitiesCheck** | Pointer to **bool** | Allows the restore job to continue in the event that there are mismatched localities between the backup and target cluster. Useful when restoring multi-region tables to a cluster missing some localities. | [optional] 
 **SkipMissingForeignKeys** | Pointer to **bool** | Allows a table to be restored even if it has foreign key constraints referencing rows that no longer exist in the target cluster. | [optional] 
@@ -46,6 +47,18 @@ GetNewDbName returns the NewDbName field if non-nil, zero value otherwise.
 `func (o *RestoreOpts) SetNewDbName(v string)`
 
 SetNewDbName sets NewDbName field to given value.
+
+### GetOnlineRestore
+
+`func (o *RestoreOpts) GetOnlineRestore() bool`
+
+GetOnlineRestore returns the OnlineRestore field if non-nil, zero value otherwise.
+
+### SetOnlineRestore
+
+`func (o *RestoreOpts) SetOnlineRestore(v bool)`
+
+SetOnlineRestore sets OnlineRestore field to given value.
 
 ### GetSchemaOnly
 

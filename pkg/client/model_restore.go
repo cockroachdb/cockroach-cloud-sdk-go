@@ -45,8 +45,10 @@ type Restore struct {
 	// The unique identifier associated with the restore.
 	Id string `json:"id"`
 	// The list of database objects (databases, tables) that were restored.
-	Objects     *[]RestoreItem `json:"objects,omitempty"`
-	RestoreOpts *RestoreOpts   `json:"restore_opts,omitempty"`
+	Objects *[]RestoreItem `json:"objects,omitempty"`
+	// Preview: Why the background download of a restore with online_restore is paused. Empty unless status is PAUSED.
+	PauseReason string       `json:"pause_reason"`
+	RestoreOpts *RestoreOpts `json:"restore_opts,omitempty"`
 	// The name of the cluster from which the backup was taken.
 	SourceClusterName string            `json:"source_cluster_name"`
 	Status            RestoreStatusType `json:"status"`
@@ -228,6 +230,21 @@ func (o *Restore) GetObjects() []RestoreItem {
 // SetObjects gets a reference to the given []RestoreItem and assigns it to the Objects field.
 func (o *Restore) SetObjects(v []RestoreItem) {
 	o.Objects = &v
+}
+
+// GetPauseReason returns the PauseReason field value.
+func (o *Restore) GetPauseReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PauseReason
+}
+
+// SetPauseReason sets field value.
+func (o *Restore) SetPauseReason(v string) {
+	o.PauseReason = v
 }
 
 // GetRestoreOpts returns the RestoreOpts field value if set, zero value otherwise.

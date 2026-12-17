@@ -19,7 +19,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/cockroachdb/cockroach-cloud-sdk-go/v11/pkg/client"
+	"github.com/cockroachdb/cockroach-cloud-sdk-go/v12/pkg/client"
 )
 
 func main() {

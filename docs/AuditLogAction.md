@@ -246,6 +246,8 @@
 
 * `CONVERT_ORG_TO_CONTINUUM` (value: `"AUDIT_LOG_ACTION_CONVERT_ORG_TO_CONTINUUM"`)
 
+* `UPDATE_CLUSTER_SECURITY_SETTINGS` (value: `"AUDIT_LOG_ACTION_UPDATE_CLUSTER_SECURITY_SETTINGS"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
